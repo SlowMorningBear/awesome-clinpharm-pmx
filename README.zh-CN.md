@@ -2,7 +2,7 @@
 
 [English](README.md) | **简体中文**
 
-> 面向**临床药代动力学（Clinical Pharmacokinetics）**、**定量药理学（Pharmacometrics）**以及 **AI × ClinPharm/PMx** 的多语种开源工具目录。不以 Star 数为门槛，按解决的具体科学或工程问题归类，覆盖英、中、日、韩、德、法、西、葡、意等全球生态（v2.0 收录 **335** 个经核验开源仓库，零重复）。
+> 面向**临床药代动力学（Clinical Pharmacokinetics）**、**定量药理学（Pharmacometrics）**和 **AI × ClinPharm/PMx** 的多语种资源目录，收录 **370 个 GitHub 开源仓库**。不以 Star 数为门槛，按解决的具体科学或工程问题归类，涵盖工具、研究代码、数据集与教学材料。
 
 ---
 
@@ -63,6 +63,8 @@
 - [nmusers/nm-mode](https://github.com/nmusers/nm-mode) `(Emacs Lisp)` — 极简风格 Emacs 主模式，提供 NONMEM 控制流语法高亮与编辑支持。
 - [TingjieGuo/MINGA](https://github.com/TingjieGuo/MINGA) `(Hugo/Shell | 中文)` — 面向中文用户的 NONMEM、PsN、Pirana 与 R 定量药理环境安装教程与脚本。
 - [Slow-Walker66/PPK-workbench-assistance-demo](https://github.com/Slow-Walker66/PPK-workbench-assistance-demo) `(TS | 中英)` — 本地优先的 NONMEM+PsN 群体药动学工作台（Pirana 开源替代），含模型树、诊断与报告生成。
+- [nskoch/nmtree](https://github.com/nskoch/nmtree) `(R/Shiny | 法文)` — 法语 NONMEM 工作台，支持控制流生成、运行管理、诊断作图、VPC 和报告。
+- [Clinical-Pharmacy-Saarland-University/nmrunner](https://github.com/Clinical-Pharmacy-Saarland-University/nmrunner) `(R | 德国)` — 萨尔大学的 R 包，可在 Windows 和 Linux 上启动 NONMEM 并读取运行结果。
 
 ---
 
@@ -114,6 +116,7 @@
 - [metrumresearchgroup/lastdose](https://github.com/metrumresearchgroup/lastdose) `(R/C++)` — 在复杂药动学给药记录中高速计算末次给药后时间（TAD）与最近一次给药剂量。
 - [pharmaverse/admiral](https://github.com/pharmaverse/admiral) `(R)` — Pharmaverse 模块化 CDISC ADaM 构建工具箱，内置 `ADPC`/`ADPP`/`ADPPK` 派生模板。
 - [kestrel99/pmxTools](https://github.com/kestrel99/pmxTools) `(R)` — 涵盖数据处理、闭式房室 PK 计算与 PsN/NONMEM 输出解析制表的实用工具集。
+- [Clinical-Pharmacy-Saarland-University/lstparsR](https://github.com/Clinical-Pharmacy-Saarland-University/lstparsR) `(R/Shiny | 德国)` — 将 NONMEM 列表文件中的参数和诊断结果整理为表格，含 OFV、条件数与 ETA 收缩率。
 
 ---
 
@@ -139,6 +142,14 @@
 - [zhengguoxu/bootf2](https://github.com/zhengguoxu/bootf2) `(R)` — 依据 FDA/EMA 指南采用相似因子（$f_2$）与自助法 $f_2$ 90% 置信区间比较高变异体外溶出曲线。
 - [piusdahinden/disprofas](https://github.com/piusdahinden/disprofas) `(R)` — 非参数体外溶出曲线相似性检验工具，支持 $f_1$/$f_2$、Shah 自助法 $f_2$、MCR 与 $T^2$ 检验。
 - [Shipbuilder/Bioequivalence](https://github.com/Shipbuilder/Bioequivalence) `(Scripts | 中文)` — 中文开发者上传的生物等效性（BE）试验统计分析参考脚本。
+- [cossorzano/scipion-pkpd](https://github.com/cossorzano/scipion-pkpd) `(Python | 西班牙)` — 西班牙团队开发的 Scipion 插件，支持房室拟合、NCA、生物等效性把握度、溶出相似性和 IVIVC 工作流。
+- [Detlew/Power2Stage](https://github.com/Detlew/Power2Stage) `(R | 德国/奥地利)` — 模拟含期中决策的两阶段生物等效性设计的统计把握度和样本量分布。
+- [Helmut01/AdaptiveBE](https://github.com/Helmut01/AdaptiveBE) `(R | 奥地利)` — 用模拟评估自适应两阶段生物等效性设计的运行特征。
+- [saracarolinahenriques/f2PilotBE](https://github.com/saracarolinahenriques/f2PilotBE) `(R | 葡萄牙)` — 里斯本大学研究项目的 R 包，为先导生物等效性研究计算基于 Cmax、AUC 和浓度曲线的 f₂ 相似性指标。
+- [PharmCat/ReplicateBE.jl](https://github.com/PharmCat/ReplicateBE.jl) `(Julia | 俄罗斯)` — 针对重复交叉设计的生物等效性研究拟合混合效应模型，并提供实例和验证材料。
+- [PharmCat/SPSSPowerTOST](https://github.com/PharmCat/SPSSPowerTOST) `(SPSS/R | 俄罗斯)` — 将 PowerTOST 的统计把握度、样本量和由置信区间反推变异系数的计算接入 IBM SPSS。
+- [Open-Systems-Pharmacology/OSPSuite.VBE-Toolbox](https://github.com/Open-Systems-Pharmacology/OSPSuite.VBE-Toolbox) `(R/PK-Sim)` — Open Systems Pharmacology 的 R 工具包，基于 PBPK 模型开展虚拟生物等效性评价。
+- [Robterheine/ncaassistant](https://github.com/Robterheine/ncaassistant) `(R/Shiny | 荷兰)` — 荷兰 Radboudumc 的 Shiny 应用，支持 NCA、生物等效性检验、研究设计和可复现分析导出。
 
 ---
 
@@ -166,6 +177,7 @@
 - [Genentech/gPKPDviz](https://github.com/Genentech/gPKPDviz) `(R/Shiny)` — 基因泰克开源的交互式 `mrgsolve` PopPK/PD 仿真与虚拟人群探索 Shiny 平台。
 - [Boehringer-Ingelheim/MVPapp](https://github.com/Boehringer-Ingelheim/MVPapp) `(R/Shiny | 德国)` — 支持在线编辑 `mrgsolve` 代码、NCA、敏感度分析与 NHANES 虚拟人群的模型可视化平台。
 - [pipetcpt/2025-jscpt](https://github.com/pipetcpt/2025-jscpt) `(R/NONMEM | 韩/日)` — 直接从 NONMEM 输出自动生成项目反应理论（IRT）纵向药效模型发表级信息图。
+- [cran/npde](https://github.com/cran/npde) `(R | 法国)` — 由 Inserm 研究团队主导开发的 R 包的 CRAN 源码镜像，计算标准化预测分布误差并诊断非线性混合效应模型。
 
 ---
 
@@ -216,6 +228,7 @@
 - [InsightRX/mipdeval](https://github.com/InsightRX/mipdeval) `(R)` — 在历史临床 TDM 数据集上评估群体 PK/PD 模型迭代贝叶斯预测准确度与偏倚的工具包。
 - [InsightRX/mipdtrial](https://github.com/InsightRX/mipdtrial) `(R)` — 在模型引导精准给药（MIPD）自适应临床试验方案下模拟 PK/PD 终点与目标达标率。
 - [Martin-Umpierrez/exeval](https://github.com/Martin-Umpierrez/exeval) `(R)` — 自动化执行文献 PopPK/PD 模型在独立医院本地临床队列上的外部验证与贝叶斯预测评估。
+- [levenc/posologyr-pharmaceutics](https://github.com/levenc/posologyr-pharmaceutics) `(R | 法国)` — `posologyr` 模型引导个体化给药评估论文的配套代码与材料，采用 CC0 授权。
 
 ### 7.2 抗感染 PK/PD、PTA/CFR 与抗菌/抗真菌 TDM
 
@@ -230,6 +243,8 @@
 - [joshcase/code-blue-gentamicin](https://github.com/joshcase/code-blue-gentamicin) `(Python/Web)` — 面向临床医生和药师的教学型庆大霉素药动学给药与安全校验计算器。
 - [727397883/Rifampicin-PopPK-Repository](https://github.com/727397883/Rifampicin-PopPK-Repository) `(R/Shiny | 中国)` — 中南大学湘雅医院开源的抗结核药利福平 PopPK 文献模型库与 `mrgsolve` 给药模拟应用。
 - [HassDhia/antibiosim](https://github.com/HassDhia/antibiosim) `(Python)` — 兼容 Gymnasium 的抗菌药物 PK/PD 达标、剂量优化与细菌动力学仿真环境。
+- [RodrigoPLCosta/PKPD_simulator](https://github.com/RodrigoPLCosta/PKPD_simulator) `(TypeScript/PWA | 葡萄牙文)` — 医院抗菌药物教育仿真器，可展示浓度–时间曲线、AUC/MIC 和高于 MIC 的时间等 PK/PD 指标。
+- [ezekfelipe/vancooptim-simulacao](https://github.com/ezekfelipe/vancooptim-simulacao) `(R | 葡萄牙文)` — 使用虚拟患者和 Goti 模型参考实现，对万古霉素贝叶斯 AUC 估计开展蒙特卡洛评估的代码。
 
 ### 7.3 免疫抑制剂、窄治疗窗药物与临床计算器（含儿科/CRRT）
 
@@ -244,6 +259,8 @@
 - [yusuketakuma/pharma-free-tools](https://github.com/yusuketakuma/pharma-free-tools) `(HTML/JS | 日文)` — 面向日本临床药师的 24 款免费网页工具，含基于肌酐清除率的抗菌药肾功能调量计算器。
 - [koikelab/medication_eq_R](https://github.com/koikelab/medication_eq_R) `(R | 日英)` — 基于日本精神科标准自动计算精神科药物等效剂量的 R 工具。
 - [teezeit/medication-calculator](https://github.com/teezeit/medication-calculator) `(TS/React | 德国)` — 纯前端双指数药动学计算与 Plotly 多方案血药浓度对比单页应用。
+- [hussein-elnagmy/Drugcopeia](https://github.com/hussein-elnagmy/Drugcopeia) `(JS | 阿拉伯文/英文)` — 面向埃及药品的阿拉伯语/英语双语参考工具，包含儿科剂量计算和药物相互作用查询。
+- [IchiSieben/farmacocks](https://github.com/IchiSieben/farmacocks) `(Python/Streamlit | 西班牙文界面)` — 重症药理教学应用，可对比肾功能估计结果，并查看部分药物的肾功能相关剂量调整。
 
 ### 7.4 围术期麻醉 TCI、阿片解救与胰岛素-血糖 PK/PD
 
@@ -263,6 +280,8 @@
 - [jxx123/simglucose](https://github.com/jxx123/simglucose) `(Python)` — 经 FDA 批准的 UVA/Padova 1 型糖尿病葡萄糖-胰岛素 PK/PD 模拟器（兼容 Gymnasium）。
 - [Perceptus/GlucoSym](https://github.com/Perceptus/GlucoSym) `(JS/Python)` — 模拟人体葡萄糖-胰岛素代谢与胰岛素 PK 以测试闭环人工胰腺控制算法。
 - [1paulpo1/uva-padova-glucose-control-system](https://github.com/1paulpo1/uva-padova-glucose-control-system) `(C++/Python)` — 基于 CGM、饮食与胰岛素泵记录实现个体化 UVA/Padova PK/PD 参数辨识与血糖预测。
+- [vivianguilger-lab/PBL_Propofol_Beh](https://github.com/vivianguilger-lab/PBL_Propofol_Beh) `(Julia | 葡萄牙文)` — 将丙泊酚和瑞芬太尼 PK/PD 与 Windkessel 循环模型耦合，用于教学展示麻醉诱导期间的血压和 BIS。
+- [ysuzuki1978/remimazolam-eleveld-simulator](https://github.com/ysuzuki1978/remimazolam-eleveld-simulator) `(JS/PWA | 日本)` — 实现 Eleveld 模型的瑞马唑仑 TCI 研究仿真器，包含 BIS、MOAA/S 预测和活性代谢物效应。
 
 ### 7.5 多房室血药浓度追踪与动态校准
 
@@ -272,6 +291,8 @@
 - [meowhuan/Oyama-s-HRT-Tracker](https://github.com/meowhuan/Oyama-s-HRT-Tracker) `(TS | 多语言)` — 基于三室与双相库房解析式的本地血药浓度与 AUC 实时模拟可视化 Web 工具。
 - [Trans-Prism/Trans-Prism](https://github.com/Trans-Prism/Trans-Prism) `(Flutter/JS | 中文)` — 跨平台隐私优先工具箱，内置多室指数衰减叠加血药浓度曲线模拟器与用药时间线。
 - [WHSAH/estrannaise.js](https://github.com/WHSAH/estrannaise.js) `(JS)` — 纯前端浏览器三房室雌二醇药动学与贝叶斯参数推断模拟器，支持任意给药方案。
+- [danielegabrovec/kinetica](https://github.com/danielegabrovec/kinetica) `(TS/Electron | 意大利文)` — Windows 桌面软件，用于模拟不同激素和多肽给药方案及制剂下的浓度–时间曲线。
+- [Minerva-creator/glucocorticoid-mismatch-estimation](https://github.com/Minerva-creator/glucocorticoid-mismatch-estimation) `(Python/Jupyter | 西班牙文)` — 探索性 Notebook，将可穿戴设备信号与简化糖皮质激素 PK 结合，估计生理需求与药物暴露之间的失配。
 
 ---
 
@@ -314,6 +335,9 @@
 - [mathworks/Chemistry-Cheminformatics-Pharmacokinetics](https://github.com/mathworks/Chemistry-Cheminformatics-Pharmacokinetics) `(MATLAB/Python)` — MathWorks 官方打通 Python/RDKit 分子描述符与 MATLAB SimBiology 预测口服吸收的工作流。
 - [qurit/PSMA-PBPK-Model-Matlab](https://github.com/qurit/PSMA-PBPK-Model-Matlab) `(MATLAB)` — 针对 PSMA 靶向放射性核素药物的 SimBiology/SBML 全身 PBPK 模型。
 - [pipetcpt/DallphinDDI](https://github.com/pipetcpt/DallphinDDI) `(R | 韩英)` — 韩国 EDISON 资助开发的生理/PBPK 代谢酶与转运体药物相互作用（DDI）仿真工具。
+- [Clinical-Pharmacy-Saarland-University/ospgsa](https://github.com/Clinical-Pharmacy-Saarland-University/ospgsa) `(R | 德国)` — 为 PK-Sim 与 MoBi 模型提供考虑输入相关性的全局敏感性分析，支持单值 PK 指标和完整浓度–时间曲线。
+- [matthiaskoenig/pkpdsim](https://github.com/matthiaskoenig/pkpdsim) `(Python/SBML | 德国)` — 将共用生理结构与化合物特异性组件组合，生成模块化的 SBML 全身 PBPK/PD 模型。
+- [Open-Systems-Pharmacology/Oral-PBBM-Workflow](https://github.com/Open-Systems-Pharmacology/Oral-PBBM-Workflow) `(R/PK-Sim)` — 将溶解度评估、体外溶出模型和 PBPK 仿真串联为口服 PBBM 工作流，提供维立西呱实例。
 
 ---
 
@@ -339,6 +363,7 @@
 - [pysb/pysb](https://github.com/pysb/pysb) `(Python)` — 基于规则的 Python 系统生物学与 QSP 建模框架，自动生成生化信号反应网络与 ODE。
 - [sys-bio/tellurium](https://github.com/sys-bio/tellurium) `(Python)` — 集成 Antimony 建模语言与 libRoadRunner 高速 SBML 引擎的 Python 系统生物学与 QSP 环境。
 - [copasi/COPASI](https://github.com/copasi/COPASI) `(C++)` — 开源复杂通路仿真器，支持基于 SBML 的 QSP 网络确定性/随机仿真、稳态分析与参数估计。
+- [cosbi-research/QSPcc](https://github.com/cosbi-research/QSPcc) `(Java/C | 意大利)` — COSBI 与特伦托大学团队开发的编译器，将 MATLAB 科学模型转为优化的 C 代码，加速反复执行的 QSP 仿真。
 
 ---
 
@@ -366,6 +391,8 @@
 - [valentinnavalos/pharmawatch-api](https://github.com/valentinnavalos/pharmawatch-api) `(API | 西班牙文)` — 支持处方校验与药动学药物相互作用（血浆蛋白置换等）分析的药物警戒 REST API。
 - [PharMolix/OpenBioMed](https://github.com/PharMolix/OpenBioMed) `(Python | 中英)` — 清华 AIR 开源生物医药多模态大模型与智能体框架，内置 ADMET 与 DDI 预测工具链。
 - [datamllab/CAi_copilot](https://github.com/datamllab/CAi_copilot) `(Python | 中英)` — 自然语言驱动的开源药物设计智能体，集成 ADMET-AI 预测吸收、代谢、清除与毒性。
+- [bazpardazesh-org/Rakhshai-Drug-Interaction-LabelCheck](https://github.com/bazpardazesh-org/Rakhshai-Drug-Interaction-LabelCheck) `(Python/FastAPI | 波斯文指南)` — 通过 RxNorm 标准化药品名称，并从 FDA 药品标签提取相互作用证据。开发团队提供[波斯文项目说明](https://rakhshai.com/news/%D9%85%D8%B9%D8%B1%D9%81%DB%8C-%DA%A9%D8%AA%D8%A7%D8%A8%D8%AE%D8%A7%D9%86%D9%87-%D9%85%D9%86%D8%A8%D8%B9-%D8%A8%D8%A7%D8%B2-rakhshai-drug-interaction-labelcheck/)。
+- [vincenzomy03/Drug-Interactions-Predictor](https://github.com/vincenzomy03/Drug-Interactions-Predictor) `(Python | 意大利文)` — 巴里大学教学项目，结合 ChEBI 本体特征与随机森林，对药物相互作用严重程度分类。
 
 ### 10.2 物理信息神经网络（PINNs）、Neural ODE 与 SciML
 
@@ -393,6 +420,7 @@
 - [y-babdalla/tacrolimus_predictions](https://github.com/y-babdalla/tacrolimus_predictions) `(Python/PyTorch)` — 结合注意力/时间感知 LSTM 与合成数据增强（*DoseTAIlor*/*TacroNET*）预测个体化他克莫司谷浓度。
 - [huiyum/tac_dose_adjustments](https://github.com/huiyum/tac_dose_adjustments) `(Python/Streamlit)` — 结合 GRU 药动学深度学习与 Streamlit 界面，预测移植/ICU 患者他克莫司谷浓度并辅助调量。
 - [sebboie/aptt-prediction](https://github.com/sebboie/aptt-prediction) `(Python)` — 基于回顾性临床数据构建 RNN 模型动态预测静脉输注肝素后的 aPTT 凝血轨迹。
+- [jbwoillard/daptomycine_first_dose](https://github.com/jbwoillard/daptomycine_first_dose) `(R | 法国)` — 论文配套代码，对比机器学习方法与 Pmetrics 列线图在达托霉素起始剂量估计中的表现。
 
 ### 10.4 自动化定量药理、ML 协变量筛选与合成患者数据
 
@@ -419,6 +447,7 @@
 - [OpenADMET/openadmet-models](https://github.com/OpenADMET/openadmet-models) `(Python)` — 开放科学可扩展 ML 模型架构与训练流水线，用于可复现 ADMET 与 DMPK（如 CYP 抑制）预测。
 - [abinittio/CYP450-Metabolism-Predictor](https://github.com/abinittio/CYP450-Metabolism-Predictor) `(Python)` — 基于 ChEMBL 构建多任务图神经网络，同步预测 5 种主要 CYP450 酶抑制与 DDI 风险。
 - [CDDLeiden/PK-in-generative-drug-design](https://github.com/CDDLeiden/PK-in-generative-drug-design) `(Python)` — 将 Lombardo 人体静脉 PK 数据集与 QSP/PK 建模结合用于生成式药物设计。
+- [ArashMa-oss/Fraction-Unbound-ML](https://github.com/ArashMa-oss/Fraction-Unbound-ML) `(Python/Jupyter | 伊朗)` — 伊朗沙希德·贝赫什提医科大学的研究 Notebook，利用分子描述符和指纹估计血浆游离分数。
 
 ---
 
@@ -451,6 +480,15 @@
 - [Clinical-Pharmacy-Saarland-University/RTutorial](https://github.com/Clinical-Pharmacy-Saarland-University/RTutorial) `(R Markdown | 德英)` — 德国萨尔大学临床药学与定量药理 R 语言数据分析教学教程。
 - [Kalo0m/pharmacocinetique](https://github.com/Kalo0m/pharmacocinetique) `(TS | 法文)` — 法国兽医/药学专业学生开发的药代动力学基础概念学习与计算 Web 应用。
 - [douglasufs/matematica-aplicada-ciencias-farmaceuticas](https://github.com/douglasufs/matematica-aplicada-ciencias-farmaceuticas) `(OER | 葡萄牙文)` — 巴西联邦大学药学应用数学开放教材，包含稀释计算、生物等效性与计算药动学脚本。
+- [Maitre-Vivi1/Pharmaco](https://github.com/Maitre-Vivi1/Pharmaco) `(R/MLXTRAN | 法文)` — 法国国立统计与信息分析学院（ENSAI）的法语课程项目，提供非线性混合效应 PK/PD 建模实例。
+- [asalber/ecuaciones-diferenciales-practicas-julia](https://github.com/asalber/ecuaciones-diferenciales-practicas-julia) `(Julia/Quarto | 西班牙文)` — 西班牙语微分方程习题集，含用 Julia 求解的药代动力学给药模型练习。
+- [Geovana28/farmacocinetica](https://github.com/Geovana28/farmacocinetica) `(JS | 葡萄牙文)` — 一房室互动教学仿真器，可对比口服、静脉推注、重复给药和个体间变异。
+- [Clinical-Pharmacy-Saarland-University/PKSimulator](https://github.com/Clinical-Pharmacy-Saarland-University/PKSimulator) `(R/Shiny | 德国)` — 萨尔大学的 Shiny 教学应用，用于基础药代动力学仿真。
+- [yoshihirokuroki/pop-pk-modeling-simulation-hands-on](https://github.com/yoshihirokuroki/pop-pk-modeling-simulation-hands-on) `(R/Quarto | 日文)` — 使用模拟单抗 PK 数据的日语 `nlmixr2` 与 `rxode2` 实操课，涵盖房室选择、协变量和模型诊断。
+- [ichihara0416-design/PKsim-Shiny_J](https://github.com/ichihara0416-design/PKsim-Shiny_J) `(R/Shiny | 日文/英文)` — 基于线性一房室模型的日英双语 Shiny 药代教学仿真器。
+- [ichikawalab/ct-contrast-simulator](https://github.com/ichikawalab/ct-contrast-simulator) `(JS | 日文/英文)` — 基于 Bae 全身房室模型的日英双语 CT 造影教学工具，展示血管与器官的强化时间曲线。
+- [SimuOstasis/im-human-public](https://github.com/SimuOstasis/im-human-public) `(Python | 俄文)` — 俄语研究与教学仿真器，含用于模拟吸收、消除及浓度随时间变化的 PK 模块。
+
 ---
 
 ## 免责声明

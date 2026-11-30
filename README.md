@@ -2,7 +2,7 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-> A curated, problem-oriented, multi-lingual directory of open-source GitHub repositories for **Clinical Pharmacokinetics (Clin. Pharm.)**, **Pharmacometrics (PMx)**, and **AI × ClinPharm/PMx**, spanning English, Chinese, Japanese, Korean, German, French, Spanish, Portuguese, and Italian ecosystems (v2.0: **335** verified repositories, zero duplicates).
+> A curated, problem-oriented, multilingual directory of **370 open-source GitHub repositories** for **Clinical Pharmacokinetics (Clin. Pharm.)**, **Pharmacometrics (PMx)**, and **AI × ClinPharm/PMx**, spanning tools, research code, datasets, and teaching materials from multiple language communities.
 
 ---
 
@@ -63,6 +63,8 @@
 - [nmusers/nm-mode](https://github.com/nmusers/nm-mode) `(Emacs Lisp)` — Minimalist Emacs major mode providing syntax highlighting and editing support for NONMEM.
 - [TingjieGuo/MINGA](https://github.com/TingjieGuo/MINGA) `(Hugo/Shell | Chinese)` — Chinese-language installation guide and shell scripts for NONMEM, PsN, Pirana, and R PMx tools.
 - [Slow-Walker66/PPK-workbench-assistance-demo](https://github.com/Slow-Walker66/PPK-workbench-assistance-demo) `(TS | CN/EN)` — Local-first PopPK workbench (Pirana alternative) for NONMEM+PsN with model lineage, diagnostics, and reporting.
+- [nskoch/nmtree](https://github.com/nskoch/nmtree) `(R/Shiny | French)` — French-language NONMEM workbench for control-stream creation, run management, diagnostic plots, VPCs and reporting.
+- [Clinical-Pharmacy-Saarland-University/nmrunner](https://github.com/Clinical-Pharmacy-Saarland-University/nmrunner) `(R | Germany)` — Saarland University R package for launching NONMEM and retrieving run results on Windows and Linux.
 
 ---
 
@@ -114,6 +116,7 @@
 - [metrumresearchgroup/lastdose](https://github.com/metrumresearchgroup/lastdose) `(R/C++)` — Rapidly computes time after last dose (TAD) and most-recent dose amount across complex dosing records.
 - [pharmaverse/admiral](https://github.com/pharmaverse/admiral) `(R)` — Modular pharmaverse toolbox for building CDISC ADaM datasets including `ADPC`, `ADPP`, and `ADPPK`.
 - [kestrel99/pmxTools](https://github.com/kestrel99/pmxTools) `(R)` — Practical R utility suite for PMx data manipulation, closed-form PK math, and PsN output parsing.
+- [Clinical-Pharmacy-Saarland-University/lstparsR](https://github.com/Clinical-Pharmacy-Saarland-University/lstparsR) `(R/Shiny | Germany)` — Parses NONMEM listing files into tidy parameter and diagnostic tables, including OFV, condition numbers and ETA shrinkage.
 
 ---
 
@@ -139,6 +142,14 @@
 - [zhengguoxu/bootf2](https://github.com/zhengguoxu/bootf2) `(R)` — FDA/EMA-aligned dissolution profile comparison using similarity factor ($f_2$) and bootstrap $f_2$ 90% CIs.
 - [piusdahinden/disprofas](https://github.com/piusdahinden/disprofas) `(R)` — Non-parametric dissolution profile similarity testing including $f_1$, $f_2$, bootstrap $f_2$, MCR, and $T^2$ tests.
 - [Shipbuilder/Bioequivalence](https://github.com/Shipbuilder/Bioequivalence) `(Scripts | Chinese)` — Chinese-language statistical reference scripts for bioequivalence studies.
+- [cossorzano/scipion-pkpd](https://github.com/cossorzano/scipion-pkpd) `(Python | Spain)` — Scipion plugin from Spain for compartmental fitting, NCA, bioequivalence power, dissolution similarity and IVIVC workflows.
+- [Detlew/Power2Stage](https://github.com/Detlew/Power2Stage) `(R | DE/AT)` — Simulates power and sample-size distributions for two-stage bioequivalence designs with interim decisions.
+- [Helmut01/AdaptiveBE](https://github.com/Helmut01/AdaptiveBE) `(R | Austria)` — Uses simulation to evaluate operating characteristics of adaptive two-stage bioequivalence designs.
+- [saracarolinahenriques/f2PilotBE](https://github.com/saracarolinahenriques/f2PilotBE) `(R | Portugal)` — University of Lisbon research package implementing f₂ similarity measures for Cmax, AUC and concentration profiles in pilot bioequivalence studies.
+- [PharmCat/ReplicateBE.jl](https://github.com/PharmCat/ReplicateBE.jl) `(Julia | Russia)` — Fits mixed models for replicate-design bioequivalence, with worked examples and a validation directory.
+- [PharmCat/SPSSPowerTOST](https://github.com/PharmCat/SPSSPowerTOST) `(SPSS/R | Russia)` — IBM SPSS extension exposing PowerTOST power, sample-size and CV-from-confidence-interval calculations.
+- [Open-Systems-Pharmacology/OSPSuite.VBE-Toolbox](https://github.com/Open-Systems-Pharmacology/OSPSuite.VBE-Toolbox) `(R/PK-Sim)` — Open Systems Pharmacology R package for virtual bioequivalence assessments with PBPK models.
+- [Robterheine/ncaassistant](https://github.com/Robterheine/ncaassistant) `(R/Shiny | Netherlands)` — Radboudumc Shiny application for NCA, bioequivalence testing, study planning and export of reproducible analyses.
 
 ---
 
@@ -166,6 +177,7 @@
 - [Genentech/gPKPDviz](https://github.com/Genentech/gPKPDviz) `(R/Shiny)` — Interactive `mrgsolve`-powered Shiny platform for real-time PopPK/PD simulation and virtual population exploration.
 - [Boehringer-Ingelheim/MVPapp](https://github.com/Boehringer-Ingelheim/MVPapp) `(R/Shiny | Germany)` — Model Visualization Platform (Shiny) with live `mrgsolve` editing, NCA, sensitivity analysis, and NHANES demographics.
 - [pipetcpt/2025-jscpt](https://github.com/pipetcpt/2025-jscpt) `(R/NONMEM | KR/JP)` — Automated publication-grade pharmacometric infographic generator from NONMEM IRT model outputs.
+- [cran/npde](https://github.com/cran/npde) `(R | France)` — CRAN source mirror of Inserm-led software for normalised prediction distribution errors and diagnostics of nonlinear mixed-effects models.
 
 ---
 
@@ -216,6 +228,7 @@
 - [InsightRX/mipdeval](https://github.com/InsightRX/mipdeval) `(R)` — Evaluates predictive accuracy and bias of population PK/PD models on historical TDM datasets under Bayesian forecasting.
 - [InsightRX/mipdtrial](https://github.com/InsightRX/mipdtrial) `(R)` — Simulates clinical PK/PD endpoints and target attainment metrics under adaptive MIPD trial protocols.
 - [Martin-Umpierrez/exeval](https://github.com/Martin-Umpierrez/exeval) `(R)` — Reproducible external evaluation framework for benchmarking published PopPK/PD models on local hospital TDM cohorts.
+- [levenc/posologyr-pharmaceutics](https://github.com/levenc/posologyr-pharmaceutics) `(R | France)` — CC0 companion code and materials for the published evaluation of `posologyr` for model-based dose individualisation.
 
 ### 7.2 Antimicrobial PK/PD, PTA/CFR & TDM
 
@@ -230,6 +243,8 @@
 - [joshcase/code-blue-gentamicin](https://github.com/joshcase/code-blue-gentamicin) `(Python/Web)` — Educational gentamicin dosing calculator demonstrating clinical pharmacokinetic dosing rules and safety checks.
 - [727397883/Rifampicin-PopPK-Repository](https://github.com/727397883/Rifampicin-PopPK-Repository) `(R/Shiny | China)` — Open-source rifampicin PopPK model repository and interactive `mrgsolve` Shiny dosing simulator.
 - [HassDhia/antibiosim](https://github.com/HassDhia/antibiosim) `(Python)` — Gymnasium-compatible simulation environments modeling antibiotic PK/PD target attainment and bacterial dynamics.
+- [RodrigoPLCosta/PKPD_simulator](https://github.com/RodrigoPLCosta/PKPD_simulator) `(TypeScript/PWA | Portuguese)` — Educational hospital antimicrobial simulator with concentration–time plots and PK/PD indices such as AUC/MIC and time above MIC.
+- [ezekfelipe/vancooptim-simulacao](https://github.com/ezekfelipe/vancooptim-simulacao) `(R | Portuguese)` — Monte Carlo study code for assessing Bayesian vancomycin AUC estimation with virtual patients and a reference implementation of the Goti model.
 
 ### 7.3 Immunosuppressant, NTI & Hospital Calculators
 
@@ -244,6 +259,8 @@
 - [yusuketakuma/pharma-free-tools](https://github.com/yusuketakuma/pharma-free-tools) `(HTML/JS | Japanese)` — Collection of ~24 browser-based clinical pharmacy tools for Japanese pharmacists including renal dosing calculators.
 - [koikelab/medication_eq_R](https://github.com/koikelab/medication_eq_R) `(R | JP/EN)` — Automated calculation of psychotropic medication equivalent doses using Japanese psychiatric standards.
 - [teezeit/medication-calculator](https://github.com/teezeit/medication-calculator) `(TS/React | Germany)` — Client-side SPA for bi-exponential pharmacokinetic calculations and Plotly multi-regimen curve comparisons.
+- [hussein-elnagmy/Drugcopeia](https://github.com/hussein-elnagmy/Drugcopeia) `(JS | Arabic/English)` — Bilingual Egyptian medicine reference with pediatric dose and drug-interaction tools.
+- [IchiSieben/farmacocks](https://github.com/IchiSieben/farmacocks) `(Python/Streamlit | Spanish UI)` — Critical-care teaching app for comparing renal-function estimates and exploring renal dose adjustments for selected drugs.
 
 ### 7.4 Anesthesia TCI, Opioid Rescue & Glucose-Insulin PK/PD
 
@@ -263,6 +280,8 @@
 - [jxx123/simglucose](https://github.com/jxx123/simglucose) `(Python)` — Python implementation of the FDA-approved UVA/Padova Type 1 Diabetes glucose-insulin PK/PD simulator.
 - [Perceptus/GlucoSym](https://github.com/Perceptus/GlucoSym) `(JS/Python)` — Simulates human glucose-insulin metabolic dynamics and insulin PK for closed-loop artificial pancreas testing.
 - [1paulpo1/uva-padova-glucose-control-system](https://github.com/1paulpo1/uva-padova-glucose-control-system) `(C++/Python)` — Personalized UVA/Padova glucose-insulin PK/PD parameter identification and forecasting from CGM and pump logs.
+- [vivianguilger-lab/PBL_Propofol_Beh](https://github.com/vivianguilger-lab/PBL_Propofol_Beh) `(Julia | Portuguese)` — Teaching simulator coupling propofol and remifentanil PK/PD to a Windkessel circulation model to visualise blood pressure and BIS during anaesthetic induction.
+- [ysuzuki1978/remimazolam-eleveld-simulator](https://github.com/ysuzuki1978/remimazolam-eleveld-simulator) `(JS/PWA | Japan)` — Remimazolam TCI research simulator implementing the Eleveld model, including predicted BIS, MOAA/S and active-metabolite effects.
 
 ### 7.5 Multi-Compartment Tracking & Dynamic Calibration
 
@@ -272,6 +291,8 @@
 - [meowhuan/Oyama-s-HRT-Tracker](https://github.com/meowhuan/Oyama-s-HRT-Tracker) `(TS | Multi-lingual)` — Multi-lingual local web simulator for real-time 3-compartment concentration-time curves and AUC visualization.
 - [Trans-Prism/Trans-Prism](https://github.com/Trans-Prism/Trans-Prism) `(Flutter/JS | Chinese)` — Cross-platform Flutter offline toolkit with multi-compartment superposition PK curve simulation and dosing timeline.
 - [WHSAH/estrannaise.js](https://github.com/WHSAH/estrannaise.js) `(JS)` — Client-side browser simulator for 3-compartment estradiol PK and Bayesian inference under arbitrary dosing regimens.
+- [danielegabrovec/kinetica](https://github.com/danielegabrovec/kinetica) `(TS/Electron | Italian)` — Windows desktop simulator for concentration–time profiles under different hormone and peptide dosing schedules and formulations.
+- [Minerva-creator/glucocorticoid-mismatch-estimation](https://github.com/Minerva-creator/glucocorticoid-mismatch-estimation) `(Python/Jupyter | Spanish)` — Exploratory notebooks combining wearable signals and simplified glucocorticoid PK to estimate mismatch between physiological demand and drug exposure.
 
 ---
 
@@ -314,6 +335,9 @@
 - [mathworks/Chemistry-Cheminformatics-Pharmacokinetics](https://github.com/mathworks/Chemistry-Cheminformatics-Pharmacokinetics) `(MATLAB/Python)` — Official MathWorks workflow bridging Python/RDKit descriptors with MATLAB SimBiology for oral absorption simulation.
 - [qurit/PSMA-PBPK-Model-Matlab](https://github.com/qurit/PSMA-PBPK-Model-Matlab) `(MATLAB)` — MATLAB SimBiology/SBML whole-body PBPK model for PSMA-targeted radiopharmaceuticals.
 - [pipetcpt/DallphinDDI](https://github.com/pipetcpt/DallphinDDI) `(R | KR/EN)` — Academic R-based physiological/PBPK modeling tool for simulating metabolic and transporter DDIs.
+- [Clinical-Pharmacy-Saarland-University/ospgsa](https://github.com/Clinical-Pharmacy-Saarland-University/ospgsa) `(R | Germany)` — Correlation-aware global sensitivity analysis for PK-Sim and MoBi models, including scalar PK endpoints and full concentration–time profiles.
+- [matthiaskoenig/pkpdsim](https://github.com/matthiaskoenig/pkpdsim) `(Python/SBML | Germany)` — Builds modular whole-body PBPK/PD models in SBML by combining shared physiology with compound-specific components.
+- [Open-Systems-Pharmacology/Oral-PBBM-Workflow](https://github.com/Open-Systems-Pharmacology/Oral-PBBM-Workflow) `(R/PK-Sim)` — Oral PBBM workflow connecting solubility assessment, in vitro dissolution models and PBPK simulation, with a vericiguat example.
 
 ---
 
@@ -339,6 +363,7 @@
 - [pysb/pysb](https://github.com/pysb/pysb) `(Python)` — Rule-based Python framework for modular biochemical signaling and QSP models generating reaction networks and ODEs.
 - [sys-bio/tellurium](https://github.com/sys-bio/tellurium) `(Python)` — Python systems biology and QSP environment combining Antimony model definitions with libRoadRunner SBML simulation.
 - [copasi/COPASI](https://github.com/copasi/COPASI) `(C++)` — Open-source Complex Pathway Simulator supporting deterministic/stochastic simulation and parameter estimation for SBML QSP.
+- [cosbi-research/QSPcc](https://github.com/cosbi-research/QSPcc) `(Java/C | Italy)` — COSBI and University of Trento compiler translating MATLAB scientific models to optimised C for repeated QSP simulations.
 
 ---
 
@@ -366,6 +391,8 @@
 - [valentinnavalos/pharmawatch-api](https://github.com/valentinnavalos/pharmawatch-api) `(API | Spanish)` — Pharmacovigilance REST API providing prescription checking and PK drug-drug interaction analysis.
 - [PharMolix/OpenBioMed](https://github.com/PharMolix/OpenBioMed) `(Python | CN/EN)` — Multimodal biomedical LLM and agent framework featuring built-in ADMET prediction and DDI analysis tools.
 - [datamllab/CAi_copilot](https://github.com/datamllab/CAi_copilot) `(Python | CN/EN)` — Natural-language drug design agent integrating ADMET-AI for clearance, absorption, metabolism, and toxicity screening.
+- [bazpardazesh-org/Rakhshai-Drug-Interaction-LabelCheck](https://github.com/bazpardazesh-org/Rakhshai-Drug-Interaction-LabelCheck) `(Python/FastAPI | Persian guide)` — Normalises drug names with RxNorm and extracts interaction evidence from FDA drug labels, with a [Persian guide from the developers](https://rakhshai.com/news/%D9%85%D8%B9%D8%B1%D9%81%DB%8C-%DA%A9%D8%AA%D8%A7%D8%A8%D8%AE%D8%A7%D9%86%D9%87-%D9%85%D9%86%D8%A8%D8%B9-%D8%A8%D8%A7%D8%B2-rakhshai-drug-interaction-labelcheck/).
+- [vincenzomy03/Drug-Interactions-Predictor](https://github.com/vincenzomy03/Drug-Interactions-Predictor) `(Python | Italian)` — University of Bari teaching project combining ChEBI ontology features and random forests to classify drug–drug interaction severity.
 
 ### 10.2 PINNs, Neural ODEs, UDEs & SciML
 
@@ -393,6 +420,7 @@
 - [y-babdalla/tacrolimus_predictions](https://github.com/y-babdalla/tacrolimus_predictions) `(Python/PyTorch)` — End-to-end attention/time-aware LSTM pipeline with synthetic data augmentation for tacrolimus trough forecasting.
 - [huiyum/tac_dose_adjustments](https://github.com/huiyum/tac_dose_adjustments) `(Python/Streamlit)` — Modular GRU deep learning pipeline and Streamlit app for tacrolimus trough prediction and dose adjustments.
 - [sebboie/aptt-prediction](https://github.com/sebboie/aptt-prediction) `(Python)` — Recurrent neural network forecasting activated partial thromboplastin time (aPTT) trajectories during IV heparin therapy.
+- [jbwoillard/daptomycine_first_dose](https://github.com/jbwoillard/daptomycine_first_dose) `(R | France)` — Paper companion code comparing machine-learning approaches and a Pmetrics nomogram for estimating an initial daptomycin dose.
 
 ### 10.4 Automated PMx, ML Covariates & Synthetic Data
 
@@ -419,6 +447,7 @@
 - [OpenADMET/openadmet-models](https://github.com/OpenADMET/openadmet-models) `(Python)` — Scalable open-science ML architectures and pipelines for reproducible ADMET and DMPK endpoint prediction.
 - [abinittio/CYP450-Metabolism-Predictor](https://github.com/abinittio/CYP450-Metabolism-Predictor) `(Python)` — Multi-task GNN trained on ChEMBL predicting inhibition across 5 major CYP450 isoforms for DDI liability screening.
 - [CDDLeiden/PK-in-generative-drug-design](https://github.com/CDDLeiden/PK-in-generative-drug-design) `(Python)` — Integrates the Lombardo human IV PK dataset with QSP/PK modeling pipelines for generative drug design.
+- [ArashMa-oss/Fraction-Unbound-ML](https://github.com/ArashMa-oss/Fraction-Unbound-ML) `(Python/Jupyter | Iran)` — Shahid Beheshti University of Medical Sciences research notebooks estimating plasma unbound fraction from molecular descriptors and fingerprints.
 
 ---
 
@@ -451,6 +480,15 @@
 - [Clinical-Pharmacy-Saarland-University/RTutorial](https://github.com/Clinical-Pharmacy-Saarland-University/RTutorial) `(R Markdown | DE/EN)` — Structured R tutorials for clinical pharmacy and pharmacometrics data analysis from Saarland University.
 - [Kalo0m/pharmacocinetique](https://github.com/Kalo0m/pharmacocinetique) `(TS | French)` — French-language educational web app for learning and calculating fundamental pharmacokinetics concepts.
 - [douglasufs/matematica-aplicada-ciencias-farmaceuticas](https://github.com/douglasufs/matematica-aplicada-ciencias-farmaceuticas) `(OER | Portuguese)` — Portuguese OER textbook covering pharmaceutical math, dilution, bioequivalence, and computational pharmacokinetics.
+- [Maitre-Vivi1/Pharmaco](https://github.com/Maitre-Vivi1/Pharmaco) `(R/MLXTRAN | French)` — ENSAI coursework with French materials and worked examples of nonlinear mixed-effects PK/PD modelling.
+- [asalber/ecuaciones-diferenciales-practicas-julia](https://github.com/asalber/ecuaciones-diferenciales-practicas-julia) `(Julia/Quarto | Spanish)` — Spanish-language differential-equations workbook with a worked pharmacokinetic dosing exercise in Julia.
+- [Geovana28/farmacocinetica](https://github.com/Geovana28/farmacocinetica) `(JS | Portuguese)` — Interactive one-compartment teaching simulator comparing oral and IV bolus dosing, repeat doses and interindividual variability.
+- [Clinical-Pharmacy-Saarland-University/PKSimulator](https://github.com/Clinical-Pharmacy-Saarland-University/PKSimulator) `(R/Shiny | Germany)` — Saarland University educational Shiny application for simple pharmacokinetic simulations.
+- [yoshihirokuroki/pop-pk-modeling-simulation-hands-on](https://github.com/yoshihirokuroki/pop-pk-modeling-simulation-hands-on) `(R/Quarto | Japanese)` — Japanese `nlmixr2` and `rxode2` workshop covering compartment selection, covariates and diagnostics with simulated monoclonal-antibody PK data.
+- [ichihara0416-design/PKsim-Shiny_J](https://github.com/ichihara0416-design/PKsim-Shiny_J) `(R/Shiny | Japanese/English)` — Bilingual educational Shiny simulator for linear one-compartment PK.
+- [ichikawalab/ct-contrast-simulator](https://github.com/ichikawalab/ct-contrast-simulator) `(JS | Japanese/English)` — Bilingual CT contrast teaching simulator using the Bae whole-body compartmental model to plot vascular and organ enhancement curves.
+- [SimuOstasis/im-human-public](https://github.com/SimuOstasis/im-human-public) `(Python | Russian)` — Russian-language research and teaching simulator with a PK component for absorption, elimination and concentration tracking.
+
 ---
 
 ## Disclaimer
