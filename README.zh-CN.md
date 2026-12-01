@@ -6,6 +6,13 @@
 
 ---
 
+## 从这里开始
+
+- **拟合群体药代动力学或 PK/PD 模型** — [开源 NLME 引擎](#2-开源-poppk--nlme-建模与多语言-ode-仿真引擎)和 [NONMEM、Monolix、Phoenix 工作流工具](#1-nonmem--monolix--phoenix-工作流编辑器插件与算力运维)
+- **做非房室分析（NCA）或设计生物等效性研究** — [NCA、BE、IVIVC 与溶出工具](#4-非房室分析nca生物等效性beivivc-与溶出)
+- **查找治疗药物监测（TDM）和精准给药资源** — [MIPD、抗感染 PK/PD 与 TCI](#7-模型引导精准给药mipd临床-tdm抗感染-pta-与-tci)
+- **建立生理药代动力学（PBPK）模型或研究药物相互作用** — [PBPK、IVIVE、DDI 与特殊人群](#8-生理药代动力学pbpkiviveddi-与特殊人群)
+
 ## 目录
 
 - [1. NONMEM / Monolix / Phoenix 工作流、编辑器插件与算力运维](#1-nonmem--monolix--phoenix-工作流编辑器插件与算力运维)

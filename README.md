@@ -6,6 +6,13 @@
 
 ---
 
+## Start here
+
+- **Fit a population PK/PD model** — [open-source NLME engines](#2-open-source-nlme--ode-engines) and [NONMEM, Monolix and Phoenix workflow tools](#1-workflow-editors--orchestration)
+- **Run noncompartmental analysis (NCA) or plan a bioequivalence study** — [NCA, bioequivalence, IVIVC and dissolution tools](#4-nca-bioequivalence-ivivc--dissolution)
+- **Find therapeutic drug monitoring (TDM) and precision dosing resources** — [model-informed precision dosing, antimicrobial PK/PD and TCI](#7-clinical-mipd-tdm-antimicrobial-pta--tci)
+- **Build physiologically based PK (PBPK) or assess drug interactions** — [PBPK, IVIVE and DDI models](#8-pbpk-ivive-ddi--special-populations)
+
 ## Contents
 
 - [1. Workflow, Editors & Orchestration](#1-workflow-editors--orchestration)
