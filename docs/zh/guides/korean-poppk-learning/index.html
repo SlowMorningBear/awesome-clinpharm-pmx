@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>韩语群体药代动力学与定量药理学入门资源 | Awesome ClinPharm &amp; PMx</title>
+  <meta name="description" content="先用 PIPET 的韩语药代动力学材料补基础，再用其入门研修资料把群体 PK 的数据、控制流和模型诊断串起来。首尔峨山医院临床药理团队的配套仓库提供 R 示例和可供对照的既有输出。">
+  <link rel="canonical" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/zh/guides/korean-poppk-learning/">
+  <link rel="alternate" hreflang="en" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/guides/korean-poppk-learning/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/zh/guides/korean-poppk-learning/">
+  <link rel="alternate" hreflang="ko" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/ko/guides/korean-poppk-learning/">
+  <link rel="alternate" hreflang="x-default" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/guides/korean-poppk-learning/">
+  <link rel="stylesheet" href="../../../styles.css">
+</head>
+<body>
+  <a class="skip" href="#content">跳到正文</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../../">Awesome ClinPharm &amp; PMx</a>
+      <nav class="languages" aria-label="语言">
+        <a href="../../../guides/korean-poppk-learning/" lang="en" hreflang="en">English</a>
+        <a href="./" lang="zh-Hans" hreflang="zh-Hans" aria-current="page">简体中文</a>
+        <a href="../../../ko/guides/korean-poppk-learning/" lang="ko" hreflang="ko">한국어</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="shell">
+    <article>
+      <header class="hero guide-hero">
+        <h1>韩语群体药代动力学与定量药理学入门资源</h1>
+        <p class="lead">先用 PIPET 的韩语药代动力学材料补基础，再用其入门研修资料把群体 PK 的数据、控制流和模型诊断串起来。首尔峨山医院临床药理团队的配套仓库提供 R 示例和可供对照的既有输出。</p>
+      </header>
+      <section class="guide-section" aria-labelledby="resources">
+        <h2 id="resources">按学习阶段选择韩语资源</h2>
+        <table role="table" aria-labelledby="resources">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th scope="col" role="columnheader">资源</th>
+              <th scope="col" role="columnheader">适合的任务</th>
+              <th scope="col" role="columnheader">需要核对</th>
+            </tr>
+          </thead>
+          <tbody role="rowgroup">
+            <tr role="row">
+              <th scope="row" role="rowheader"><span lang="ko"><a href="https://pipetcpt.github.io/pharmapk/">PIPET 실전 약동학</a></span></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">适合的任务</span>理解清除率、分布和浓度–时间曲线</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">需要核对</span>在开始混合效应模型前，用在线教材串起基础概念。</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://github.com/AMC-CPT/PKwR">Pharmacokinetics with R</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">适合的任务</span>用 R 练习药代动力学分析</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">需要核对</span>同时查看所附的代码和固定版本的结果，方便复算对照。</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><span lang="ko"><a href="https://pipetcpt.github.io/basic/">PIPET 계량약리학 워크샵</a></span></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">适合的任务</span>学习群体 PK/PD 建模流程</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">需要核对</span>从研修材料中理解事件数据、控制流、协变量和诊断图如何衔接。</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://github.com/AMC-CPT/PMx">Pharmacometrics with NONMEM and R</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">适合的任务</span>阅读 NONMEM 和 R 的完整案例</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">需要核对</span>把输入、控制流和既有结果放在一起看。复跑 NONMEM 实例需要相应运行环境。</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><span lang="ko"><a href="https://pipetcpt.github.io/book-poppk/">MFDS 집단 약동학 가이드라인</a></span></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">适合的任务</span>阅读韩国 MFDS 群体药代指南的网页版</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">需要核对</span>用它梳理模型评价和报告的问题。实际监管工作以当前官方文件为准。</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+      <section class="guide-section measure" aria-labelledby="practice">
+        <h2 id="practice">一个可以马上做的练习</h2>
+        <ol class="steps">
+          <li>选一个公开示例，标出个体、时间、给药量和观测浓度字段，写下单位和事件排序。</li>
+          <li>读出一个模型的结构参数和个体间变异项。先将观测值–预测值图与所附结果对照，再修改模型。</li>
+          <li>记下源材料的版本、软件版本和自己的修改。如需在 R 中独立拟合，参阅本站的群体 PK 工具对比。</li>
+        </ol>
+        <p><a href="https://github.com/SlowMorningBear/awesome-clinpharm-pmx/blob/main/README.zh-CN.md#12-%E5%A4%9A%E8%AF%AD%E7%A7%8D%E5%BC%80%E6%BA%90%E6%95%99%E6%9D%90%E4%B8%8E%E4%BB%A3%E7%A0%81%E5%BA%93">在中文完整目录中查找更多韩语教材、实例和研修资料。</a></p>
+      </section>
+    </article>
+    <nav class="guide-section related" aria-labelledby="related">
+      <h2 id="related">相关指南</h2>
+      <ul>
+        <li><a href="../poppk-tools/">开源群体药代动力学建模工具与 NONMEM 替代方案</a></li>
+        <li><a href="../nca-bioequivalence/">R 语言非房室分析（NCA）与生物等效性（BE）开源工具</a></li>
+      </ul>
+    </nav>
+  </main>
+  <footer class="site-footer">
+    <div class="shell"><a href="https://github.com/SlowMorningBear/awesome-clinpharm-pmx/blob/main/README.zh-CN.md">在 GitHub 上查看中文完整目录</a></div>
+  </footer>
+</body>
+</html>

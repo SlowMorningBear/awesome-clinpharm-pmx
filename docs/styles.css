@@ -1,0 +1,264 @@
+:root {
+  color-scheme: light;
+  --ink: #162c3d;
+  --muted: #40576a;
+  --accent: #085b77;
+  --accent-strong: #074d65;
+  --line: #d1e0e6;
+  --surface: #f2f8fa;
+  --paper: #fff;
+  font-family: system-ui, "Noto Sans CJK SC", "Noto Sans CJK KR", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  line-height: 1.65;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: .17em;
+}
+
+a:hover {
+  color: var(--accent-strong);
+  text-decoration-thickness: .12em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.shell {
+  width: min(100% - 2.5rem, 70rem);
+  margin-inline: auto;
+}
+
+.skip {
+  position: absolute;
+  z-index: 1;
+  top: .75rem;
+  left: .75rem;
+  padding: .5rem 1rem;
+  transform: translateY(-200%);
+  background: var(--paper);
+}
+
+.skip:focus {
+  transform: none;
+}
+
+.site-header {
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .5rem 1.5rem;
+  padding-block: .9rem;
+}
+
+.brand {
+  color: var(--ink);
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.languages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem;
+}
+
+.languages a {
+  display: inline-block;
+  padding: .25rem .55rem;
+  border-radius: .35rem;
+  font-size: .9rem;
+}
+
+.languages [aria-current] {
+  background: var(--surface);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.hero {
+  margin-top: clamp(2rem, 6vw, 4rem);
+  padding: clamp(1.25rem, 5vw, 3.25rem);
+  border: 1px solid var(--line);
+  border-radius: .85rem;
+  background: var(--surface);
+}
+
+h1, h2, h3 {
+  margin: 0;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+h1 {
+  max-width: 28ch;
+  font-size: clamp(2rem, 4.8vw, 3.65rem);
+  letter-spacing: -.025em;
+}
+
+:lang(zh-Hans) h1, :lang(ko) h1 {
+  max-width: 24em;
+  letter-spacing: normal;
+}
+
+h2 {
+  font-size: clamp(1.3rem, 2.6vw, 1.75rem);
+}
+
+h3 {
+  font-size: 1.18rem;
+}
+
+.lead {
+  max-width: 69ch;
+  margin: 1rem 0 0;
+  color: var(--muted);
+  font-size: clamp(1rem, 2.1vw, 1.2rem);
+}
+
+:lang(zh-Hans) .lead, :lang(ko) .lead {
+  max-width: 46em;
+}
+
+.button {
+  display: inline-block;
+  margin-top: 1.4rem;
+  padding: .55rem .9rem;
+  border-radius: .4rem;
+  color: var(--paper);
+  background: var(--accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: var(--accent-strong);
+  color: var(--paper);
+  text-decoration: underline;
+}
+
+.topics, .guide-section {
+  margin-top: clamp(2.25rem, 5vw, 3.5rem);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.5rem), 1fr));
+  gap: 1rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: .65rem;
+}
+
+.card p {
+  margin: .6rem 0 0;
+  color: var(--muted);
+}
+
+table {
+  width: 100%;
+  margin-top: 1rem;
+  border-collapse: collapse;
+}
+
+th, td {
+  padding: .8rem;
+  border-bottom: 1px solid var(--line);
+  text-align: start;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+thead {
+  background: var(--surface);
+}
+
+thead th:first-child {
+  width: 22%;
+}
+
+.cell-label {
+  display: none;
+}
+
+.measure {
+  max-width: 75ch;
+}
+
+:lang(zh-Hans) .measure, :lang(ko) .measure {
+  max-width: 49em;
+}
+
+.steps, .related ul {
+  padding-inline-start: 1.5rem;
+}
+
+.steps li, .related li {
+  margin-block: .55rem;
+}
+
+.site-footer {
+  margin-top: 3rem;
+  padding-block: 1.4rem;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+
+@media (max-width: 40rem) {
+  table, tbody, tr, td, tbody th {
+    display: block;
+  }
+
+  thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  tbody tr {
+    margin: .85rem 0;
+    border: 1px solid var(--line);
+    border-radius: .5rem;
+  }
+
+  tbody th {
+    background: var(--surface);
+    border-radius: .5rem .5rem 0 0;
+  }
+
+  tbody td:last-child {
+    border-bottom: 0;
+  }
+
+  .cell-label {
+    display: block;
+    font-weight: 700;
+  }
+}

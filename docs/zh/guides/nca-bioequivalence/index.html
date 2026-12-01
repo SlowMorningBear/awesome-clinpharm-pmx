@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>R 语言非房室分析（NCA）与生物等效性（BE）开源工具 | Awesome ClinPharm &amp; PMx</title>
+  <meta name="description" content="从浓度–时间数据计算暴露量，可以选 PKNCA 或 NonCompart。需要用图形界面检查 NCA 输入和设置时，可以看 aNCA。为生物等效性研究规划把握度时，参考 PowerTOST 或 Power2Stage，并按实际研究设计和适用指导原则确定分析方法。">
+  <link rel="canonical" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/zh/guides/nca-bioequivalence/">
+  <link rel="alternate" hreflang="en" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/guides/nca-bioequivalence/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/zh/guides/nca-bioequivalence/">
+  <link rel="alternate" hreflang="ko" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/ko/guides/nca-bioequivalence/">
+  <link rel="alternate" hreflang="x-default" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/guides/nca-bioequivalence/">
+  <link rel="stylesheet" href="../../../styles.css">
+</head>
+<body>
+  <a class="skip" href="#content">跳到正文</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../../">Awesome ClinPharm &amp; PMx</a>
+      <nav class="languages" aria-label="语言">
+        <a href="../../../guides/nca-bioequivalence/" lang="en" hreflang="en">English</a>
+        <a href="./" lang="zh-Hans" hreflang="zh-Hans" aria-current="page">简体中文</a>
+        <a href="../../../ko/guides/nca-bioequivalence/" lang="ko" hreflang="ko">한국어</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="shell">
+    <article>
+      <header class="hero guide-hero">
+        <h1>R 语言非房室分析（NCA）与生物等效性（BE）开源工具</h1>
+        <p class="lead">从浓度–时间数据计算暴露量，可以选 PKNCA 或 NonCompart。需要用图形界面检查 NCA 输入和设置时，可以看 aNCA。为生物等效性研究规划把握度时，参考 PowerTOST 或 Power2Stage，并按实际研究设计和适用指导原则确定分析方法。</p>
+      </header>
+      <section class="guide-section" aria-labelledby="resources">
+        <h2 id="resources">按分析任务选择 R 工具</h2>
+        <table role="table" aria-labelledby="resources">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th scope="col" role="columnheader">资源</th>
+              <th scope="col" role="columnheader">适合的任务</th>
+              <th scope="col" role="columnheader">需要核对</th>
+            </tr>
+          </thead>
+          <tbody role="rowgroup">
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://pknca.humanpredictions.com/">PKNCA</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">适合的任务</span>批量执行 NCA 并保存计算设置</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">需要核对</span>记录时间区间、积分方法、时间和浓度单位，以及终末相选点。</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://github.com/asancpt/NonCompart">NonCompart</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">适合的任务</span>计算 NCA 参数并输出标准化汇总</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">需要核对</span>对比数据前，先对齐包的计算假设和设置。</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://pharmaverse.github.io/aNCA/">aNCA</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">适合的任务</span>在 Shiny 界面检查数据和终末相选点</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">需要核对</span>保存复算所需的数据、参数设置和结果。</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://github.com/Detlew/PowerTOST">PowerTOST</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">适合的任务</span>估算计划中的生物等效性研究把握度或样本量</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">需要核对</span>记录设计、变异度假设、预期比值和目标把握度。</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://github.com/Detlew/Power2Stage">Power2Stage</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">适合的任务</span>评估两阶段设计的把握度和样本量分布</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">需要核对</span>记录期中决策规则及所用仿真方法。</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://github.com/Helmut01/replicateBE">replicateBE</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">适合的任务</span>对重复设计按 EMA 扩展界值（ABEL）方法分析</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">需要核对</span>确认研究设计与适用的规范支持该方法。</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+      <section class="guide-section measure" aria-labelledby="practice">
+        <h2 id="practice">怎样做可复现的比较</h2>
+        <ol class="steps">
+          <li>先核对单位、实际或名义采样时间，以及低于定量下限的数据处理规则。比较前固定这些选择。</li>
+          <li>用同一受试者的浓度–时间记录比较 Cmax、Tmax、AUC 和终末相斜率。记录积分与外推规则并排查结果差异。</li>
+          <li>分别保留个体 NCA 结果和研究层面的生物等效性分析结果。在 BE 输出旁记录研究设计、估计目标与分析过程。</li>
+        </ol>
+        <p><a href="https://github.com/SlowMorningBear/awesome-clinpharm-pmx/blob/main/README.zh-CN.md#4-%E9%9D%9E%E6%88%BF%E5%AE%A4%E5%88%86%E6%9E%90nca%E7%94%9F%E7%89%A9%E7%AD%89%E6%95%88%E6%80%A7beivivc-%E4%B8%8E%E6%BA%B6%E5%87%BA">查看完整目录中的 NCA、BE、IVIVC 和溶出工具。</a></p>
+      </section>
+    </article>
+    <nav class="guide-section related" aria-labelledby="related">
+      <h2 id="related">相关指南</h2>
+      <ul>
+        <li><a href="../poppk-tools/">开源群体药代动力学建模工具与 NONMEM 替代方案</a></li>
+        <li><a href="../korean-poppk-learning/">韩语群体药代动力学与定量药理学入门资源</a></li>
+      </ul>
+    </nav>
+  </main>
+  <footer class="site-footer">
+    <div class="shell"><a href="https://github.com/SlowMorningBear/awesome-clinpharm-pmx/blob/main/README.zh-CN.md">在 GitHub 上查看中文完整目录</a></div>
+  </footer>
+</body>
+</html>

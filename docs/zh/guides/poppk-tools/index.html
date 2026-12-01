@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>开源群体药代动力学建模工具与 NONMEM 替代方案 | Awesome ClinPharm &amp; PMx</title>
+  <meta name="description" content="如果需要在 R 中拟合群体药代动力学模型并继续仿真，可以从 nlmixr2 和 rxode2 入手。希望用自己编写的 R 模型函数做 SAEM 估计时，可以看 saemix。需要非参数群体分析时，可以看 Pmetrics。已有 NONMEM 环境时，PsN 和 Pharmpy 可用于组织或自动化分析流程。">
+  <link rel="canonical" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/zh/guides/poppk-tools/">
+  <link rel="alternate" hreflang="en" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/guides/poppk-tools/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/zh/guides/poppk-tools/">
+  <link rel="alternate" hreflang="ko" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/ko/guides/poppk-tools/">
+  <link rel="alternate" hreflang="x-default" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/guides/poppk-tools/">
+  <link rel="stylesheet" href="../../../styles.css">
+</head>
+<body>
+  <a class="skip" href="#content">跳到正文</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../../">Awesome ClinPharm &amp; PMx</a>
+      <nav class="languages" aria-label="语言">
+        <a href="../../../guides/poppk-tools/" lang="en" hreflang="en">English</a>
+        <a href="./" lang="zh-Hans" hreflang="zh-Hans" aria-current="page">简体中文</a>
+        <a href="../../../ko/guides/poppk-tools/" lang="ko" hreflang="ko">한국어</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="shell">
+    <article>
+      <header class="hero guide-hero">
+        <h1>开源群体药代动力学建模工具与 NONMEM 替代方案</h1>
+        <p class="lead">如果需要在 R 中拟合群体药代动力学模型并继续仿真，可以从 nlmixr2 和 rxode2 入手。希望用自己编写的 R 模型函数做 SAEM 估计时，可以看 saemix。需要非参数群体分析时，可以看 Pmetrics。已有 NONMEM 环境时，PsN 和 Pharmpy 可用于组织或自动化分析流程。</p>
+      </header>
+      <section class="guide-section" aria-labelledby="resources">
+        <h2 id="resources">按任务选择工具</h2>
+        <table role="table" aria-labelledby="resources">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th scope="col" role="columnheader">资源</th>
+              <th scope="col" role="columnheader">适合的任务</th>
+              <th scope="col" role="columnheader">需要核对</th>
+            </tr>
+          </thead>
+          <tbody role="rowgroup">
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://nlmixr2.org/">nlmixr2</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">适合的任务</span>在 R 中拟合群体 PK/PD 模型</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">需要核对</span>用同一个有文档说明的模型比较 FOCEi 与 SAEM，并用 rxode2 按同样的给药事件约定进行仿真。</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://github.com/iame-researchCenter/saemix">saemix</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">适合的任务</span>拟合在 R 中定义的非线性混合效应模型</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">需要核对</span>明确写出模型函数、随机效应结构和参数初值。</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://github.com/LAPKB/Pmetrics">Pmetrics</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">适合的任务</span>用 R 开展非参数群体建模</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">需要核对</span>迁移其他引擎的模型前，先核对数据格式和原项目中的示例。</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://github.com/nlmixr2/rxode2">rxode2</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">适合的任务</span>根据给定模型模拟浓度–时间曲线</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">需要核对</span>在事件表记录给药和采样。需要估计群体参数时，搭配相应的拟合引擎。</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://github.com/UUPharmacometrics/PsN">PsN</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">适合的任务</span>围绕 NONMEM 执行 bootstrap、VPC 和模型开发任务</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">需要核对</span>运行依赖已有的 NONMEM 环境。</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://github.com/pharmpy/pharmpy">Pharmpy</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">适合的任务</span>解析模型文件和自动化建模工作流</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">需要核对</span>先确认该工作流调用的估计引擎及其软件要求。</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+      <section class="guide-section measure" aria-labelledby="practice">
+        <h2 id="practice">更换拟合引擎前核对什么</h2>
+        <ol class="steps">
+          <li>先用同一批观测和给药记录复现基准结果，对齐房室、协变量和单位。</li>
+          <li>对齐低于定量下限数据的处理、残差模型、随机效应结构和参数变换。目标函数定义有差异时，结合模型假设核对参数估计和预测诊断。</li>
+          <li>在相同的时间点做小规模预测检查，比较典型个体曲线、变异、收敛和初值敏感性。保存软件版本、随机种子和控制流。</li>
+        </ol>
+        <p><a href="https://github.com/SlowMorningBear/awesome-clinpharm-pmx/blob/main/README.zh-CN.md#2-%E5%BC%80%E6%BA%90-poppk--nlme-%E5%BB%BA%E6%A8%A1%E4%B8%8E%E5%A4%9A%E8%AF%AD%E8%A8%80-ode-%E4%BB%BF%E7%9C%9F%E5%BC%95%E6%93%8E">在完整目录中查找更多 NLME 引擎、诊断和工作流工具。</a></p>
+      </section>
+    </article>
+    <nav class="guide-section related" aria-labelledby="related">
+      <h2 id="related">相关指南</h2>
+      <ul>
+        <li><a href="../nca-bioequivalence/">R 语言非房室分析（NCA）与生物等效性（BE）开源工具</a></li>
+        <li><a href="../korean-poppk-learning/">韩语群体药代动力学与定量药理学入门资源</a></li>
+      </ul>
+    </nav>
+  </main>
+  <footer class="site-footer">
+    <div class="shell"><a href="https://github.com/SlowMorningBear/awesome-clinpharm-pmx/blob/main/README.zh-CN.md">在 GitHub 上查看中文完整目录</a></div>
+  </footer>
+</body>
+</html>

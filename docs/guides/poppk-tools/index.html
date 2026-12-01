@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open-source PopPK modeling tools and NONMEM alternatives | Awesome ClinPharm &amp; PMx</title>
+  <meta name="description" content="Start with nlmixr2 if you need an R-native population PK fit and a linked simulation workflow. Consider saemix for an R model function fitted with SAEM, or Pmetrics for a nonparametric population analysis. If you already run NONMEM, PsN and Pharmpy help manage or automate that workflow.">
+  <link rel="canonical" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/guides/poppk-tools/">
+  <link rel="alternate" hreflang="en" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/guides/poppk-tools/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/zh/guides/poppk-tools/">
+  <link rel="alternate" hreflang="ko" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/ko/guides/poppk-tools/">
+  <link rel="alternate" hreflang="x-default" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/guides/poppk-tools/">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../../">Awesome ClinPharm &amp; PMx</a>
+      <nav class="languages" aria-label="Languages">
+        <a href="./" lang="en" hreflang="en" aria-current="page">English</a>
+        <a href="../../zh/guides/poppk-tools/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+        <a href="../../ko/guides/poppk-tools/" lang="ko" hreflang="ko">한국어</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="shell">
+    <article>
+      <header class="hero guide-hero">
+        <h1>Open-source PopPK modeling tools and NONMEM alternatives</h1>
+        <p class="lead">Start with nlmixr2 if you need an R-native population PK fit and a linked simulation workflow. Consider saemix for an R model function fitted with SAEM, or Pmetrics for a nonparametric population analysis. If you already run NONMEM, PsN and Pharmpy help manage or automate that workflow.</p>
+      </header>
+      <section class="guide-section" aria-labelledby="resources">
+        <h2 id="resources">Choose the tool by the job</h2>
+        <table role="table" aria-labelledby="resources">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th scope="col" role="columnheader">Resource</th>
+              <th scope="col" role="columnheader">Use it for</th>
+              <th scope="col" role="columnheader">What to check</th>
+            </tr>
+          </thead>
+          <tbody role="rowgroup">
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://nlmixr2.org/">nlmixr2</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">Use it for</span>Fit population PK/PD models in R</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">What to check</span>Compare FOCEi and SAEM for a documented model. Pair with rxode2 for simulation using the same event conventions.</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://github.com/iame-researchCenter/saemix">saemix</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">Use it for</span>Fit a nonlinear mixed-effects model specified in R</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">What to check</span>Implement the model function and set the random-effects structure and initial values explicitly.</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://github.com/LAPKB/Pmetrics">Pmetrics</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">Use it for</span>Explore nonparametric population modeling in R</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">What to check</span>Check the model examples and data format before reproducing a model from another engine.</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://github.com/nlmixr2/rxode2">rxode2</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">Use it for</span>Simulate concentration–time profiles from a defined model</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">What to check</span>Use an event table for dosing and sampling. Pair with an estimator when the population parameters are unknown.</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://github.com/UUPharmacometrics/PsN">PsN</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">Use it for</span>Run bootstraps, VPCs and model-building steps around NONMEM</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">What to check</span>The workflow runs against an existing NONMEM installation.</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://github.com/pharmpy/pharmpy">Pharmpy</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">Use it for</span>Parse and automate model-development workflows</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">What to check</span>Confirm the chosen estimation backend and its software requirements for each workflow.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+      <section class="guide-section measure" aria-labelledby="practice">
+        <h2 id="practice">Before changing engines</h2>
+        <ol class="steps">
+          <li>Reproduce a baseline with the same observations, dose records, compartment assignments, covariates and units.</li>
+          <li>Align below-quantification handling, residual error, random-effects structure and parameter transformations. Where objective functions differ, compare estimates and predictive diagnostics with the model assumptions in view.</li>
+          <li>Run a small prediction check on a shared observation grid. Compare typical profiles, variability, convergence and sensitivity to starting values. Save package versions, seeds and control files.</li>
+        </ol>
+        <p><a href="https://github.com/SlowMorningBear/awesome-clinpharm-pmx#2-open-source-nlme--ode-engines">Open the full catalog for NLME engines, model diagnostics and workflow tools.</a></p>
+      </section>
+    </article>
+    <nav class="guide-section related" aria-labelledby="related">
+      <h2 id="related">Related guides</h2>
+      <ul>
+        <li><a href="../nca-bioequivalence/">R tools for noncompartmental analysis and bioequivalence</a></li>
+        <li><a href="../korean-poppk-learning/">Korean-language resources for learning population pharmacokinetics</a></li>
+      </ul>
+    </nav>
+  </main>
+  <footer class="site-footer">
+    <div class="shell"><a href="https://github.com/SlowMorningBear/awesome-clinpharm-pmx">Full catalog on GitHub</a></div>
+  </footer>
+</body>
+</html>

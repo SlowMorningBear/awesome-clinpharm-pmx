@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>오픈소스 집단 약동학 모델링 도구와 NONMEM 대안 | Awesome ClinPharm &amp; PMx</title>
+  <meta name="description" content="R에서 집단 약동학 모델을 적합하고 이어서 시뮬레이션하려면 nlmixr2와 rxode2부터 살펴보세요. R로 작성한 모델 함수에 SAEM을 적용할 때는 saemix, 비모수 집단 모델링에는 Pmetrics를 검토할 수 있습니다. 기존 NONMEM 분석은 PsN과 Pharmpy로 관리하거나 자동화할 수 있습니다.">
+  <link rel="canonical" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/ko/guides/poppk-tools/">
+  <link rel="alternate" hreflang="en" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/guides/poppk-tools/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/zh/guides/poppk-tools/">
+  <link rel="alternate" hreflang="ko" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/ko/guides/poppk-tools/">
+  <link rel="alternate" hreflang="x-default" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/guides/poppk-tools/">
+  <link rel="stylesheet" href="../../../styles.css">
+</head>
+<body>
+  <a class="skip" href="#content">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../../">Awesome ClinPharm &amp; PMx</a>
+      <nav class="languages" aria-label="언어">
+        <a href="../../../guides/poppk-tools/" lang="en" hreflang="en">English</a>
+        <a href="../../../zh/guides/poppk-tools/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+        <a href="./" lang="ko" hreflang="ko" aria-current="page">한국어</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="shell">
+    <article>
+      <header class="hero guide-hero">
+        <h1>오픈소스 집단 약동학 모델링 도구와 NONMEM 대안</h1>
+        <p class="lead">R에서 집단 약동학 모델을 적합하고 이어서 시뮬레이션하려면 nlmixr2와 rxode2부터 살펴보세요. R로 작성한 모델 함수에 SAEM을 적용할 때는 saemix, 비모수 집단 모델링에는 Pmetrics를 검토할 수 있습니다. 기존 NONMEM 분석은 PsN과 Pharmpy로 관리하거나 자동화할 수 있습니다.</p>
+      </header>
+      <section class="guide-section" aria-labelledby="resources">
+        <h2 id="resources">분석 목적에 맞는 도구</h2>
+        <table role="table" aria-labelledby="resources">
+          <thead role="rowgroup">
+            <tr role="row">
+              <th scope="col" role="columnheader">자료</th>
+              <th scope="col" role="columnheader">활용할 작업</th>
+              <th scope="col" role="columnheader">확인할 점</th>
+            </tr>
+          </thead>
+          <tbody role="rowgroup">
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://nlmixr2.org/">nlmixr2</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">활용할 작업</span>R에서 집단 PK/PD 모델 적합</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">확인할 점</span>문서화된 같은 모델로 FOCEi와 SAEM을 비교합니다. 동일한 투여 이벤트 규칙을 사용해 rxode2로 시뮬레이션할 수 있습니다.</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://github.com/iame-researchCenter/saemix">saemix</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">활용할 작업</span>R 함수로 정의한 비선형 혼합효과 모델 적합</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">확인할 점</span>모델 함수, 무작위 효과 구조, 모수의 초깃값을 명시합니다.</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://github.com/LAPKB/Pmetrics">Pmetrics</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">활용할 작업</span>R에서 비모수 집단 모델링 수행</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">확인할 점</span>다른 엔진의 분석을 재현하기 전에 예제 모델과 데이터 형식을 확인합니다.</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://github.com/nlmixr2/rxode2">rxode2</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">활용할 작업</span>정의된 모델로 농도–시간 곡선 시뮬레이션</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">확인할 점</span>이벤트 표에 투여와 채혈을 기록합니다. 집단 모수 추정에는 적합 엔진을 함께 사용합니다.</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://github.com/UUPharmacometrics/PsN">PsN</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">활용할 작업</span>NONMEM의 부트스트랩, VPC 및 모델 개발 작업 실행</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">확인할 점</span>기존 NONMEM 설치 환경에서 실행합니다.</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://github.com/pharmpy/pharmpy">Pharmpy</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">활용할 작업</span>모델 파일을 읽고 모델 개발 작업 자동화</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">확인할 점</span>각 작업이 사용하는 추정 엔진과 필요한 소프트웨어를 확인합니다.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+      <section class="guide-section measure" aria-labelledby="practice">
+        <h2 id="practice">추정 엔진을 바꾸기 전에</h2>
+        <ol class="steps">
+          <li>같은 관측 자료, 투여 기록, 구획, 공변량과 단위를 사용해 기준 결과를 재현합니다.</li>
+          <li>정량한계 미만 자료의 처리, 잔차 오차, 무작위 효과 구조와 모수 변환을 맞춥니다. 목적함수 정의가 다를 때는 모델의 가정을 고려해 추정치와 예측 진단을 비교합니다.</li>
+          <li>같은 시점에서 작은 예측 실험을 실행하고 전형적인 농도 곡선, 변이, 수렴 여부와 초깃값 민감도를 확인합니다. 버전, 난수 시드와 제어 파일을 보관합니다.</li>
+        </ol>
+        <p><a href="https://github.com/SlowMorningBear/awesome-clinpharm-pmx#2-open-source-nlme--ode-engines">영문 전체 목록에서 NLME 엔진, 진단 도구와 워크플로를 더 살펴보세요.</a></p>
+      </section>
+    </article>
+    <nav class="guide-section related" aria-labelledby="related">
+      <h2 id="related">관련 가이드</h2>
+      <ul>
+        <li><a href="../nca-bioequivalence/">R을 이용한 비구획 분석(NCA)과 생물학적 동등성 평가</a></li>
+        <li><a href="../korean-poppk-learning/">한국어로 배우는 집단 약동학과 계량약리학</a></li>
+      </ul>
+    </nav>
+  </main>
+  <footer class="site-footer">
+    <div class="shell"><a href="https://github.com/SlowMorningBear/awesome-clinpharm-pmx">GitHub에서 영문 전체 목록 보기</a></div>
+  </footer>
+</body>
+</html>
