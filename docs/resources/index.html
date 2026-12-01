@@ -60,6 +60,9 @@
             <option value="pop">PopPK &amp; NLME</option>
           <option value="nca">NCA &amp; bioequivalence</option>
           <option value="pbpk">PBPK &amp; drug interactions</option>
+          <option value="tdm">Precision dosing &amp; TDM</option>
+          <option value="response">Exposure–response</option>
+          <option value="datasets">Open PK datasets</option>
           <option value="data">Data preparation &amp; QC</option>
           <option value="diagnostics">Model diagnostics</option>
           <option value="learning">Korean learning path</option>
@@ -67,7 +70,7 @@
         </div>
         <button class="button button-secondary" type="reset">Reset filters</button>
       </form>
-      <p class="result-count" id="resource-count" aria-live="polite" aria-atomic="true" data-template="{count} resources" data-singular="{count} resource">33 resources</p>
+      <p class="result-count" id="resource-count" aria-live="polite" aria-atomic="true" data-template="{count} resources" data-singular="{count} resource">45 resources</p>
       <p class="empty" id="resource-empty" hidden>No resources match these filters. Try another term or select all topics.</p>
       <ul class="resource-grid" id="resource-results">
         <li class="resource-card topic-pop" data-topic="pop" data-source="https://nlmixr2.org/">
@@ -177,6 +180,78 @@
           <h2><a href="https://mrgsolve.org/">mrgsolve <span aria-hidden="true">↗</span></a></h2>
           <p class="resource-task">Simulate model equations and dosing scenarios in R</p>
           <p class="resource-details">Supply and validate the physiology, equations and parameterization when coding a PBPK model.</p>
+        </li>
+        <li class="resource-card topic-tdm" data-topic="tdm" data-source="https://github.com/FelicienLL/mapbayr">
+          <p class="topic-name"><a href="../guides/precision-dosing-tdm/">Precision dosing &amp; TDM</a></p>
+          <h2><a href="https://github.com/FelicienLL/mapbayr">mapbayr <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">Estimate individual PK with an mrgsolve model.</p>
+          <p class="resource-details">Confirm the model’s units and intended population.</p>
+        </li>
+        <li class="resource-card topic-tdm" data-topic="tdm" data-source="https://github.com/levenc/posologyr">
+          <p class="topic-name"><a href="../guides/precision-dosing-tdm/">Precision dosing &amp; TDM</a></p>
+          <h2><a href="https://github.com/levenc/posologyr">posologyr <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">Run Bayesian estimation with rxode2 models.</p>
+          <p class="resource-details">Check supported event and observation formats.</p>
+        </li>
+        <li class="resource-card topic-tdm" data-topic="tdm" data-source="https://github.com/sotalya/tucuxi-core">
+          <p class="topic-name"><a href="../guides/precision-dosing-tdm/">Precision dosing &amp; TDM</a></p>
+          <h2><a href="https://github.com/sotalya/tucuxi-core">Tucuxi Core <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">Evaluate a standalone Bayesian forecasting engine.</p>
+          <p class="resource-details">Inspect the available drug models and versions.</p>
+        </li>
+        <li class="resource-card topic-tdm" data-topic="tdm" data-source="https://github.com/InsightRX/mipdeval">
+          <p class="topic-name"><a href="../guides/precision-dosing-tdm/">Precision dosing &amp; TDM</a></p>
+          <h2><a href="https://github.com/InsightRX/mipdeval">mipdeval <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">Compare model forecasts on historical TDM data.</p>
+          <p class="resource-details">Keep the forecast cutoff and error metrics fixed.</p>
+        </li>
+        <li class="resource-card topic-response" data-topic="response" data-source="https://github.com/openpharma/DoseFinding">
+          <p class="topic-name"><a href="../guides/exposure-response-dose-finding/">Exposure–response</a></p>
+          <h2><a href="https://github.com/openpharma/DoseFinding">DoseFinding <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">Plan and analyze dose-ranging studies with MCP-Mod.</p>
+          <p class="resource-details">Document candidate curves and contrast assumptions.</p>
+        </li>
+        <li class="resource-card topic-response" data-topic="response" data-source="https://github.com/openpharma/crmPack">
+          <p class="topic-name"><a href="../guides/exposure-response-dose-finding/">Exposure–response</a></p>
+          <h2><a href="https://github.com/openpharma/crmPack">crmPack <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">Simulate model-based dose-escalation designs.</p>
+          <p class="resource-details">Compare operating characteristics under several scenarios.</p>
+        </li>
+        <li class="resource-card topic-response" data-topic="response" data-source="https://github.com/Genentech/BayesERtools">
+          <p class="topic-name"><a href="../guides/exposure-response-dose-finding/">Exposure–response</a></p>
+          <h2><a href="https://github.com/Genentech/BayesERtools">BayesERtools <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">Fit Bayesian exposure–response models.</p>
+          <p class="resource-details">Check supported endpoints and prior choices.</p>
+        </li>
+        <li class="resource-card topic-response" data-topic="response" data-source="https://github.com/metrumresearchgroup/confounded-exposure-metrics">
+          <p class="topic-name"><a href="../guides/exposure-response-dose-finding/">Exposure–response</a></p>
+          <h2><a href="https://github.com/metrumresearchgroup/confounded-exposure-metrics">Confounded Exposure Metrics <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">Reproduce exposure-metric confounding examples.</p>
+          <p class="resource-details">Check whether exposure is measured before the outcome.</p>
+        </li>
+        <li class="resource-card topic-datasets" data-topic="datasets" data-source="https://github.com/nlmixr2/nlmixr2data">
+          <p class="topic-name"><a href="../guides/open-pk-datasets/">Open PK datasets</a></p>
+          <h2><a href="https://github.com/nlmixr2/nlmixr2data">nlmixr2data <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">Run a small PopPK practice example in R.</p>
+          <p class="resource-details">Identify simulated and observed datasets from their documentation.</p>
+        </li>
+        <li class="resource-card topic-datasets" data-topic="datasets" data-source="https://pk-db.com/">
+          <p class="topic-name"><a href="../guides/open-pk-datasets/">Open PK datasets</a></p>
+          <h2><a href="https://pk-db.com/">PK-DB <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">Find curated PK studies and concentration–time profiles.</p>
+          <p class="resource-details">Check the study citation, units and aggregation level.</p>
+        </li>
+        <li class="resource-card topic-datasets" data-topic="datasets" data-source="https://github.com/Open-Systems-Pharmacology/Database-for-observed-data">
+          <p class="topic-name"><a href="../guides/open-pk-datasets/">Open PK datasets</a></p>
+          <h2><a href="https://github.com/Open-Systems-Pharmacology/Database-for-observed-data">OSP Database for Observed Data <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">Find observed profiles for PBPK comparison.</p>
+          <p class="resource-details">Check the source study and how curves were digitized.</p>
+        </li>
+        <li class="resource-card topic-datasets" data-topic="datasets" data-source="https://github.com/mims-harvard/TDC">
+          <p class="topic-name"><a href="../guides/open-pk-datasets/">Open PK datasets</a></p>
+          <h2><a href="https://github.com/mims-harvard/TDC">Therapeutics Data Commons <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">Benchmark molecule-level ADME prediction.</p>
+          <p class="resource-details">Record the endpoint, split and metric version.</p>
         </li>
         <li class="resource-card topic-data" data-topic="data" data-source="https://pharmaverse.github.io/admiral/">
           <p class="topic-name"><a href="../guides/poppk-data-preparation/">Data preparation &amp; QC</a></p>

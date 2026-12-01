@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>공개 약동학 데이터셋과 벤치마크 | Awesome ClinPharm &amp; PMx</title>
+  <meta name="description" content="집단 약동학 모델 실습, 출판된 농도–시간 곡선과의 비교, 머신러닝 평가에 맞는 데이터를 찾습니다.">
+  <meta property="og:title" content="공개 약동학 데이터셋과 벤치마크">
+  <meta property="og:description" content="집단 약동학 모델 실습, 출판된 농도–시간 곡선과의 비교, 머신러닝 평가에 맞는 데이터를 찾습니다.">
+  <meta property="og:url" content="https://slowmorningbear.github.io/awesome-clinpharm-pmx/ko/guides/open-pk-datasets/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Awesome ClinPharm &amp; PMx">
+  <meta property="og:image" content="https://slowmorningbear.github.io/awesome-clinpharm-pmx/assets/lab.webp">
+  <link rel="canonical" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/ko/guides/open-pk-datasets/">
+  <link rel="alternate" hreflang="en" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/guides/open-pk-datasets/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/zh/guides/open-pk-datasets/">
+  <link rel="alternate" hreflang="ko" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/ko/guides/open-pk-datasets/">
+  <link rel="alternate" hreflang="x-default" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/guides/open-pk-datasets/">
+  <link rel="stylesheet" href="../../../styles.css">
+</head>
+<body>
+  <a class="skip" href="#content">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../../">
+        <span class="brand-mark" aria-hidden="true">+</span>
+        <span>Awesome ClinPharm &amp; PMx</span>
+      </a>
+      <nav class="primary-nav" aria-label="주 메뉴">
+        <a href="../../#guides" aria-current="true">주제별 가이드</a>
+        <a href="../../resources/">자료 모음</a>
+        <a href="https://github.com/SlowMorningBear/awesome-clinpharm-pmx">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+      <nav class="languages" aria-label="언어 선택">
+        <a href="../../../guides/open-pk-datasets/" lang="en" hreflang="en">English</a>
+        <a href="../../../zh/guides/open-pk-datasets/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+        <a href="./" lang="ko" hreflang="ko" aria-current="page">한국어</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="shell inner-page">
+    <nav class="breadcrumbs" aria-label="현재 위치">
+      <a href="../../">홈</a> <span aria-hidden="true">/</span> <span aria-current="page">공개 약동학 데이터</span>
+    </nav>
+    <header class="page-hero guide-hero topic-datasets">
+      <p class="topic-name">공개 약동학 데이터</p>
+      <h1>공개 약동학 데이터셋과 벤치마크</h1>
+      <p class="lead">집단 약동학 모델 실습, 출판된 농도–시간 곡선과의 비교, 머신러닝 평가에 맞는 데이터를 찾습니다.</p>
+    </header>
+    <div class="article-layout">
+      <aside class="page-aside">
+        <nav aria-labelledby="toc-title">
+          <h2 id="toc-title">이 페이지의 목차</h2>
+          <ul>
+          <li><a href="#start">어디서 시작할까요?</a></li>
+          <li><a href="#resources">도구와 데이터</a></li>
+          <li><a href="#workflow">빠른 점검</a></li>
+          </ul>
+        </nav>
+        <a class="text-link" href="../../resources/?topic=datasets">이 주제의 자료 보기</a>
+      </aside>
+      <article>
+        <section id="start" class="guide-section" aria-labelledby="start-title">
+          <h2 id="start-title">어디서 시작할까요?</h2>
+          <dl class="decision-grid">
+            <div class="decision"><dt>집단 약동학 분석 실습</dt><dd>nlmixr2data에서 문서화된 예제를 고릅니다.</dd></div>
+            <div class="decision"><dt>출판된 곡선과 비교</dt><dd>PK-DB 또는 OSP 관측 데이터 모음을 확인합니다.</dd></div>
+          </dl>
+        </section>
+        <section id="resources" class="guide-section" aria-labelledby="resources-title">
+          <h2 id="resources-title">도구와 데이터</h2>
+          <table role="table" aria-labelledby="resources-title">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th scope="col" role="columnheader">자료</th>
+                <th scope="col" role="columnheader">활용할 작업</th>
+                <th scope="col" role="columnheader">확인할 점</th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup">
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://github.com/nlmixr2/nlmixr2data">nlmixr2data</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">활용할 작업</span>R로 집단 약동학 예제를 실행합니다.</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">확인할 점</span>문서에서 모의 데이터와 관측 데이터를 확인합니다.</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://pk-db.com/">PK-DB</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">활용할 작업</span>정리된 약동학 연구와 농도–시간 곡선을 찾습니다.</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">확인할 점</span>연구 인용, 단위와 요약 수준을 확인합니다.</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://github.com/Open-Systems-Pharmacology/Database-for-observed-data">OSP Database for Observed Data</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">활용할 작업</span>PBPK 모델과 비교할 관측 곡선을 찾습니다.</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">확인할 점</span>원 연구와 곡선의 디지털화 방법을 확인합니다.</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://github.com/mims-harvard/TDC">Therapeutics Data Commons</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">활용할 작업</span>분자 수준의 ADME 예측을 비교합니다.</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">확인할 점</span>평가변수, 데이터 분할과 지표 정의를 기록합니다.</td>
+            </tr>
+            </tbody>
+          </table>
+        </section>
+        <section id="workflow" class="guide-section workflow" aria-labelledby="workflow-title">
+          <h2 id="workflow-title">빠른 점검</h2>
+          <ol>
+            <li>출처, 버전과 라이선스를 데이터와 함께 보관합니다.</li>
+            <li>투여 경로, 용량, 시간과 농도 단위를 맞춥니다.</li>
+            <li>학습과 평가 데이터 사이의 정보 누출을 막습니다.</li>
+          </ol>
+          <p><a class="text-link" href="https://github.com/SlowMorningBear/awesome-clinpharm-pmx#11-open-clinical-pk-datasets-benchmarks--awesome-lists">영문 전체 목록에서 데이터셋과 벤치마크를 더 찾아보세요.</a></p>
+        </section>
+        <nav class="guide-section related" aria-labelledby="related-title">
+          <h2 id="related-title">관련 가이드</h2>
+          <ul>
+          <li><a href="../poppk-data-preparation/">집단 약동학 데이터셋 준비와 품질 점검</a></li>
+          <li><a href="../poppk-tools/">오픈소스 집단 약동학 모델링 도구와 NONMEM 대안</a></li>
+          </ul>
+        </nav>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div><strong>Awesome ClinPharm &amp; PMx</strong><p>임상 약동학과 계량약리학을 위한 오픈소스 자료입니다.</p></div>
+      <a class="text-link" href="https://github.com/SlowMorningBear/awesome-clinpharm-pmx">GitHub 영문 목록 열기</a>
+    </div>
+  </footer>
+</body>
+</html>

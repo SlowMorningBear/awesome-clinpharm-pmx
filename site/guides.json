@@ -248,6 +248,108 @@
         "Change one assumption at a time and record which outputs move. Evaluate new predictions against appropriate data and document uncertainty."
       ],
       "next": "Browse the full PBPK, IVIVE, DDI and special-populations catalog."
+    },
+    "tdm": {
+      "title": "Precision dosing and TDM tools",
+      "lead": "Compare Bayesian forecasting engines and tools for retrospective model-informed precision dosing (MIPD) evaluation.",
+      "h2": "Tools and datasets",
+      "rows": [
+        [
+          "mapbayr",
+          "Estimate individual PK with an mrgsolve model.",
+          "Confirm the model’s units and intended population."
+        ],
+        [
+          "posologyr",
+          "Run Bayesian estimation with rxode2 models.",
+          "Check supported event and observation formats."
+        ],
+        [
+          "tucuxi",
+          "Evaluate a standalone Bayesian forecasting engine.",
+          "Inspect the available drug models and versions."
+        ],
+        [
+          "mipdeval",
+          "Compare model forecasts on historical TDM data.",
+          "Keep the forecast cutoff and error metrics fixed."
+        ]
+      ],
+      "checksTitle": "Quick checks",
+      "checks": [
+        "Confirm actual administration and sampling times.",
+        "Evaluate only with data available at the forecast cutoff.",
+        "Report bias and error by population and sampling schedule."
+      ],
+      "next": "See the full precision dosing and TDM catalog."
+    },
+    "response": {
+      "title": "Exposure–response and dose-finding tools",
+      "lead": "Choose between dose-escalation simulation, dose-ranging analysis and modeling with measured or predicted exposure.",
+      "h2": "Tools and datasets",
+      "rows": [
+        [
+          "dosefinding",
+          "Plan and analyze dose-ranging studies with MCP-Mod.",
+          "Document candidate curves and contrast assumptions."
+        ],
+        [
+          "crmpack",
+          "Simulate model-based dose-escalation designs.",
+          "Compare operating characteristics under several scenarios."
+        ],
+        [
+          "bayesertools",
+          "Fit Bayesian exposure–response models.",
+          "Check supported endpoints and prior choices."
+        ],
+        [
+          "confounding",
+          "Reproduce exposure-metric confounding examples.",
+          "Check whether exposure is measured before the outcome."
+        ]
+      ],
+      "checksTitle": "Quick checks",
+      "checks": [
+        "Define the endpoint, exposure metric and time window.",
+        "Record covariates and assumptions before fitting.",
+        "Report uncertainty across candidate models and scenarios."
+      ],
+      "next": "See the full dose-finding and clinical pharmacology catalog."
+    },
+    "datasets": {
+      "title": "Open pharmacokinetic datasets and benchmarks",
+      "lead": "Find data for a first PopPK fit, comparison with published PK profiles or a machine-learning benchmark.",
+      "h2": "Tools and datasets",
+      "rows": [
+        [
+          "nlmixr2data",
+          "Run a small PopPK practice example in R.",
+          "Identify simulated and observed datasets from their documentation."
+        ],
+        [
+          "pkdb",
+          "Find curated PK studies and concentration–time profiles.",
+          "Check the study citation, units and aggregation level."
+        ],
+        [
+          "ospobs",
+          "Find observed profiles for PBPK comparison.",
+          "Check the source study and how curves were digitized."
+        ],
+        [
+          "tdc",
+          "Benchmark molecule-level ADME prediction.",
+          "Record the endpoint, split and metric version."
+        ]
+      ],
+      "checksTitle": "Quick checks",
+      "checks": [
+        "Keep the source citation, release and license with the data.",
+        "Align route, dose, time and concentration units.",
+        "Prevent leakage between training and evaluation splits."
+      ],
+      "next": "See more datasets and benchmarks in the full catalog."
     }
   },
   "zh": {
@@ -499,6 +601,108 @@
         "每次改变一个假设，记录哪些结果受影响。用适当数据评价新预测，并记录不确定性。"
       ],
       "next": "查看完整目录中的 PBPK、IVIVE、DDI 与特殊人群资源。"
+    },
+    "tdm": {
+      "title": "精准给药与治疗药物监测（TDM）工具",
+      "lead": "比较贝叶斯预测引擎，以及利用历史数据评价模型引导精准给药（MIPD）表现的工具。",
+      "h2": "工具与数据",
+      "rows": [
+        [
+          "mapbayr",
+          "用 mrgsolve 模型估计个体 PK。",
+          "核对模型单位及适用人群。"
+        ],
+        [
+          "posologyr",
+          "基于 rxode2 模型做贝叶斯估计。",
+          "检查支持的事件和观测格式。"
+        ],
+        [
+          "tucuxi",
+          "评价独立的贝叶斯预测引擎。",
+          "核对可用药物模型及版本。"
+        ],
+        [
+          "mipdeval",
+          "比较模型在历史 TDM 数据上的预测。",
+          "统一预测截点和误差指标。"
+        ]
+      ],
+      "checksTitle": "快速核对",
+      "checks": [
+        "核对实际给药和采样时间。",
+        "预测时只使用截止时点已知的数据。",
+        "按人群和采样方案报告偏差与误差。"
+      ],
+      "next": "查看完整的精准给药与 TDM 目录。"
+    },
+    "response": {
+      "title": "暴露–反应与剂量探索工具",
+      "lead": "按研究问题选择剂量递增模拟、剂量范围研究分析，或基于实测和预测暴露的建模工具。",
+      "h2": "工具与数据",
+      "rows": [
+        [
+          "dosefinding",
+          "用 MCP-Mod 设计和分析剂量范围研究。",
+          "记录候选曲线与对比假设。"
+        ],
+        [
+          "crmpack",
+          "模拟基于模型的剂量递增设计。",
+          "在多个情景下比较设计运行特征。"
+        ],
+        [
+          "bayesertools",
+          "拟合贝叶斯暴露–反应模型。",
+          "核对支持的终点和先验设置。"
+        ],
+        [
+          "confounding",
+          "复现暴露指标混杂的示例。",
+          "核对暴露测量与结局的时间顺序。"
+        ]
+      ],
+      "checksTitle": "快速核对",
+      "checks": [
+        "明确终点、暴露指标和时间窗口。",
+        "拟合前记录协变量及假设。",
+        "报告各候选模型和情景下的不确定性。"
+      ],
+      "next": "查看完整的剂量探索与临床药理目录。"
+    },
+    "datasets": {
+      "title": "公开药代动力学数据集与基准",
+      "lead": "查找适合练习 PopPK 拟合、对照已发表药代曲线或评估机器学习模型的数据。",
+      "h2": "工具与数据",
+      "rows": [
+        [
+          "nlmixr2data",
+          "在 R 中跑通一个 PopPK 示例。",
+          "查阅文档以区分模拟数据与观测数据。"
+        ],
+        [
+          "pkdb",
+          "查找整理后的 PK 研究和浓度–时间曲线。",
+          "核对原始引用、单位及汇总层级。"
+        ],
+        [
+          "ospobs",
+          "为 PBPK 模型查找观测曲线。",
+          "检查源研究和曲线数字化处理方式。"
+        ],
+        [
+          "tdc",
+          "比较分子层面的 ADME 预测方法。",
+          "记录终点、数据划分和指标定义。"
+        ]
+      ],
+      "checksTitle": "快速核对",
+      "checks": [
+        "跟数据一起保存引用、版本和许可。",
+        "对齐给药途径、剂量、时间与浓度单位。",
+        "避免训练与评估数据之间的信息泄漏。"
+      ],
+      "next": "在完整目录中查找更多数据集与基准。"
     }
   },
   "ko": {
@@ -750,6 +954,108 @@
         "가정을 하나씩 바꾸어 영향받는 결과를 기록합니다. 적절한 자료로 새 예측을 평가하고 불확실성을 문서화합니다."
       ],
       "next": "영문 전체 목록에서 PBPK, IVIVE, DDI 및 특수 집단 자료를 살펴보세요."
+    },
+    "tdm": {
+      "title": "정밀 투여와 치료약물농도 모니터링(TDM) 도구",
+      "lead": "베이지안 예측 도구와 과거 TDM 자료로 모델 기반 정밀 투여(MIPD)의 예측 성능을 평가하는 도구를 비교합니다.",
+      "h2": "도구와 데이터",
+      "rows": [
+        [
+          "mapbayr",
+          "mrgsolve 모델로 개인 약동학 모수를 추정합니다.",
+          "모델의 단위와 적용 대상 집단을 확인합니다."
+        ],
+        [
+          "posologyr",
+          "rxode2 모델로 베이지안 추정을 수행합니다.",
+          "지원하는 이벤트와 관측값 형식을 확인합니다."
+        ],
+        [
+          "tucuxi",
+          "독립형 베이지안 예측 엔진을 평가합니다.",
+          "사용 가능한 약물 모델과 버전을 확인합니다."
+        ],
+        [
+          "mipdeval",
+          "과거 TDM 자료에서 모델별 예측을 비교합니다.",
+          "예측 기준 시점과 오차 지표를 통일합니다."
+        ]
+      ],
+      "checksTitle": "빠른 점검",
+      "checks": [
+        "실제 투여 및 채혈 시각을 확인합니다.",
+        "예측 시점에 알 수 있었던 자료만 사용합니다.",
+        "집단 및 채혈 일정별로 편향과 오차를 보고합니다."
+      ],
+      "next": "영문 전체 목록에서 정밀 투여와 TDM 도구를 찾아보세요."
+    },
+    "response": {
+      "title": "노출–반응 분석과 용량 탐색 도구",
+      "lead": "연구 질문에 맞춰 용량 증량 시뮬레이션, 용량 범위 연구 분석 또는 노출–반응 모델링 도구를 고릅니다.",
+      "h2": "도구와 데이터",
+      "rows": [
+        [
+          "dosefinding",
+          "MCP-Mod로 용량 범위 연구를 설계하고 분석합니다.",
+          "후보 곡선과 대비의 가정을 기록합니다."
+        ],
+        [
+          "crmpack",
+          "모델 기반 용량 증량 설계를 시뮬레이션합니다.",
+          "여러 시나리오에서 설계의 운영 특성을 비교합니다."
+        ],
+        [
+          "bayesertools",
+          "베이지안 노출–반응 모델을 적합합니다.",
+          "지원하는 평가변수와 사전분포를 확인합니다."
+        ],
+        [
+          "confounding",
+          "노출 지표의 교란 사례를 재현합니다.",
+          "노출 측정과 결과 발생의 시간 순서를 확인합니다."
+        ]
+      ],
+      "checksTitle": "빠른 점검",
+      "checks": [
+        "평가변수, 노출 지표와 분석 기간을 정합니다.",
+        "적합 전에 공변량과 가정을 기록합니다.",
+        "후보 모델과 시나리오별 불확실성을 보고합니다."
+      ],
+      "next": "영문 전체 목록에서 용량 탐색과 임상약리학 자료를 찾아보세요."
+    },
+    "datasets": {
+      "title": "공개 약동학 데이터셋과 벤치마크",
+      "lead": "집단 약동학 모델 실습, 출판된 농도–시간 곡선과의 비교, 머신러닝 평가에 맞는 데이터를 찾습니다.",
+      "h2": "도구와 데이터",
+      "rows": [
+        [
+          "nlmixr2data",
+          "R로 집단 약동학 예제를 실행합니다.",
+          "문서에서 모의 데이터와 관측 데이터를 확인합니다."
+        ],
+        [
+          "pkdb",
+          "정리된 약동학 연구와 농도–시간 곡선을 찾습니다.",
+          "연구 인용, 단위와 요약 수준을 확인합니다."
+        ],
+        [
+          "ospobs",
+          "PBPK 모델과 비교할 관측 곡선을 찾습니다.",
+          "원 연구와 곡선의 디지털화 방법을 확인합니다."
+        ],
+        [
+          "tdc",
+          "분자 수준의 ADME 예측을 비교합니다.",
+          "평가변수, 데이터 분할과 지표 정의를 기록합니다."
+        ]
+      ],
+      "checksTitle": "빠른 점검",
+      "checks": [
+        "출처, 버전과 라이선스를 데이터와 함께 보관합니다.",
+        "투여 경로, 용량, 시간과 농도 단위를 맞춥니다.",
+        "학습과 평가 데이터 사이의 정보 누출을 막습니다."
+      ],
+      "next": "영문 전체 목록에서 데이터셋과 벤치마크를 더 찾아보세요."
     }
   }
 }

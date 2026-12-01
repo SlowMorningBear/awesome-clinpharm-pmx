@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>公开药代动力学数据集与基准 | Awesome ClinPharm &amp; PMx</title>
+  <meta name="description" content="查找适合练习 PopPK 拟合、对照已发表药代曲线或评估机器学习模型的数据。">
+  <meta property="og:title" content="公开药代动力学数据集与基准">
+  <meta property="og:description" content="查找适合练习 PopPK 拟合、对照已发表药代曲线或评估机器学习模型的数据。">
+  <meta property="og:url" content="https://slowmorningbear.github.io/awesome-clinpharm-pmx/zh/guides/open-pk-datasets/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Awesome ClinPharm &amp; PMx">
+  <meta property="og:image" content="https://slowmorningbear.github.io/awesome-clinpharm-pmx/assets/lab.webp">
+  <link rel="canonical" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/zh/guides/open-pk-datasets/">
+  <link rel="alternate" hreflang="en" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/guides/open-pk-datasets/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/zh/guides/open-pk-datasets/">
+  <link rel="alternate" hreflang="ko" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/ko/guides/open-pk-datasets/">
+  <link rel="alternate" hreflang="x-default" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/guides/open-pk-datasets/">
+  <link rel="stylesheet" href="../../../styles.css">
+</head>
+<body>
+  <a class="skip" href="#content">跳到正文</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../../">
+        <span class="brand-mark" aria-hidden="true">+</span>
+        <span>Awesome ClinPharm &amp; PMx</span>
+      </a>
+      <nav class="primary-nav" aria-label="主导航">
+        <a href="../../#guides" aria-current="true">专题指南</a>
+        <a href="../../resources/">资源库</a>
+        <a href="https://github.com/SlowMorningBear/awesome-clinpharm-pmx/blob/main/README.zh-CN.md">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+      <nav class="languages" aria-label="切换语言">
+        <a href="../../../guides/open-pk-datasets/" lang="en" hreflang="en">English</a>
+        <a href="./" lang="zh-Hans" hreflang="zh-Hans" aria-current="page">简体中文</a>
+        <a href="../../../ko/guides/open-pk-datasets/" lang="ko" hreflang="ko">한국어</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="shell inner-page">
+    <nav class="breadcrumbs" aria-label="页面路径">
+      <a href="../../">首页</a> <span aria-hidden="true">/</span> <span aria-current="page">公开 PK 数据</span>
+    </nav>
+    <header class="page-hero guide-hero topic-datasets">
+      <p class="topic-name">公开 PK 数据</p>
+      <h1>公开药代动力学数据集与基准</h1>
+      <p class="lead">查找适合练习 PopPK 拟合、对照已发表药代曲线或评估机器学习模型的数据。</p>
+    </header>
+    <div class="article-layout">
+      <aside class="page-aside">
+        <nav aria-labelledby="toc-title">
+          <h2 id="toc-title">本页目录</h2>
+          <ul>
+          <li><a href="#start">从哪里入手</a></li>
+          <li><a href="#resources">工具与数据</a></li>
+          <li><a href="#workflow">快速核对</a></li>
+          </ul>
+        </nav>
+        <a class="text-link" href="../../resources/?topic=datasets">查看本专题资源</a>
+      </aside>
+      <article>
+        <section id="start" class="guide-section" aria-labelledby="start-title">
+          <h2 id="start-title">从哪里入手</h2>
+          <dl class="decision-grid">
+            <div class="decision"><dt>练习 PopPK 拟合</dt><dd>从 nlmixr2data 中选有文档的示例。</dd></div>
+            <div class="decision"><dt>对照已发表曲线</dt><dd>查看 PK-DB 或 OSP 观测数据库。</dd></div>
+          </dl>
+        </section>
+        <section id="resources" class="guide-section" aria-labelledby="resources-title">
+          <h2 id="resources-title">工具与数据</h2>
+          <table role="table" aria-labelledby="resources-title">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th scope="col" role="columnheader">资源</th>
+                <th scope="col" role="columnheader">适用任务</th>
+                <th scope="col" role="columnheader">核对要点</th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup">
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://github.com/nlmixr2/nlmixr2data">nlmixr2data</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">适用任务</span>在 R 中跑通一个 PopPK 示例。</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">核对要点</span>查阅文档以区分模拟数据与观测数据。</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://pk-db.com/">PK-DB</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">适用任务</span>查找整理后的 PK 研究和浓度–时间曲线。</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">核对要点</span>核对原始引用、单位及汇总层级。</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://github.com/Open-Systems-Pharmacology/Database-for-observed-data">OSP Database for Observed Data</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">适用任务</span>为 PBPK 模型查找观测曲线。</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">核对要点</span>检查源研究和曲线数字化处理方式。</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://github.com/mims-harvard/TDC">Therapeutics Data Commons</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">适用任务</span>比较分子层面的 ADME 预测方法。</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">核对要点</span>记录终点、数据划分和指标定义。</td>
+            </tr>
+            </tbody>
+          </table>
+        </section>
+        <section id="workflow" class="guide-section workflow" aria-labelledby="workflow-title">
+          <h2 id="workflow-title">快速核对</h2>
+          <ol>
+            <li>跟数据一起保存引用、版本和许可。</li>
+            <li>对齐给药途径、剂量、时间与浓度单位。</li>
+            <li>避免训练与评估数据之间的信息泄漏。</li>
+          </ol>
+          <p><a class="text-link" href="https://github.com/SlowMorningBear/awesome-clinpharm-pmx/blob/main/README.zh-CN.md#11-%E5%BC%80%E6%BA%90%E4%B8%B4%E5%BA%8A-pk-%E6%95%B0%E6%8D%AE%E9%9B%86%E5%9F%BA%E5%87%86%E4%B8%8E%E7%B2%BE%E9%80%89%E7%B4%A2%E5%BC%95">在完整目录中查找更多数据集与基准。</a></p>
+        </section>
+        <nav class="guide-section related" aria-labelledby="related-title">
+          <h2 id="related-title">继续探索</h2>
+          <ul>
+          <li><a href="../poppk-data-preparation/">群体药代动力学建模数据准备与质控</a></li>
+          <li><a href="../poppk-tools/">开源群体药代动力学建模工具与 NONMEM 替代方案</a></li>
+          </ul>
+        </nav>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div><strong>Awesome ClinPharm &amp; PMx</strong><p>面向临床药代动力学与定量药理学的开源资源。</p></div>
+      <a class="text-link" href="https://github.com/SlowMorningBear/awesome-clinpharm-pmx/blob/main/README.zh-CN.md">打开 GitHub 中文目录</a>
+    </div>
+  </footer>
+</body>
+</html>

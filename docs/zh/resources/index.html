@@ -60,6 +60,9 @@
             <option value="pop">PopPK 与 NLME</option>
           <option value="nca">NCA 与生物等效性</option>
           <option value="pbpk">PBPK 与药物相互作用</option>
+          <option value="tdm">精准给药与 TDM</option>
+          <option value="response">暴露–反应与剂量探索</option>
+          <option value="datasets">公开 PK 数据</option>
           <option value="data">数据准备与质控</option>
           <option value="diagnostics">模型诊断</option>
           <option value="learning">韩语学习路线</option>
@@ -67,7 +70,7 @@
         </div>
         <button class="button button-secondary" type="reset">重置筛选</button>
       </form>
-      <p class="result-count" id="resource-count" aria-live="polite" aria-atomic="true" data-template="{count} 项资源" data-singular="{count} 项资源">33 项资源</p>
+      <p class="result-count" id="resource-count" aria-live="polite" aria-atomic="true" data-template="{count} 项资源" data-singular="{count} 项资源">45 项资源</p>
       <p class="empty" id="resource-empty" hidden>没有匹配的资源。请换个关键词，或选择全部专题。</p>
       <ul class="resource-grid" id="resource-results">
         <li class="resource-card topic-pop" data-topic="pop" data-source="https://nlmixr2.org/">
@@ -177,6 +180,78 @@
           <h2><a href="https://mrgsolve.org/">mrgsolve <span aria-hidden="true">↗</span></a></h2>
           <p class="resource-task">在 R 中模拟自定义模型方程与给药情景</p>
           <p class="resource-details">自行编写 PBPK 模型时，需要提供并核对生理结构、方程和参数。</p>
+        </li>
+        <li class="resource-card topic-tdm" data-topic="tdm" data-source="https://github.com/FelicienLL/mapbayr">
+          <p class="topic-name"><a href="../guides/precision-dosing-tdm/">精准给药与 TDM</a></p>
+          <h2><a href="https://github.com/FelicienLL/mapbayr">mapbayr <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">用 mrgsolve 模型估计个体 PK。</p>
+          <p class="resource-details">核对模型单位及适用人群。</p>
+        </li>
+        <li class="resource-card topic-tdm" data-topic="tdm" data-source="https://github.com/levenc/posologyr">
+          <p class="topic-name"><a href="../guides/precision-dosing-tdm/">精准给药与 TDM</a></p>
+          <h2><a href="https://github.com/levenc/posologyr">posologyr <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">基于 rxode2 模型做贝叶斯估计。</p>
+          <p class="resource-details">检查支持的事件和观测格式。</p>
+        </li>
+        <li class="resource-card topic-tdm" data-topic="tdm" data-source="https://github.com/sotalya/tucuxi-core">
+          <p class="topic-name"><a href="../guides/precision-dosing-tdm/">精准给药与 TDM</a></p>
+          <h2><a href="https://github.com/sotalya/tucuxi-core">Tucuxi Core <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">评价独立的贝叶斯预测引擎。</p>
+          <p class="resource-details">核对可用药物模型及版本。</p>
+        </li>
+        <li class="resource-card topic-tdm" data-topic="tdm" data-source="https://github.com/InsightRX/mipdeval">
+          <p class="topic-name"><a href="../guides/precision-dosing-tdm/">精准给药与 TDM</a></p>
+          <h2><a href="https://github.com/InsightRX/mipdeval">mipdeval <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">比较模型在历史 TDM 数据上的预测。</p>
+          <p class="resource-details">统一预测截点和误差指标。</p>
+        </li>
+        <li class="resource-card topic-response" data-topic="response" data-source="https://github.com/openpharma/DoseFinding">
+          <p class="topic-name"><a href="../guides/exposure-response-dose-finding/">暴露–反应与剂量探索</a></p>
+          <h2><a href="https://github.com/openpharma/DoseFinding">DoseFinding <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">用 MCP-Mod 设计和分析剂量范围研究。</p>
+          <p class="resource-details">记录候选曲线与对比假设。</p>
+        </li>
+        <li class="resource-card topic-response" data-topic="response" data-source="https://github.com/openpharma/crmPack">
+          <p class="topic-name"><a href="../guides/exposure-response-dose-finding/">暴露–反应与剂量探索</a></p>
+          <h2><a href="https://github.com/openpharma/crmPack">crmPack <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">模拟基于模型的剂量递增设计。</p>
+          <p class="resource-details">在多个情景下比较设计运行特征。</p>
+        </li>
+        <li class="resource-card topic-response" data-topic="response" data-source="https://github.com/Genentech/BayesERtools">
+          <p class="topic-name"><a href="../guides/exposure-response-dose-finding/">暴露–反应与剂量探索</a></p>
+          <h2><a href="https://github.com/Genentech/BayesERtools">BayesERtools <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">拟合贝叶斯暴露–反应模型。</p>
+          <p class="resource-details">核对支持的终点和先验设置。</p>
+        </li>
+        <li class="resource-card topic-response" data-topic="response" data-source="https://github.com/metrumresearchgroup/confounded-exposure-metrics">
+          <p class="topic-name"><a href="../guides/exposure-response-dose-finding/">暴露–反应与剂量探索</a></p>
+          <h2><a href="https://github.com/metrumresearchgroup/confounded-exposure-metrics">Confounded Exposure Metrics <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">复现暴露指标混杂的示例。</p>
+          <p class="resource-details">核对暴露测量与结局的时间顺序。</p>
+        </li>
+        <li class="resource-card topic-datasets" data-topic="datasets" data-source="https://github.com/nlmixr2/nlmixr2data">
+          <p class="topic-name"><a href="../guides/open-pk-datasets/">公开 PK 数据</a></p>
+          <h2><a href="https://github.com/nlmixr2/nlmixr2data">nlmixr2data <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">在 R 中跑通一个 PopPK 示例。</p>
+          <p class="resource-details">查阅文档以区分模拟数据与观测数据。</p>
+        </li>
+        <li class="resource-card topic-datasets" data-topic="datasets" data-source="https://pk-db.com/">
+          <p class="topic-name"><a href="../guides/open-pk-datasets/">公开 PK 数据</a></p>
+          <h2><a href="https://pk-db.com/">PK-DB <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">查找整理后的 PK 研究和浓度–时间曲线。</p>
+          <p class="resource-details">核对原始引用、单位及汇总层级。</p>
+        </li>
+        <li class="resource-card topic-datasets" data-topic="datasets" data-source="https://github.com/Open-Systems-Pharmacology/Database-for-observed-data">
+          <p class="topic-name"><a href="../guides/open-pk-datasets/">公开 PK 数据</a></p>
+          <h2><a href="https://github.com/Open-Systems-Pharmacology/Database-for-observed-data">OSP Database for Observed Data <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">为 PBPK 模型查找观测曲线。</p>
+          <p class="resource-details">检查源研究和曲线数字化处理方式。</p>
+        </li>
+        <li class="resource-card topic-datasets" data-topic="datasets" data-source="https://github.com/mims-harvard/TDC">
+          <p class="topic-name"><a href="../guides/open-pk-datasets/">公开 PK 数据</a></p>
+          <h2><a href="https://github.com/mims-harvard/TDC">Therapeutics Data Commons <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">比较分子层面的 ADME 预测方法。</p>
+          <p class="resource-details">记录终点、数据划分和指标定义。</p>
         </li>
         <li class="resource-card topic-data" data-topic="data" data-source="https://pharmaverse.github.io/admiral/">
           <p class="topic-name"><a href="../guides/poppk-data-preparation/">数据准备与质控</a></p>

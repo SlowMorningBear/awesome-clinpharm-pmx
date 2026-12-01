@@ -130,5 +130,53 @@
   "mrgsolve": [
     "mrgsolve",
     "https://mrgsolve.org/"
+  ],
+  "mapbayr": [
+    "mapbayr",
+    "https://github.com/FelicienLL/mapbayr"
+  ],
+  "posologyr": [
+    "posologyr",
+    "https://github.com/levenc/posologyr"
+  ],
+  "tucuxi": [
+    "Tucuxi Core",
+    "https://github.com/sotalya/tucuxi-core"
+  ],
+  "mipdeval": [
+    "mipdeval",
+    "https://github.com/InsightRX/mipdeval"
+  ],
+  "dosefinding": [
+    "DoseFinding",
+    "https://github.com/openpharma/DoseFinding"
+  ],
+  "crmpack": [
+    "crmPack",
+    "https://github.com/openpharma/crmPack"
+  ],
+  "bayesertools": [
+    "BayesERtools",
+    "https://github.com/Genentech/BayesERtools"
+  ],
+  "confounding": [
+    "Confounded Exposure Metrics",
+    "https://github.com/metrumresearchgroup/confounded-exposure-metrics"
+  ],
+  "pkdb": [
+    "PK-DB",
+    "https://pk-db.com/"
+  ],
+  "ospobs": [
+    "OSP Database for Observed Data",
+    "https://github.com/Open-Systems-Pharmacology/Database-for-observed-data"
+  ],
+  "nlmixr2data": [
+    "nlmixr2data",
+    "https://github.com/nlmixr2/nlmixr2data"
+  ],
+  "tdc": [
+    "Therapeutics Data Commons",
+    "https://github.com/mims-harvard/TDC"
   ]
 }

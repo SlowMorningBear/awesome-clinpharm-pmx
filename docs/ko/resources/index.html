@@ -60,6 +60,9 @@
             <option value="pop">PopPK와 NLME</option>
           <option value="nca">NCA와 생물학적 동등성</option>
           <option value="pbpk">PBPK와 약물 상호작용</option>
+          <option value="tdm">정밀 투여와 TDM</option>
+          <option value="response">노출–반응과 용량 탐색</option>
+          <option value="datasets">공개 약동학 데이터</option>
           <option value="data">데이터 준비와 품질 점검</option>
           <option value="diagnostics">모델 진단</option>
           <option value="learning">한국어 학습 경로</option>
@@ -67,7 +70,7 @@
         </div>
         <button class="button button-secondary" type="reset">필터 초기화</button>
       </form>
-      <p class="result-count" id="resource-count" aria-live="polite" aria-atomic="true" data-template="{count}개 자료" data-singular="{count}개 자료">33개 자료</p>
+      <p class="result-count" id="resource-count" aria-live="polite" aria-atomic="true" data-template="{count}개 자료" data-singular="{count}개 자료">45개 자료</p>
       <p class="empty" id="resource-empty" hidden>검색 조건에 맞는 자료가 없습니다. 다른 검색어 또는 모든 주제를 선택하세요.</p>
       <ul class="resource-grid" id="resource-results">
         <li class="resource-card topic-pop" data-topic="pop" data-source="https://nlmixr2.org/">
@@ -177,6 +180,78 @@
           <h2><a href="https://mrgsolve.org/">mrgsolve <span aria-hidden="true">↗</span></a></h2>
           <p class="resource-task">R에서 직접 구현한 모델 방정식과 투여 시나리오를 시뮬레이션</p>
           <p class="resource-details">PBPK 모델을 작성할 때 생리 구조, 방정식과 모수 설정을 정의하고 검증합니다.</p>
+        </li>
+        <li class="resource-card topic-tdm" data-topic="tdm" data-source="https://github.com/FelicienLL/mapbayr">
+          <p class="topic-name"><a href="../guides/precision-dosing-tdm/">정밀 투여와 TDM</a></p>
+          <h2><a href="https://github.com/FelicienLL/mapbayr">mapbayr <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">mrgsolve 모델로 개인 약동학 모수를 추정합니다.</p>
+          <p class="resource-details">모델의 단위와 적용 대상 집단을 확인합니다.</p>
+        </li>
+        <li class="resource-card topic-tdm" data-topic="tdm" data-source="https://github.com/levenc/posologyr">
+          <p class="topic-name"><a href="../guides/precision-dosing-tdm/">정밀 투여와 TDM</a></p>
+          <h2><a href="https://github.com/levenc/posologyr">posologyr <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">rxode2 모델로 베이지안 추정을 수행합니다.</p>
+          <p class="resource-details">지원하는 이벤트와 관측값 형식을 확인합니다.</p>
+        </li>
+        <li class="resource-card topic-tdm" data-topic="tdm" data-source="https://github.com/sotalya/tucuxi-core">
+          <p class="topic-name"><a href="../guides/precision-dosing-tdm/">정밀 투여와 TDM</a></p>
+          <h2><a href="https://github.com/sotalya/tucuxi-core">Tucuxi Core <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">독립형 베이지안 예측 엔진을 평가합니다.</p>
+          <p class="resource-details">사용 가능한 약물 모델과 버전을 확인합니다.</p>
+        </li>
+        <li class="resource-card topic-tdm" data-topic="tdm" data-source="https://github.com/InsightRX/mipdeval">
+          <p class="topic-name"><a href="../guides/precision-dosing-tdm/">정밀 투여와 TDM</a></p>
+          <h2><a href="https://github.com/InsightRX/mipdeval">mipdeval <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">과거 TDM 자료에서 모델별 예측을 비교합니다.</p>
+          <p class="resource-details">예측 기준 시점과 오차 지표를 통일합니다.</p>
+        </li>
+        <li class="resource-card topic-response" data-topic="response" data-source="https://github.com/openpharma/DoseFinding">
+          <p class="topic-name"><a href="../guides/exposure-response-dose-finding/">노출–반응과 용량 탐색</a></p>
+          <h2><a href="https://github.com/openpharma/DoseFinding">DoseFinding <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">MCP-Mod로 용량 범위 연구를 설계하고 분석합니다.</p>
+          <p class="resource-details">후보 곡선과 대비의 가정을 기록합니다.</p>
+        </li>
+        <li class="resource-card topic-response" data-topic="response" data-source="https://github.com/openpharma/crmPack">
+          <p class="topic-name"><a href="../guides/exposure-response-dose-finding/">노출–반응과 용량 탐색</a></p>
+          <h2><a href="https://github.com/openpharma/crmPack">crmPack <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">모델 기반 용량 증량 설계를 시뮬레이션합니다.</p>
+          <p class="resource-details">여러 시나리오에서 설계의 운영 특성을 비교합니다.</p>
+        </li>
+        <li class="resource-card topic-response" data-topic="response" data-source="https://github.com/Genentech/BayesERtools">
+          <p class="topic-name"><a href="../guides/exposure-response-dose-finding/">노출–반응과 용량 탐색</a></p>
+          <h2><a href="https://github.com/Genentech/BayesERtools">BayesERtools <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">베이지안 노출–반응 모델을 적합합니다.</p>
+          <p class="resource-details">지원하는 평가변수와 사전분포를 확인합니다.</p>
+        </li>
+        <li class="resource-card topic-response" data-topic="response" data-source="https://github.com/metrumresearchgroup/confounded-exposure-metrics">
+          <p class="topic-name"><a href="../guides/exposure-response-dose-finding/">노출–반응과 용량 탐색</a></p>
+          <h2><a href="https://github.com/metrumresearchgroup/confounded-exposure-metrics">Confounded Exposure Metrics <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">노출 지표의 교란 사례를 재현합니다.</p>
+          <p class="resource-details">노출 측정과 결과 발생의 시간 순서를 확인합니다.</p>
+        </li>
+        <li class="resource-card topic-datasets" data-topic="datasets" data-source="https://github.com/nlmixr2/nlmixr2data">
+          <p class="topic-name"><a href="../guides/open-pk-datasets/">공개 약동학 데이터</a></p>
+          <h2><a href="https://github.com/nlmixr2/nlmixr2data">nlmixr2data <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">R로 집단 약동학 예제를 실행합니다.</p>
+          <p class="resource-details">문서에서 모의 데이터와 관측 데이터를 확인합니다.</p>
+        </li>
+        <li class="resource-card topic-datasets" data-topic="datasets" data-source="https://pk-db.com/">
+          <p class="topic-name"><a href="../guides/open-pk-datasets/">공개 약동학 데이터</a></p>
+          <h2><a href="https://pk-db.com/">PK-DB <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">정리된 약동학 연구와 농도–시간 곡선을 찾습니다.</p>
+          <p class="resource-details">연구 인용, 단위와 요약 수준을 확인합니다.</p>
+        </li>
+        <li class="resource-card topic-datasets" data-topic="datasets" data-source="https://github.com/Open-Systems-Pharmacology/Database-for-observed-data">
+          <p class="topic-name"><a href="../guides/open-pk-datasets/">공개 약동학 데이터</a></p>
+          <h2><a href="https://github.com/Open-Systems-Pharmacology/Database-for-observed-data">OSP Database for Observed Data <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">PBPK 모델과 비교할 관측 곡선을 찾습니다.</p>
+          <p class="resource-details">원 연구와 곡선의 디지털화 방법을 확인합니다.</p>
+        </li>
+        <li class="resource-card topic-datasets" data-topic="datasets" data-source="https://github.com/mims-harvard/TDC">
+          <p class="topic-name"><a href="../guides/open-pk-datasets/">공개 약동학 데이터</a></p>
+          <h2><a href="https://github.com/mims-harvard/TDC">Therapeutics Data Commons <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">분자 수준의 ADME 예측을 비교합니다.</p>
+          <p class="resource-details">평가변수, 데이터 분할과 지표 정의를 기록합니다.</p>
         </li>
         <li class="resource-card topic-data" data-topic="data" data-source="https://pharmaverse.github.io/admiral/">
           <p class="topic-name"><a href="../guides/poppk-data-preparation/">데이터 준비와 품질 점검</a></p>

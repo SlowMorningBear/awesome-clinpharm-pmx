@@ -20,6 +20,9 @@ TOPICS = {
     "pop": "poppk-tools",
     "nca": "nca-bioequivalence",
     "pbpk": "pbpk-ddi",
+    "tdm": "precision-dosing-tdm",
+    "response": "exposure-response-dose-finding",
+    "datasets": "open-pk-datasets",
     "data": "poppk-data-preparation",
     "diagnostics": "poppk-diagnostics",
     "learning": "korean-poppk-learning",
@@ -27,8 +30,11 @@ TOPICS = {
 RELATED = {
     "pop": ["data", "diagnostics"],
     "nca": ["data", "pbpk"],
-    "pbpk": ["pop", "diagnostics"],
-    "data": ["pop", "diagnostics"],
+    "pbpk": ["pop", "datasets"],
+    "tdm": ["pop", "diagnostics"],
+    "response": ["pop", "diagnostics"],
+    "datasets": ["data", "pop"],
+    "data": ["datasets", "diagnostics"],
     "diagnostics": ["pop", "data"],
     "learning": ["data", "pop"],
 }

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open pharmacokinetic datasets and benchmarks | Awesome ClinPharm &amp; PMx</title>
+  <meta name="description" content="Find data for a first PopPK fit, comparison with published PK profiles or a machine-learning benchmark.">
+  <meta property="og:title" content="Open pharmacokinetic datasets and benchmarks">
+  <meta property="og:description" content="Find data for a first PopPK fit, comparison with published PK profiles or a machine-learning benchmark.">
+  <meta property="og:url" content="https://slowmorningbear.github.io/awesome-clinpharm-pmx/guides/open-pk-datasets/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Awesome ClinPharm &amp; PMx">
+  <meta property="og:image" content="https://slowmorningbear.github.io/awesome-clinpharm-pmx/assets/lab.webp">
+  <link rel="canonical" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/guides/open-pk-datasets/">
+  <link rel="alternate" hreflang="en" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/guides/open-pk-datasets/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/zh/guides/open-pk-datasets/">
+  <link rel="alternate" hreflang="ko" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/ko/guides/open-pk-datasets/">
+  <link rel="alternate" hreflang="x-default" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/guides/open-pk-datasets/">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../../">
+        <span class="brand-mark" aria-hidden="true">+</span>
+        <span>Awesome ClinPharm &amp; PMx</span>
+      </a>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <a href="../../#guides" aria-current="true">Guides</a>
+        <a href="../../resources/">Resource library</a>
+        <a href="https://github.com/SlowMorningBear/awesome-clinpharm-pmx">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+      <nav class="languages" aria-label="Languages">
+        <a href="./" lang="en" hreflang="en" aria-current="page">English</a>
+        <a href="../../zh/guides/open-pk-datasets/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+        <a href="../../ko/guides/open-pk-datasets/" lang="ko" hreflang="ko">한국어</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="shell inner-page">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Open PK datasets</span>
+    </nav>
+    <header class="page-hero guide-hero topic-datasets">
+      <p class="topic-name">Open PK datasets</p>
+      <h1>Open pharmacokinetic datasets and benchmarks</h1>
+      <p class="lead">Find data for a first PopPK fit, comparison with published PK profiles or a machine-learning benchmark.</p>
+    </header>
+    <div class="article-layout">
+      <aside class="page-aside">
+        <nav aria-labelledby="toc-title">
+          <h2 id="toc-title">On this page</h2>
+          <ul>
+          <li><a href="#start">Where to start</a></li>
+          <li><a href="#resources">Tools and datasets</a></li>
+          <li><a href="#workflow">Quick checks</a></li>
+          </ul>
+        </nav>
+        <a class="text-link" href="../../resources/?topic=datasets">See resources for this topic</a>
+      </aside>
+      <article>
+        <section id="start" class="guide-section" aria-labelledby="start-title">
+          <h2 id="start-title">Where to start</h2>
+          <dl class="decision-grid">
+            <div class="decision"><dt>Run a PopPK example</dt><dd>Use a documented dataset from nlmixr2data.</dd></div>
+            <div class="decision"><dt>Compare with published profiles</dt><dd>Check PK-DB or the OSP observed-data collection.</dd></div>
+          </dl>
+        </section>
+        <section id="resources" class="guide-section" aria-labelledby="resources-title">
+          <h2 id="resources-title">Tools and datasets</h2>
+          <table role="table" aria-labelledby="resources-title">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th scope="col" role="columnheader">Resource</th>
+                <th scope="col" role="columnheader">Use it for</th>
+                <th scope="col" role="columnheader">What to check</th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup">
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://github.com/nlmixr2/nlmixr2data">nlmixr2data</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">Use it for</span>Run a small PopPK practice example in R.</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">What to check</span>Identify simulated and observed datasets from their documentation.</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://pk-db.com/">PK-DB</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">Use it for</span>Find curated PK studies and concentration–time profiles.</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">What to check</span>Check the study citation, units and aggregation level.</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://github.com/Open-Systems-Pharmacology/Database-for-observed-data">OSP Database for Observed Data</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">Use it for</span>Find observed profiles for PBPK comparison.</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">What to check</span>Check the source study and how curves were digitized.</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://github.com/mims-harvard/TDC">Therapeutics Data Commons</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">Use it for</span>Benchmark molecule-level ADME prediction.</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">What to check</span>Record the endpoint, split and metric version.</td>
+            </tr>
+            </tbody>
+          </table>
+        </section>
+        <section id="workflow" class="guide-section workflow" aria-labelledby="workflow-title">
+          <h2 id="workflow-title">Quick checks</h2>
+          <ol>
+            <li>Keep the source citation, release and license with the data.</li>
+            <li>Align route, dose, time and concentration units.</li>
+            <li>Prevent leakage between training and evaluation splits.</li>
+          </ol>
+          <p><a class="text-link" href="https://github.com/SlowMorningBear/awesome-clinpharm-pmx#11-open-clinical-pk-datasets-benchmarks--awesome-lists">See more datasets and benchmarks in the full catalog.</a></p>
+        </section>
+        <nav class="guide-section related" aria-labelledby="related-title">
+          <h2 id="related-title">Continue exploring</h2>
+          <ul>
+          <li><a href="../poppk-data-preparation/">Prepare and check a population PK dataset</a></li>
+          <li><a href="../poppk-tools/">Open-source PopPK modeling tools and NONMEM alternatives</a></li>
+          </ul>
+        </nav>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div><strong>Awesome ClinPharm &amp; PMx</strong><p>An open-source resource for clinical pharmacokinetics and pharmacometrics.</p></div>
+      <a class="text-link" href="https://github.com/SlowMorningBear/awesome-clinpharm-pmx">Open the catalog on GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>

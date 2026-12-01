@@ -126,6 +126,51 @@
             "Follow the PIPET workshop and compare the input, control stream and output in the NONMEM companion materials."
           ]
         ]
+      ],
+      "tdm": [
+        "Precision dosing & TDM",
+        "Compare Bayesian forecasting tools and evaluate predictions on historical data.",
+        "7-clinical-mipd-tdm-antimicrobial-pta--tci",
+        [
+          [
+            "Prototype in R",
+            "Start with mapbayr or posologyr, depending on the model interface."
+          ],
+          [
+            "Compare forecasts",
+            "Use the same historical observations and forecast cutoffs for each model."
+          ]
+        ]
+      ],
+      "response": [
+        "Exposure–response",
+        "Match the tool to the endpoint, exposure measure and trial design.",
+        "6-regulatory-clinpharm-c-qtc-dose-finding-e-r--fih",
+        [
+          [
+            "Compare candidate dose–response curves",
+            "Use DoseFinding for a dose-ranging study."
+          ],
+          [
+            "Investigate exposure–response",
+            "Specify how exposure is derived and check possible confounding."
+          ]
+        ]
+      ],
+      "datasets": [
+        "Open PK datasets",
+        "Find data for practice, published-profile comparisons and ADME benchmarks.",
+        "11-open-clinical-pk-datasets-benchmarks--awesome-lists",
+        [
+          [
+            "Run a PopPK example",
+            "Use a documented dataset from nlmixr2data."
+          ],
+          [
+            "Compare with published profiles",
+            "Check PK-DB or the OSP observed-data collection."
+          ]
+        ]
       ]
     },
     "breadcrumb": "Breadcrumb"
@@ -256,6 +301,51 @@
             "按 PIPET 研修材料学习，并用 NONMEM 配套教材核对输入、控制流及输出。"
           ]
         ]
+      ],
+      "tdm": [
+        "精准给药与 TDM",
+        "比较贝叶斯预测工具，用历史数据评价预测表现。",
+        "7-模型引导精准给药mipd临床-tdm抗感染-pta-与-tci",
+        [
+          [
+            "在 R 中验证流程",
+            "根据模型接口选择 mapbayr 或 posologyr。"
+          ],
+          [
+            "比较预测表现",
+            "不同模型使用相同的历史观测和预测截点。"
+          ]
+        ]
+      ],
+      "response": [
+        "暴露–反应与剂量探索",
+        "按终点、暴露指标和试验设计选工具。",
+        "6-临床药理监管c-qtciii-期剂量探索e-rcts-与-fih",
+        [
+          [
+            "比较候选剂量–反应曲线",
+            "剂量范围研究可从 DoseFinding 入手。"
+          ],
+          [
+            "分析暴露–反应",
+            "先明确暴露衍生方法，并检查潜在混杂。"
+          ]
+        ]
+      ],
+      "datasets": [
+        "公开 PK 数据",
+        "查找练习数据、公开药代曲线和 ADME 基准。",
+        "11-开源临床-pk-数据集基准与精选索引",
+        [
+          [
+            "练习 PopPK 拟合",
+            "从 nlmixr2data 中选有文档的示例。"
+          ],
+          [
+            "对照已发表曲线",
+            "查看 PK-DB 或 OSP 观测数据库。"
+          ]
+        ]
       ]
     },
     "breadcrumb": "页面路径"
@@ -384,6 +474,51 @@
           [
             "집단 약동학 모델 실습",
             "PIPET 워크숍을 따라가며 NONMEM 교재의 입력 자료, 제어 파일 및 출력 결과를 비교합니다."
+          ]
+        ]
+      ],
+      "tdm": [
+        "정밀 투여와 TDM",
+        "베이지안 예측 도구를 비교하고 과거 자료에서 성능을 평가합니다.",
+        null,
+        [
+          [
+            "R에서 분석 절차를 시험",
+            "모델 형식에 따라 mapbayr 또는 posologyr를 검토합니다."
+          ],
+          [
+            "예측 성능을 비교",
+            "모델마다 같은 과거 관측값과 예측 기준 시점을 사용합니다."
+          ]
+        ]
+      ],
+      "response": [
+        "노출–반응과 용량 탐색",
+        "평가변수, 노출 지표와 시험 설계에 맞춰 도구를 고릅니다.",
+        null,
+        [
+          [
+            "용량–반응 후보 곡선을 비교",
+            "용량 범위 연구에는 DoseFinding을 검토합니다."
+          ],
+          [
+            "노출–반응 관계를 평가",
+            "노출 지표의 산출 방법을 정하고 잠재적 교란을 확인합니다."
+          ]
+        ]
+      ],
+      "datasets": [
+        "공개 약동학 데이터",
+        "실습 데이터, 공개 농도 곡선과 ADME 벤치마크를 찾습니다.",
+        null,
+        [
+          [
+            "집단 약동학 분석 실습",
+            "nlmixr2data에서 문서화된 예제를 고릅니다."
+          ],
+          [
+            "출판된 곡선과 비교",
+            "PK-DB 또는 OSP 관측 데이터 모음을 확인합니다."
           ]
         ]
       ]

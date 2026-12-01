@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Precision dosing and TDM tools | Awesome ClinPharm &amp; PMx</title>
+  <meta name="description" content="Compare Bayesian forecasting engines and tools for retrospective model-informed precision dosing (MIPD) evaluation.">
+  <meta property="og:title" content="Precision dosing and TDM tools">
+  <meta property="og:description" content="Compare Bayesian forecasting engines and tools for retrospective model-informed precision dosing (MIPD) evaluation.">
+  <meta property="og:url" content="https://slowmorningbear.github.io/awesome-clinpharm-pmx/guides/precision-dosing-tdm/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Awesome ClinPharm &amp; PMx">
+  <meta property="og:image" content="https://slowmorningbear.github.io/awesome-clinpharm-pmx/assets/lab.webp">
+  <link rel="canonical" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/guides/precision-dosing-tdm/">
+  <link rel="alternate" hreflang="en" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/guides/precision-dosing-tdm/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/zh/guides/precision-dosing-tdm/">
+  <link rel="alternate" hreflang="ko" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/ko/guides/precision-dosing-tdm/">
+  <link rel="alternate" hreflang="x-default" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/guides/precision-dosing-tdm/">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../../">
+        <span class="brand-mark" aria-hidden="true">+</span>
+        <span>Awesome ClinPharm &amp; PMx</span>
+      </a>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <a href="../../#guides" aria-current="true">Guides</a>
+        <a href="../../resources/">Resource library</a>
+        <a href="https://github.com/SlowMorningBear/awesome-clinpharm-pmx">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+      <nav class="languages" aria-label="Languages">
+        <a href="./" lang="en" hreflang="en" aria-current="page">English</a>
+        <a href="../../zh/guides/precision-dosing-tdm/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+        <a href="../../ko/guides/precision-dosing-tdm/" lang="ko" hreflang="ko">한국어</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="shell inner-page">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Precision dosing &amp; TDM</span>
+    </nav>
+    <header class="page-hero guide-hero topic-tdm">
+      <p class="topic-name">Precision dosing &amp; TDM</p>
+      <h1>Precision dosing and TDM tools</h1>
+      <p class="lead">Compare Bayesian forecasting engines and tools for retrospective model-informed precision dosing (MIPD) evaluation.</p>
+    </header>
+    <div class="article-layout">
+      <aside class="page-aside">
+        <nav aria-labelledby="toc-title">
+          <h2 id="toc-title">On this page</h2>
+          <ul>
+          <li><a href="#start">Where to start</a></li>
+          <li><a href="#resources">Tools and datasets</a></li>
+          <li><a href="#workflow">Quick checks</a></li>
+          </ul>
+        </nav>
+        <a class="text-link" href="../../resources/?topic=tdm">See resources for this topic</a>
+      </aside>
+      <article>
+        <section id="start" class="guide-section" aria-labelledby="start-title">
+          <h2 id="start-title">Where to start</h2>
+          <dl class="decision-grid">
+            <div class="decision"><dt>Prototype in R</dt><dd>Start with mapbayr or posologyr, depending on the model interface.</dd></div>
+            <div class="decision"><dt>Compare forecasts</dt><dd>Use the same historical observations and forecast cutoffs for each model.</dd></div>
+          </dl>
+        </section>
+        <section id="resources" class="guide-section" aria-labelledby="resources-title">
+          <h2 id="resources-title">Tools and datasets</h2>
+          <table role="table" aria-labelledby="resources-title">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th scope="col" role="columnheader">Resource</th>
+                <th scope="col" role="columnheader">Use it for</th>
+                <th scope="col" role="columnheader">What to check</th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup">
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://github.com/FelicienLL/mapbayr">mapbayr</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">Use it for</span>Estimate individual PK with an mrgsolve model.</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">What to check</span>Confirm the model’s units and intended population.</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://github.com/levenc/posologyr">posologyr</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">Use it for</span>Run Bayesian estimation with rxode2 models.</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">What to check</span>Check supported event and observation formats.</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://github.com/sotalya/tucuxi-core">Tucuxi Core</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">Use it for</span>Evaluate a standalone Bayesian forecasting engine.</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">What to check</span>Inspect the available drug models and versions.</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://github.com/InsightRX/mipdeval">mipdeval</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">Use it for</span>Compare model forecasts on historical TDM data.</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">What to check</span>Keep the forecast cutoff and error metrics fixed.</td>
+            </tr>
+            </tbody>
+          </table>
+        </section>
+        <section id="workflow" class="guide-section workflow" aria-labelledby="workflow-title">
+          <h2 id="workflow-title">Quick checks</h2>
+          <ol>
+            <li>Confirm actual administration and sampling times.</li>
+            <li>Evaluate only with data available at the forecast cutoff.</li>
+            <li>Report bias and error by population and sampling schedule.</li>
+          </ol>
+          <p><a class="text-link" href="https://github.com/SlowMorningBear/awesome-clinpharm-pmx#7-clinical-mipd-tdm-antimicrobial-pta--tci">See the full precision dosing and TDM catalog.</a></p>
+        </section>
+        <nav class="guide-section related" aria-labelledby="related-title">
+          <h2 id="related-title">Continue exploring</h2>
+          <ul>
+          <li><a href="../poppk-tools/">Open-source PopPK modeling tools and NONMEM alternatives</a></li>
+          <li><a href="../poppk-diagnostics/">Evaluate a PopPK model with diagnostics and VPCs</a></li>
+          </ul>
+        </nav>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div><strong>Awesome ClinPharm &amp; PMx</strong><p>An open-source resource for clinical pharmacokinetics and pharmacometrics.</p></div>
+      <a class="text-link" href="https://github.com/SlowMorningBear/awesome-clinpharm-pmx">Open the catalog on GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>

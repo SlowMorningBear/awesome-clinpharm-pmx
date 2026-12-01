@@ -207,6 +207,9 @@ h3 { font-size: 1.28rem; letter-spacing: -.018em; }
 .topic-pop { --topic-bg: #e2efe5; --topic-ink: #245940; }
 .topic-nca { --topic-bg: #f3ead8; --topic-ink: #684b26; }
 .topic-pbpk { --topic-bg: #e5eee5; --topic-ink: #3e6147; }
+.topic-tdm { --topic-bg: #e3efe9; --topic-ink: #22584f; }
+.topic-response { --topic-bg: #f1e8df; --topic-ink: #744c36; }
+.topic-datasets { --topic-bg: #e9edf5; --topic-ink: #3f5279; }
 .topic-data { --topic-bg: #e5edf3; --topic-ink: #315770; }
 .topic-diagnostics { --topic-bg: #eee8f0; --topic-ink: #5c4470; }
 .topic-learning { --topic-bg: #f0e5df; --topic-ink: #744f41; }
