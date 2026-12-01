@@ -5,7 +5,7 @@ import posixpath
 import xml.etree.ElementTree as ET
 from html import escape
 from pathlib import Path
-from urllib.parse import quote, urlencode, urlsplit
+from urllib.parse import quote, urlencode
 
 SOURCE = Path(__file__).resolve().parent
 DOCS = SOURCE.parent / "docs"
@@ -25,7 +25,6 @@ TOPICS = {
     "datasets": "open-pk-datasets",
     "data": "poppk-data-preparation",
     "diagnostics": "poppk-diagnostics",
-    "learning": "korean-poppk-learning",
 }
 RELATED = {
     "pop": ["data", "diagnostics"],
@@ -36,9 +35,7 @@ RELATED = {
     "datasets": ["data", "pop"],
     "data": ["datasets", "diagnostics"],
     "diagnostics": ["pop", "data"],
-    "learning": ["data", "pop"],
 }
-KOREAN_TITLES = {"pharmapk", "pipetbasic", "kguide"}
 
 
 def route(language, page="home"):
@@ -65,13 +62,6 @@ def catalog_url(language, topic=None):
 def link(href, label, class_name=None):
     css = f' class="{class_name}"' if class_name else ""
     return f'<a{css} href="{escape(href)}">{escape(label)}</a>'
-
-
-def resource_name(key, language):
-    name = escape(RESOURCES[key][0])
-    if key in KOREAN_TITLES and language != "ko":
-        return f'<span lang="ko">{name}</span>'
-    return name
 
 
 def layout(language, page, title, description, main):
@@ -161,18 +151,40 @@ def home_page(language):
           <span class="card-arrow" aria-hidden="true">↗</span>
         </li>""")
     card_html = "\n        ".join(cards)
+    paths = []
+    for heading, description_text, topics in locale["project_paths"]:
+        links = "\n              ".join(
+            f'<li>{link(relative(current, route(language, topic)) + "#toolchain", locale["topics_data"][topic][0])}</li>'
+            for topic in topics
+        )
+        paths.append(f"""<div class="decision">
+          <h3>{escape(heading)}</h3>
+          <p>{escape(description_text)}</p>
+          <ol class="path-links">
+            {links}
+          </ol>
+        </div>""")
+    paths_html = "\n        ".join(paths)
     main = f"""<main id="content" class="shell">
     <section class="home-hero" aria-labelledby="home-title">
       <div class="hero-copy">
         <h1 id="home-title">{escape(title)}</h1>
         <p>{escape(description)}</p>
         <div class="hero-actions">
-          {link("#guides", locale["browse"], "button button-mint")}
+          {link("#paths", locale["browse"], "button button-mint")}
           {link(library, locale["library"], "button button-outline")}
         </div>
       </div>
       <div class="hero-image" aria-hidden="true">
         <img src="{root}assets/lab.webp" alt="" width="1260" height="840" fetchpriority="high">
+      </div>
+    </section>
+    <section class="project-paths" id="paths" aria-labelledby="paths-title">
+      <div class="section-heading">
+        <h2 id="paths-title">{locale["paths_title"]}</h2>
+      </div>
+      <div class="path-grid">
+        {paths_html}
       </div>
     </section>
     <section class="home-guides" id="guides" aria-labelledby="guide-title">
@@ -201,14 +213,14 @@ def breadcrumbs(locale, home, current):
     </nav>"""
 
 
-def comparison_table(data, locale, language):
+def comparison_table(data, locale):
     heads = "\n                ".join(f'<th scope="col" role="columnheader">{item}</th>' for item in locale["columns"])
     use, check = locale["columns"][1:]
     rows = []
     for key, task, concern in data["rows"]:
-        _, href = RESOURCES[key]
+        name, href = RESOURCES[key][:2]
         rows.append(f"""<tr role="row">
-              <th scope="row" role="rowheader"><a href="{escape(href)}">{resource_name(key, language)}</a></th>
+              <th scope="row" role="rowheader">{link(href, name)}</th>
               <td role="cell"><span class="cell-label" aria-hidden="true">{use}</span>{escape(task)}</td>
               <td role="cell"><span class="cell-label" aria-hidden="true">{check}</span>{escape(concern)}</td>
             </tr>""")
@@ -225,6 +237,22 @@ def comparison_table(data, locale, language):
           </table>"""
 
 
+def workflow_steps(data, locale):
+    markup = []
+    for title, details, output, resources in data["toolchain"]:
+        sources = []
+        for key in resources:
+            name, homepage, *documentation = RESOURCES[key]
+            sources.append(link(documentation[0] if documentation else homepage, name))
+        markup.append(f"""<li>
+              <h3>{escape(title)}</h3>
+              <p>{escape(details)}</p>
+              <p class="handoff"><strong>{locale["outputs"]}</strong> {escape(output)}</p>
+              <p class="step-sources">{" · ".join(sources)}</p>
+            </li>""")
+    return "\n            ".join(markup)
+
+
 def guide_page(language, topic):
     locale = LOCALES[language]
     data = GUIDES[language][topic]
@@ -233,7 +261,11 @@ def guide_page(language, topic):
     library = relative(current, route(language, "library")) + "?" + urlencode({"topic": topic})
     name, _, _, starts = locale["topics_data"][topic]
     toc_links = (
-        ("#start", locale["choose"]), ("#resources", data["h2"]), ("#workflow", data["checksTitle"]),
+        ("#start", locale["choose"]),
+        ("#toolchain", locale["toolchain"]),
+        ("#example", locale["example"]),
+        ("#resources", data["h2"]),
+        ("#workflow", data["checksTitle"]),
     )
     toc_html = "\n          ".join(f"<li>{link(href, title)}</li>" for href, title in toc_links)
     starts_html = "\n            ".join(
@@ -241,6 +273,7 @@ def guide_page(language, topic):
         for question, answer in starts
     )
     checks_html = "\n            ".join(f"<li>{escape(check)}</li>" for check in data["checks"])
+    example_title, setup, expected = data["example"]
     related_html = "\n          ".join(
         f'<li>{link(relative(current, route(language, key)), GUIDES[language][key]["title"])}</li>'
         for key in RELATED[topic]
@@ -269,9 +302,25 @@ def guide_page(language, topic):
             {starts_html}
           </dl>
         </section>
+        <section id="toolchain" class="guide-section" aria-labelledby="toolchain-title">
+          <h2 id="toolchain-title">{locale["toolchain"]}</h2>
+          <ol class="toolchain">
+            {workflow_steps(data, locale)}
+          </ol>
+        </section>
+        <section id="example" class="guide-section worked-example" aria-labelledby="example-title">
+          <h2 id="example-title">{locale["example"]}</h2>
+          <h3>{escape(example_title)}</h3>
+          <dl>
+            <dt>{locale["example_setup"]}</dt>
+            <dd>{escape(setup)}</dd>
+            <dt>{locale["example_check"]}</dt>
+            <dd>{escape(expected)}</dd>
+          </dl>
+        </section>
         <section id="resources" class="guide-section" aria-labelledby="resources-title">
           <h2 id="resources-title">{escape(data["h2"])}</h2>
-          {comparison_table(data, locale, language)}
+          {comparison_table(data, locale)}
         </section>
         <section id="workflow" class="guide-section workflow" aria-labelledby="workflow-title">
           <h2 id="workflow-title">{escape(data["checksTitle"])}</h2>
@@ -298,25 +347,36 @@ def library_page(language):
     title, description = locale["library"], locale["library_intro"]
     options = "\n          ".join(f'<option value="{key}">{escape(locale["topics_data"][key][0])}</option>' for key in TOPICS)
     cards = []
+    workflow_links = []
     for topic in TOPICS:
         label = locale["topics_data"][topic][0]
         guide = relative(current, route(language, topic))
+        workflow_links.append(f'<li>{link(guide + "#toolchain", label)}</li>')
         for key, task, details in GUIDES[language][topic]["rows"]:
-            _, href = RESOURCES[key]
+            name, href = RESOURCES[key][:2]
             cards.append(f"""<li class="resource-card topic-{topic}" data-topic="{topic}" data-source="{escape(href)}">
           <p class="topic-name">{link(guide, label)}</p>
-          <h2><a href="{escape(href)}">{resource_name(key, language)} <span aria-hidden="true">↗</span></a></h2>
+          <h3><a href="{escape(href)}">{escape(name)} <span aria-hidden="true">↗</span></a></h3>
           <p class="resource-task">{escape(task)}</p>
           <p class="resource-details">{escape(details)}</p>
         </li>""")
     card_html = "\n        ".join(cards)
+    workflow_links_html = "\n        ".join(workflow_links)
     main = f"""<main id="content" class="shell inner-page">
     {breadcrumbs(locale, relative(current, route(language)), title)}
     <header class="page-hero library-hero">
       <h1>{escape(title)}</h1>
       <p class="lead">{escape(description)}</p>
     </header>
-    <section class="library" aria-label="{escape(title)}">
+    <section class="library-paths" aria-labelledby="library-paths-title">
+      <h2 id="library-paths-title">{locale["library_paths_title"]}</h2>
+      <p>{locale["library_paths_intro"]}</p>
+      <ul class="workflow-links">
+        {workflow_links_html}
+      </ul>
+    </section>
+    <section class="library" aria-labelledby="library-results-title">
+      <h2 id="library-results-title">{locale["library_results"]}</h2>
       <form class="filters" id="resource-filters" hidden>
         <div class="filter-field">
           <label for="query">{locale["search"]}</label>

@@ -53,6 +53,8 @@
           <h2 id="toc-title">이 페이지의 목차</h2>
           <ul>
           <li><a href="#start">어디서 시작할까요?</a></li>
+          <li><a href="#toolchain">도구를 연결하는 방법</a></li>
+          <li><a href="#example">실습 점검</a></li>
           <li><a href="#resources">도구와 데이터</a></li>
           <li><a href="#workflow">빠른 점검</a></li>
           </ul>
@@ -65,6 +67,39 @@
           <dl class="decision-grid">
             <div class="decision"><dt>집단 약동학 분석 실습</dt><dd>nlmixr2data에서 문서화된 예제를 고릅니다.</dd></div>
             <div class="decision"><dt>출판된 곡선과 비교</dt><dd>PK-DB 또는 OSP 관측 데이터 모음을 확인합니다.</dd></div>
+          </dl>
+        </section>
+        <section id="toolchain" class="guide-section" aria-labelledby="toolchain-title">
+          <h2 id="toolchain-title">도구를 연결하는 방법</h2>
+          <ol class="toolchain">
+            <li>
+              <h3>분석 목적에 맞는 데이터 수준 선택</h3>
+              <p>모델링 실습에는 nlmixr2data의 theo_sd 같은 문서화된 예제를 사용합니다. 문헌과 비교할 때는 PK-DB나 OSP 관측 데이터에서 농도 곡선과 출처를 얻고 개인, 집계 또는 디지털화 자료인지 확인합니다.</p>
+              <p class="handoff"><strong>산출물</strong> 인용, 버전, 라이선스와 관측 수준이 명시된 데이터 사본.</p>
+              <p class="step-sources"><a href="https://nlmixr2.github.io/nlmixr2data/reference/index.html">nlmixr2data</a> · <a href="https://pk-db.com/">PK-DB</a> · <a href="https://github.com/Open-Systems-Pharmacology/Database-for-observed-data">OSP Database for Observed Data</a></p>
+            </li>
+            <li>
+              <h3>문헌 비교의 조건과 단위를 통일</h3>
+              <p>투여량과 경로, 채혈 시각과 농도 단위를 기록합니다. 원본을 보관하고 변환 코드를 남깁니다. 연구 설계상 비교가 가능한 경우에만 서로 다른 연구의 시간 축을 맞춥니다.</p>
+              <p class="handoff"><strong>산출물</strong> 단위를 통일한 농도표와 재현 가능한 변환 기록.</p>
+              <p class="step-sources"><a href="https://pk-db.com/">PK-DB</a> · <a href="https://github.com/Open-Systems-Pharmacology/Database-for-observed-data">OSP Database for Observed Data</a></p>
+            </li>
+            <li>
+              <h3>모델링 전에 평가용 데이터 분할</h3>
+              <p>TDC의 분자 단위 ADME 과제에서는 제공된 벤치마크 분할과 지표를 우선 사용합니다. 개인 PK 데이터로 새 대상자에 대한 일반화 성능을 평가할 때 같은 사람의 반복 관측은 한 분할에 둡니다.</p>
+              <p class="handoff"><strong>산출물</strong> 고정된 학습, 검증 및 시험 분할과 정보 누출 점검 결과.</p>
+              <p class="step-sources"><a href="https://tdcommons.ai/benchmark/admet_group/overview/">Therapeutics Data Commons</a></p>
+            </li>
+          </ol>
+        </section>
+        <section id="example" class="guide-section worked-example" aria-labelledby="example-title">
+          <h2 id="example-title">실습 점검</h2>
+          <h3>문헌 농도 단위를 확인</h3>
+          <dl>
+            <dt>설정</dt>
+            <dd>가상 비교에서 문헌 농도 750 ng/mL를 모델 출력 단위인 mg/L로 변환합니다.</dd>
+            <dt>예상 결과</dt>
+            <dd>변환 농도는 0.75 mg/L입니다. 곡선 차이를 모델 오류로 해석하기 전에 투여 경로, 용량, 요약 통계량과 채혈 구간을 확인합니다.</dd>
           </dl>
         </section>
         <section id="resources" class="guide-section" aria-labelledby="resources-title">

@@ -44,12 +44,44 @@
         <h1 id="home-title">임상 약동학과 계량약리학</h1>
         <p>오픈소스 도구를 비교하고, 재현 가능한 예제로 연구에 맞는 약동학 및 계량약리학 분석 절차를 찾아보세요.</p>
         <div class="hero-actions">
-          <a class="button button-mint" href="#guides">가이드 둘러보기</a>
+          <a class="button button-mint" href="#paths">분석 절차 선택</a>
           <a class="button button-outline" href="resources/">자료 모음</a>
         </div>
       </div>
       <div class="hero-image" aria-hidden="true">
         <img src="../assets/lab.webp" alt="" width="1260" height="840" fetchpriority="high">
+      </div>
+    </section>
+    <section class="project-paths" id="paths" aria-labelledby="paths-title">
+      <div class="section-heading">
+        <h2 id="paths-title">분석 과제에서 시작하기</h2>
+      </div>
+      <div class="path-grid">
+        <div class="decision">
+          <h3>집단 약동학 모델 적합 및 진단</h3>
+          <p>이벤트 표를 작성하고 모델을 적합한 뒤 예측 점검을 재현합니다.</p>
+          <ol class="path-links">
+            <li><a href="guides/poppk-data-preparation/#toolchain">데이터 준비와 품질 점검</a></li>
+              <li><a href="guides/poppk-tools/#toolchain">PopPK와 NLME</a></li>
+              <li><a href="guides/poppk-diagnostics/#toolchain">모델 진단</a></li>
+          </ol>
+        </div>
+        <div class="decision">
+          <h3>시험의 약물 노출 분석</h3>
+          <p>기간별 노출을 계산하고 연구 질문에 따라 생물학적 동등성 또는 노출–반응 분석을 선택합니다.</p>
+          <ol class="path-links">
+            <li><a href="guides/nca-bioequivalence/#toolchain">NCA와 생물학적 동등성</a></li>
+              <li><a href="guides/exposure-response-dose-finding/#toolchain">노출–반응과 용량 탐색</a></li>
+          </ol>
+        </div>
+        <div class="decision">
+          <h3>기전 모델 시뮬레이션 비교</h3>
+          <p>출판된 약동학 곡선을 찾고 PBPK 시나리오를 재현한 뒤 모수를 바꿉니다.</p>
+          <ol class="path-links">
+            <li><a href="guides/open-pk-datasets/#toolchain">공개 약동학 데이터</a></li>
+              <li><a href="guides/pbpk-ddi/#toolchain">PBPK와 약물 상호작용</a></li>
+          </ol>
+        </div>
       </div>
     </section>
     <section class="home-guides" id="guides" aria-labelledby="guide-title">
@@ -104,12 +136,6 @@
           <p class="topic-name">모델 진단</p>
           <h3><a href="guides/poppk-diagnostics/">진단 그림과 VPC로 집단 약동학 모델 평가하기</a></h3>
           <p class="summary">잔차와 시각적 예측 점검을 검토하고 모델 평가 근거를 기록합니다.</p>
-          <span class="card-arrow" aria-hidden="true">↗</span>
-        </li>
-        <li class="guide-card topic-learning">
-          <p class="topic-name">한국어 학습 경로</p>
-          <h3><a href="guides/korean-poppk-learning/">한국어로 배우는 집단 약동학과 계량약리학</a></h3>
-          <p class="summary">한국어 교재, 초급 워크숍, R 예제와 식품의약품안전처 가이드라인을 이어서 봅니다.</p>
           <span class="card-arrow" aria-hidden="true">↗</span>
         </li>
       </ul>

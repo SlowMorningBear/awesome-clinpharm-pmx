@@ -53,6 +53,8 @@
           <h2 id="toc-title">이 페이지의 목차</h2>
           <ul>
           <li><a href="#start">어디서 시작할까요?</a></li>
+          <li><a href="#toolchain">도구를 연결하는 방법</a></li>
+          <li><a href="#example">실습 점검</a></li>
           <li><a href="#resources">분석 목적에 맞는 도구</a></li>
           <li><a href="#workflow">추정 엔진을 바꾸기 전에</a></li>
           </ul>
@@ -65,6 +67,39 @@
           <dl class="decision-grid">
             <div class="decision"><dt>R에서 적합과 시뮬레이션을 이어서 실행</dt><dd>nlmixr2 공개 예제를 실행한 후 rxode2에서 같은 투여 및 채혈 일정을 재현합니다.</dd></div>
             <div class="decision"><dt>추정 방법 비교</dt><dd>SAEM 또는 비모수 적합을 비교하기 전에 구조 모델, 데이터와 초깃값을 맞춥니다.</dd></div>
+          </dl>
+        </section>
+        <section id="toolchain" class="guide-section" aria-labelledby="toolchain-title">
+          <h2 id="toolchain-title">도구를 연결하는 방법</h2>
+          <ol class="toolchain">
+            <li>
+              <h3>이벤트 표를 고정하고 모델 적합</h3>
+              <p>R에서는 nlmixr2로 시작할 수 있습니다. saemix 결과와 비교하려면 구조 모델, 무작위 효과와 잔차 오차를 맞춥니다. Pmetrics의 비모수 적합은 집단 분포를 다르게 표현하므로 같은 데이터와 채혈 시각에서 예측을 비교합니다.</p>
+              <p class="handoff"><strong>산출물</strong> 버전이 명시된 이벤트 표, 모델 정의와 적합 객체.</p>
+              <p class="step-sources"><a href="https://nlmixr2.org/reference/nlmixr2.html">nlmixr2</a> · <a href="https://github.com/iame-researchCenter/saemix">saemix</a> · <a href="https://github.com/LAPKB/Pmetrics">Pmetrics</a></p>
+            </li>
+            <li>
+              <h3>적합 객체에서 농도 곡선 모의</h3>
+              <p>nlmixr2 적합 객체를 투여 이벤트 표 및 채혈 시각과 함께 rxode2의 rxSolve에 전달합니다. 전형적인 곡선과 개인 간 변이 및 잔차를 포함한 모의 중 어떤 결과가 필요한지 정합니다.</p>
+              <p class="handoff"><strong>산출물</strong> 시간이 정렬된 모의 농도표와 변이 설정.</p>
+              <p class="step-sources"><a href="https://nlmixr2.github.io/rxode2/reference/rxSolve.html">rxode2</a></p>
+            </li>
+            <li>
+              <h3>NONMEM 결과와 별도로 대조</h3>
+              <p>기존 NONMEM 모델의 부트스트랩과 VPC에는 PsN을 사용합니다. Pharmpy로 모델 및 데이터 열 정보를 확인하거나 분석을 관리할 수 있습니다. 변환된 모델과 비교하기 전에 원래 제어 파일을 다시 실행합니다.</p>
+              <p class="handoff"><strong>산출물</strong> 기준 결과, 도구 버전과 진단용 관측 및 모의 데이터.</p>
+              <p class="step-sources"><a href="https://github.com/UUPharmacometrics/PsN">PsN</a> · <a href="https://github.com/pharmpy/pharmpy">Pharmpy</a></p>
+            </li>
+          </ol>
+        </section>
+        <section id="example" class="guide-section worked-example" aria-labelledby="example-title">
+          <h2 id="example-title">실습 점검</h2>
+          <h3>일구획 모의 결과를 직접 확인</h3>
+          <dl>
+            <dt>설정</dt>
+            <dd>가상 정맥 일시투여량 100 mg, 분포용적 20 L, 청소율 2 L/h를 사용합니다. 무작위 효과와 잔차를 끄고 투여 후 1 및 2 h에서 (Dose / V) × exp(−CL / V × time)을 계산합니다.</dd>
+            <dt>예상 결과</dt>
+            <dd>참조 농도는 4.524 및 4.094 mg/L입니다. 다르면 용량 단위, 투여 구획, 청소율과 소실 속도 상수 중 어떤 값을 입력했는지 확인합니다.</dd>
           </dl>
         </section>
         <section id="resources" class="guide-section" aria-labelledby="resources-title">

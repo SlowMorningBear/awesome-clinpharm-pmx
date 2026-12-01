@@ -53,6 +53,8 @@
           <h2 id="toc-title">本页目录</h2>
           <ul>
           <li><a href="#start">从哪里入手</a></li>
+          <li><a href="#toolchain">工具怎么接起来</a></li>
+          <li><a href="#example">动手核对</a></li>
           <li><a href="#resources">诊断与模型运行管理工具</a></li>
           <li><a href="#workflow">可复现的诊断流程</a></li>
           </ul>
@@ -65,6 +67,39 @@
           <dl class="decision-grid">
             <div class="decision"><dt>排查拟合问题</dt><dd>在 xpose 中查看同一次运行的观测值对预测值图和残差图。</dd></div>
             <div class="decision"><dt>评价预测表现</dt><dd>按原研究设计模拟，再用 tidyvpc 或 vpc 比较观测分布与模拟分布。</dd></div>
+          </dl>
+        </section>
+        <section id="toolchain" class="guide-section" aria-labelledby="toolchain-title">
+          <h2 id="toolchain-title">工具怎么接起来</h2>
+          <ol class="toolchain">
+            <li>
+              <h3>把拟合输出对应到具体模型运行</h3>
+              <p>用 xpose 读取 NONMEM 输出，或用 xpose.nlmixr2 将 nlmixr2 拟合接入 xpose。模拟前，先查看观测值对预测值图与残差随时间图。</p>
+              <p class="handoff"><strong>交付物</strong> 包含观测、群体预测、个体预测及残差的运行输出。</p>
+              <p class="step-sources"><a href="https://uupharmacometrics.github.io/xpose/articles/vpc.html">xpose</a> · <a href="https://github.com/nlmixr2/xpose.nlmixr2">xpose.nlmixr2</a></p>
+            </li>
+            <li>
+              <h3>用相同的研究条件构造 VPC 输入</h3>
+              <p>按观测数据的给药、采样和删失规则进行重复模拟。将观测与模拟数据按标识、分层和单位对齐后交给 tidyvpc 或 vpc。使用 PsN 时，也可将 VPC 结果导入 xpose 绘图。</p>
+              <p class="handoff"><strong>交付物</strong> 带重复标识的模拟表，以及分箱、分层和分位数设置。</p>
+              <p class="step-sources"><a href="https://certara.github.io/tidyvpc/articles/tidyvpc_cont.html">tidyvpc</a> · <a href="https://github.com/ronkeizer/vpc">vpc</a> · <a href="https://github.com/UUPharmacometrics/PsN">PsN</a> · <a href="https://uupharmacometrics.github.io/xpose/articles/vpc.html">xpose</a></p>
+            </li>
+            <li>
+              <h3>记录每次比较的依据</h3>
+              <p>对 bbr 支持的模型运行，用它记录模型继承关系。把诊断图和绘图数据对应到运行标识，再判断异常更可能来自数据、残差模型还是预测能力。</p>
+              <p class="handoff"><strong>交付物</strong> 带运行标识、诊断图和判断依据的评审记录。</p>
+              <p class="step-sources"><a href="https://metrumresearchgroup.github.io/bbr/">bbr</a></p>
+            </li>
+          </ol>
+        </section>
+        <section id="example" class="guide-section worked-example" aria-labelledby="example-title">
+          <h2 id="example-title">动手核对</h2>
+          <h3>核对 VPC 中的稀疏时间箱</h3>
+          <dl>
+            <dt>设置</dt>
+            <dd>假设某个合成时间箱只有两个观测点。与同一分层的相邻时间箱对照，列出两者的受试者数和观测数。</dd>
+            <dt>预期结果</dt>
+            <dd>解释尾部分位数前先标记稀疏箱。若有依据调整分箱，记录诊断差异，并保持观测与模拟的分箱边界一致。</dd>
           </dl>
         </section>
         <section id="resources" class="guide-section" aria-labelledby="resources-title">

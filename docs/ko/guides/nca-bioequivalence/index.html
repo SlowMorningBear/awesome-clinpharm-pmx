@@ -53,6 +53,8 @@
           <h2 id="toc-title">이 페이지의 목차</h2>
           <ul>
           <li><a href="#start">어디서 시작할까요?</a></li>
+          <li><a href="#toolchain">도구를 연결하는 방법</a></li>
+          <li><a href="#example">실습 점검</a></li>
           <li><a href="#resources">분석 단계별 R 도구</a></li>
           <li><a href="#workflow">재현 가능한 결과 비교</a></li>
           </ul>
@@ -65,6 +67,39 @@
           <dl class="decision-grid">
             <div class="decision"><dt>농도–시간 데이터 분석</dt><dd>스크립트 작업에는 PKNCA, 화면에서 설정을 점검하려면 aNCA를 검토합니다.</dd></div>
             <div class="decision"><dt>생물학적 동등성 시험 계획</dt><dd>검정력을 계산하거나 분석 방법을 정하기 전에 연구 설계와 분산 가정을 명시합니다.</dd></div>
+          </dl>
+        </section>
+        <section id="toolchain" class="guide-section" aria-labelledby="toolchain-title">
+          <h2 id="toolchain-title">도구를 연결하는 방법</h2>
+          <ol class="toolchain">
+            <li>
+              <h3>비구획 분석 설정 통일</h3>
+              <p>aNCA에서 농도 곡선을 한 개 검토하고 R 스크립트를 내보내 앱 밖에서 PKNCA 분석을 재현합니다. NonCompart로 비교할 때는 시간·농도 열, 구간, 말단 점, 적분법과 정량한계 미만 처리 규칙을 맞춥니다.</p>
+              <p class="handoff"><strong>산출물</strong> 확정된 농도 데이터, 분석 구간과 기간별 NCA 결과.</p>
+              <p class="step-sources"><a href="https://pharmaverse.github.io/aNCA/articles/aNCA.html">aNCA</a> · <a href="https://pknca.humanpredictions.com/">PKNCA</a> · <a href="https://github.com/asancpt/NonCompart">NonCompart</a></p>
+            </li>
+            <li>
+              <h3>기존 변동 추정치로 시험 계획</h3>
+              <p>일반적인 설계에서는 PowerTOST를, 사전에 정의한 두 단계 설계에서는 Power2Stage를 검토합니다. 설계에 맞는 변동 추정치가 필요합니다. 한 기간의 AUC만으로는 개인 내 CV를 구할 수 없습니다.</p>
+              <p class="handoff"><strong>산출물</strong> 설계 가정, 변동 추정치와 표본 크기.</p>
+              <p class="step-sources"><a href="https://cran.r-project.org/web/packages/PowerTOST/vignettes/vignette.html">PowerTOST</a> · <a href="https://github.com/Detlew/Power2Stage">Power2Stage</a></p>
+            </li>
+            <li>
+              <h3>동등성 분석에 시험 설계 정보 연결</h3>
+              <p>대상자와 기간별 노출 지표에 제제, 순서와 기간 정보를 연결합니다. 반복 설계에 replicateBE를 적용할 때는 해당 설계와 관할 기관의 기준부터 확인합니다.</p>
+              <p class="handoff"><strong>산출물</strong> 대상자·기간별 분석표와 사전에 기록한 판정 규칙.</p>
+              <p class="step-sources"><a href="https://github.com/Helmut01/replicateBE">replicateBE</a></p>
+            </li>
+          </ol>
+        </section>
+        <section id="example" class="guide-section worked-example" aria-labelledby="example-title">
+          <h2 id="example-title">실습 점검</h2>
+          <h3>부분 AUC를 손으로 계산</h3>
+          <dl>
+            <dt>설정</dt>
+            <dd>합성 농도는 0, 1, 2 h에 각각 0, 8, 4 mg/L입니다. 외삽 없이 선형 사다리꼴법만 사용해 0–2 h AUC를 계산합니다.</dd>
+            <dt>예상 결과</dt>
+            <dd>두 면적은 각각 4 및 6 mg·h/L로, 합계는 10 mg·h/L입니다. 선형 상승·로그 하강법은 결과가 달라집니다. 도구를 비교하기 전에 적분법과 구간을 확인합니다.</dd>
           </dl>
         </section>
         <section id="resources" class="guide-section" aria-labelledby="resources-title">

@@ -53,6 +53,8 @@
           <h2 id="toc-title">On this page</h2>
           <ul>
           <li><a href="#start">Where to start</a></li>
+          <li><a href="#toolchain">How the tools fit together</a></li>
+          <li><a href="#example">Worked check</a></li>
           <li><a href="#resources">Tools and datasets</a></li>
           <li><a href="#workflow">Quick checks</a></li>
           </ul>
@@ -65,6 +67,39 @@
           <dl class="decision-grid">
             <div class="decision"><dt>Run a PopPK example</dt><dd>Use a documented dataset from nlmixr2data.</dd></div>
             <div class="decision"><dt>Compare with published profiles</dt><dd>Check PK-DB or the OSP observed-data collection.</dd></div>
+          </dl>
+        </section>
+        <section id="toolchain" class="guide-section" aria-labelledby="toolchain-title">
+          <h2 id="toolchain-title">How the tools fit together</h2>
+          <ol class="toolchain">
+            <li>
+              <h3>Select the data grain for the task</h3>
+              <p>Use a documented dataset such as theo_sd from nlmixr2data for a modeling exercise. For a literature comparator, retrieve a cohort profile and source metadata from PK-DB or OSP. Check whether values are per subject, aggregated or digitized.</p>
+              <p class="handoff"><strong>Output</strong> Dataset snapshot with source citation, release, license and observation level.</p>
+              <p class="step-sources"><a href="https://nlmixr2.github.io/nlmixr2data/reference/index.html">nlmixr2data</a> · <a href="https://pk-db.com/">PK-DB</a> · <a href="https://github.com/Open-Systems-Pharmacology/Database-for-observed-data">OSP Database for Observed Data</a></p>
+            </li>
+            <li>
+              <h3>Make benchmark data comparable</h3>
+              <p>Record dose, route, sampling units and concentration units. Preserve the raw data and apply conversions in a script. Compare separate studies on a common grid only when the comparison is justified by their design.</p>
+              <p class="handoff"><strong>Output</strong> Normalized concentration table with a reproducible conversion record.</p>
+              <p class="step-sources"><a href="https://pk-db.com/">PK-DB</a> · <a href="https://github.com/Open-Systems-Pharmacology/Database-for-observed-data">OSP Database for Observed Data</a></p>
+            </li>
+            <li>
+              <h3>Set evaluation splits before modeling</h3>
+              <p>For TDC molecule-level ADME tasks, use the benchmark-provided splits and metric when available. In individual-level PK work, keep repeat samples for a subject together when evaluating generalization to new subjects.</p>
+              <p class="handoff"><strong>Output</strong> Frozen train, validation and test partitions with a leakage check.</p>
+              <p class="step-sources"><a href="https://tdcommons.ai/benchmark/admet_group/overview/">Therapeutics Data Commons</a></p>
+            </li>
+          </ol>
+        </section>
+        <section id="example" class="guide-section worked-example" aria-labelledby="example-title">
+          <h2 id="example-title">Worked check</h2>
+          <h3>Check the units in a literature comparator</h3>
+          <dl>
+            <dt>Try this</dt>
+            <dd>Convert a synthetic reported concentration of 750 ng/mL to match a model output in mg/L.</dd>
+            <dt>Expected result</dt>
+            <dd>The converted concentration is 0.75 mg/L. Then check route, dose, summary statistic and sampling window before treating an apparent mismatch as model error.</dd>
           </dl>
         </section>
         <section id="resources" class="guide-section" aria-labelledby="resources-title">

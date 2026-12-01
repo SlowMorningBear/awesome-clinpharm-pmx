@@ -53,6 +53,8 @@
           <h2 id="toc-title">On this page</h2>
           <ul>
           <li><a href="#start">Where to start</a></li>
+          <li><a href="#toolchain">How the tools fit together</a></li>
+          <li><a href="#example">Worked check</a></li>
           <li><a href="#resources">Diagnostic and model management tools</a></li>
           <li><a href="#workflow">A diagnostic review you can repeat</a></li>
           </ul>
@@ -65,6 +67,39 @@
           <dl class="decision-grid">
             <div class="decision"><dt>Identify fit issues</dt><dd>Open the observed-versus-predicted and residual views for the same run in xpose.</dd></div>
             <div class="decision"><dt>Evaluate predictive performance</dt><dd>Match the observed study design in simulations and use tidyvpc or vpc to compare distributions.</dd></div>
+          </dl>
+        </section>
+        <section id="toolchain" class="guide-section" aria-labelledby="toolchain-title">
+          <h2 id="toolchain-title">How the tools fit together</h2>
+          <ol class="toolchain">
+            <li>
+              <h3>Collect fit outputs and confirm their model run</h3>
+              <p>Use xpose for NONMEM output and xpose.nlmixr2 to bring an nlmixr2 fit into the xpose workflow. Check observed-versus-predicted plots and residuals by time before running simulations.</p>
+              <p class="handoff"><strong>Output</strong> Run-linked output with observed values, population and individual predictions, and residuals.</p>
+              <p class="step-sources"><a href="https://uupharmacometrics.github.io/xpose/articles/vpc.html">xpose</a> · <a href="https://github.com/nlmixr2/xpose.nlmixr2">xpose.nlmixr2</a></p>
+            </li>
+            <li>
+              <h3>Feed matched simulations to the VPC</h3>
+              <p>Generate replicated datasets under the observed dosing, sampling and censoring rules. Pass observed and simulated data to tidyvpc or vpc with matched identifiers, strata and units. If using PsN, xpose can import PsN VPC results for plotting.</p>
+              <p class="handoff"><strong>Output</strong> Replicate-indexed simulations and documented bins, strata and quantiles.</p>
+              <p class="step-sources"><a href="https://certara.github.io/tidyvpc/articles/tidyvpc_cont.html">tidyvpc</a> · <a href="https://github.com/ronkeizer/vpc">vpc</a> · <a href="https://github.com/UUPharmacometrics/PsN">PsN</a> · <a href="https://uupharmacometrics.github.io/xpose/articles/vpc.html">xpose</a></p>
+            </li>
+            <li>
+              <h3>Make comparisons traceable</h3>
+              <p>Use bbr to track ancestry where it supports the model run. Save diagnostics with the model identifier and plot inputs. Decide whether a pattern points to the dataset, residual model or predictive performance before proposing a change.</p>
+              <p class="handoff"><strong>Output</strong> A run-linked diagnostic record with the decision and supporting plots.</p>
+              <p class="step-sources"><a href="https://metrumresearchgroup.github.io/bbr/">bbr</a></p>
+            </li>
+          </ol>
+        </section>
+        <section id="example" class="guide-section worked-example" aria-labelledby="example-title">
+          <h2 id="example-title">Worked check</h2>
+          <h3>Audit a sparse VPC bin</h3>
+          <dl>
+            <dt>Try this</dt>
+            <dd>For a synthetic bin with only two observed samples, compare it with an adjacent bin from the same stratum and tabulate the number of individuals and observations in both.</dd>
+            <dt>Expected result</dt>
+            <dd>Flag the sparse bin before interpreting its tails. Record the diagnostic difference after any defensible bin change and keep observed and simulated bin boundaries identical.</dd>
           </dl>
         </section>
         <section id="resources" class="guide-section" aria-labelledby="resources-title">

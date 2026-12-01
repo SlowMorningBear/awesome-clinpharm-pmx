@@ -53,6 +53,8 @@
           <h2 id="toc-title">本页目录</h2>
           <ul>
           <li><a href="#start">从哪里入手</a></li>
+          <li><a href="#toolchain">工具怎么接起来</a></li>
+          <li><a href="#example">动手核对</a></li>
           <li><a href="#resources">按任务选择工具</a></li>
           <li><a href="#workflow">更换拟合引擎前核对什么</a></li>
           </ul>
@@ -65,6 +67,39 @@
           <dl class="decision-grid">
             <div class="decision"><dt>希望在 R 中拟合并模拟</dt><dd>先跑通 nlmixr2 的公开实例，再用 rxode2 复现相同给药和采样方案。</dd></div>
             <div class="decision"><dt>希望比较估计方法</dt><dd>比较 SAEM 或非参数拟合前，先统一结构模型、数据及初始参数。</dd></div>
+          </dl>
+        </section>
+        <section id="toolchain" class="guide-section" aria-labelledby="toolchain-title">
+          <h2 id="toolchain-title">工具怎么接起来</h2>
+          <ol class="toolchain">
+            <li>
+              <h3>固定事件表后拟合</h3>
+              <p>在 R 中可先用 nlmixr2 拟合。与 saemix 对照前，写明结构模型、随机效应和残差模型。Pmetrics 的非参数方法对群体分布的表示不同，可在同一数据和采样网格上比较预测。</p>
+              <p class="handoff"><strong>交付物</strong> 带版本的事件表、模型定义和拟合对象。</p>
+              <p class="step-sources"><a href="https://nlmixr2.org/reference/nlmixr2.html">nlmixr2</a> · <a href="https://github.com/iame-researchCenter/saemix">saemix</a> · <a href="https://github.com/LAPKB/Pmetrics">Pmetrics</a></p>
+            </li>
+            <li>
+              <h3>把拟合对象交给仿真工具</h3>
+              <p>将 nlmixr2 拟合对象传给 rxode2 的 rxSolve，并给定剂量事件表和采样网格。先决定是模拟典型个体曲线，还是纳入个体间变异和残差。</p>
+              <p class="handoff"><strong>交付物</strong> 按时间对齐的模拟浓度表及变异设置。</p>
+              <p class="step-sources"><a href="https://nlmixr2.github.io/rxode2/reference/rxSolve.html">rxode2</a></p>
+            </li>
+            <li>
+              <h3>并行复现 NONMEM 工作流</h3>
+              <p>对现有 NONMEM 模型，可用 PsN 执行 bootstrap 或 VPC，用 Pharmpy 检查模型及数据列定义或组织分析。对照转换后模型前，先复跑原控制流。</p>
+              <p class="handoff"><strong>交付物</strong> 原模型基线结果、工具版本和用于诊断的观测及模拟数据表。</p>
+              <p class="step-sources"><a href="https://github.com/UUPharmacometrics/PsN">PsN</a> · <a href="https://github.com/pharmpy/pharmpy">Pharmpy</a></p>
+            </li>
+          </ol>
+        </section>
+        <section id="example" class="guide-section worked-example" aria-labelledby="example-title">
+          <h2 id="example-title">动手核对</h2>
+          <h3>核对一房室模拟</h3>
+          <dl>
+            <dt>设置</dt>
+            <dd>在合成数据中设静脉推注 100 mg、分布容积 20 L、清除率 2 L/h。关闭随机效应和残差，按 (Dose / V) × exp(−CL / V × time) 核算给药后 1 h 和 2 h。</dd>
+            <dt>预期结果</dt>
+            <dd>参考浓度为 4.524 和 4.094 mg/L。若不一致，核对剂量单位、给药房室，以及模型输入的是清除率还是消除速率常数。</dd>
           </dl>
         </section>
         <section id="resources" class="guide-section" aria-labelledby="resources-title">

@@ -53,6 +53,8 @@
           <h2 id="toc-title">On this page</h2>
           <ul>
           <li><a href="#start">Where to start</a></li>
+          <li><a href="#toolchain">How the tools fit together</a></li>
+          <li><a href="#example">Worked check</a></li>
           <li><a href="#resources">Choose the tool by the job</a></li>
           <li><a href="#workflow">Before changing engines</a></li>
           </ul>
@@ -65,6 +67,39 @@
           <dl class="decision-grid">
             <div class="decision"><dt>Fit and simulate within R</dt><dd>Start with a public nlmixr2 example and rerun the same event schedule in rxode2.</dd></div>
             <div class="decision"><dt>Compare estimation methods</dt><dd>Use the same structural model, data and initial values before comparing SAEM or nonparametric fits.</dd></div>
+          </dl>
+        </section>
+        <section id="toolchain" class="guide-section" aria-labelledby="toolchain-title">
+          <h2 id="toolchain-title">How the tools fit together</h2>
+          <ol class="toolchain">
+            <li>
+              <h3>Fit on a fixed event table</h3>
+              <p>Start with nlmixr2 for an R-native fit. Document the structural model, random effects and residual error before comparing with saemix. A nonparametric Pmetrics fit represents the population differently, so compare predictions on the same data.</p>
+              <p class="handoff"><strong>Output</strong> Versioned event table, model definition and fit object.</p>
+              <p class="step-sources"><a href="https://nlmixr2.org/reference/nlmixr2.html">nlmixr2</a> · <a href="https://github.com/iame-researchCenter/saemix">saemix</a> · <a href="https://github.com/LAPKB/Pmetrics">Pmetrics</a></p>
+            </li>
+            <li>
+              <h3>Simulate the fitted model</h3>
+              <p>Pass the nlmixr2 fit object to rxode2’s rxSolve with a defined sampling grid and dose-event table. Decide whether to simulate typical profiles or include between-subject and residual variability.</p>
+              <p class="handoff"><strong>Output</strong> Time-aligned simulated concentration table with the variability settings.</p>
+              <p class="step-sources"><a href="https://nlmixr2.github.io/rxode2/reference/rxSolve.html">rxode2</a></p>
+            </li>
+            <li>
+              <h3>Run a parallel NONMEM workflow</h3>
+              <p>Use PsN for tasks such as bootstrap or VPC on an existing NONMEM model. Use Pharmpy when you need to inspect model and dataset metadata or orchestrate an analysis. Rerun the original control stream before comparing a translated model.</p>
+              <p class="handoff"><strong>Output</strong> Baseline output, tool versions and paired observed/simulated tables for diagnostics.</p>
+              <p class="step-sources"><a href="https://github.com/UUPharmacometrics/PsN">PsN</a> · <a href="https://github.com/pharmpy/pharmpy">Pharmpy</a></p>
+            </li>
+          </ol>
+        </section>
+        <section id="example" class="guide-section worked-example" aria-labelledby="example-title">
+          <h2 id="example-title">Worked check</h2>
+          <h3>Check a one-compartment simulation</h3>
+          <dl>
+            <dt>Try this</dt>
+            <dd>Use a synthetic IV bolus of 100 mg, volume 20 L and clearance 2 L/h. Simulate without random effects or residual error and compare post-dose concentrations at 1 and 2 h against (Dose / V) × exp(−CL / V × time).</dd>
+            <dt>Expected result</dt>
+            <dd>The reference concentrations are 4.524 and 4.094 mg/L. If the curves differ, check amount units, the dose compartment and whether clearance or the elimination rate was passed to the model.</dd>
           </dl>
         </section>
         <section id="resources" class="guide-section" aria-labelledby="resources-title">

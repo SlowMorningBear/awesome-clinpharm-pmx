@@ -1,7 +1,8 @@
 {
   "nlmixr2": [
     "nlmixr2",
-    "https://nlmixr2.org/"
+    "https://nlmixr2.org/",
+    "https://nlmixr2.org/reference/nlmixr2.html"
   ],
   "saemix": [
     "saemix",
@@ -13,7 +14,8 @@
   ],
   "rxode2": [
     "rxode2",
-    "https://github.com/nlmixr2/rxode2"
+    "https://github.com/nlmixr2/rxode2",
+    "https://nlmixr2.github.io/rxode2/reference/rxSolve.html"
   ],
   "psn": [
     "PsN",
@@ -33,11 +35,13 @@
   ],
   "anca": [
     "aNCA",
-    "https://pharmaverse.github.io/aNCA/"
+    "https://pharmaverse.github.io/aNCA/",
+    "https://pharmaverse.github.io/aNCA/articles/aNCA.html"
   ],
   "powertost": [
     "PowerTOST",
-    "https://github.com/Detlew/PowerTOST"
+    "https://github.com/Detlew/PowerTOST",
+    "https://cran.r-project.org/web/packages/PowerTOST/vignettes/vignette.html"
   ],
   "power2stage": [
     "Power2Stage",
@@ -46,26 +50,6 @@
   "replicatebe": [
     "replicateBE",
     "https://github.com/Helmut01/replicateBE"
-  ],
-  "pharmapk": [
-    "PIPET 실전 약동학",
-    "https://pipetcpt.github.io/pharmapk/"
-  ],
-  "pkwr": [
-    "Pharmacokinetics with R",
-    "https://github.com/AMC-CPT/PKwR"
-  ],
-  "pipetbasic": [
-    "PIPET 계량약리학 워크샵",
-    "https://pipetcpt.github.io/basic/"
-  ],
-  "amcpmx": [
-    "Pharmacometrics with NONMEM and R",
-    "https://github.com/AMC-CPT/PMx"
-  ],
-  "kguide": [
-    "MFDS 집단 약동학 가이드라인",
-    "https://pipetcpt.github.io/book-poppk/"
   ],
   "admiral": [
     "admiral",
@@ -77,7 +61,8 @@
   ],
   "nmdata": [
     "NMdata",
-    "https://github.com/NMautoverse/NMdata"
+    "https://github.com/NMautoverse/NMdata",
+    "https://nmautoverse.github.io/NMdata/reference/NMcheckData.html"
   ],
   "pharmpydata": [
     "Pharmpy dataset guide",
@@ -89,7 +74,8 @@
   ],
   "xpose": [
     "xpose",
-    "https://uupharmacometrics.github.io/xpose/"
+    "https://uupharmacometrics.github.io/xpose/",
+    "https://uupharmacometrics.github.io/xpose/articles/vpc.html"
   ],
   "xposenlmixr2": [
     "xpose.nlmixr2",
@@ -97,7 +83,8 @@
   ],
   "tidyvpc": [
     "tidyvpc",
-    "https://github.com/certara/tidyvpc"
+    "https://github.com/certara/tidyvpc",
+    "https://certara.github.io/tidyvpc/articles/tidyvpc_cont.html"
   ],
   "vpc": [
     "vpc",
@@ -109,15 +96,18 @@
   ],
   "pksim": [
     "PK-Sim",
-    "https://github.com/Open-Systems-Pharmacology/PK-Sim"
+    "https://github.com/Open-Systems-Pharmacology/PK-Sim",
+    "https://docs.open-systems-pharmacology.org/working-with-pk-sim/pk-sim-documentation/importing-exporting-project-data-models"
   ],
   "mobi": [
     "MoBi",
-    "https://github.com/Open-Systems-Pharmacology/MoBi"
+    "https://github.com/Open-Systems-Pharmacology/MoBi",
+    "https://docs.open-systems-pharmacology.org/working-with-mobi/mobi-documentation/setting-up-simulation"
   ],
   "ospr": [
     "OSPSuite-R",
-    "https://github.com/Open-Systems-Pharmacology/OSPSuite-R"
+    "https://github.com/Open-Systems-Pharmacology/OSPSuite-R",
+    "https://www.open-systems-pharmacology.org/OSPSuite-R/reference/loadSimulation.html"
   ],
   "osplib": [
     "OSP PBPK Model Library",
@@ -125,7 +115,8 @@
   ],
   "ospddi": [
     "OSP CYP3A4 DDI Qualification",
-    "https://github.com/Open-Systems-Pharmacology/Qualification-DDI-CYP3A4"
+    "https://github.com/Open-Systems-Pharmacology/Qualification-DDI-CYP3A4",
+    "https://www.open-systems-pharmacology.org/OSP-Qualification-Reports/DDI_Qualification_CYP3A4/"
   ],
   "mrgsolve": [
     "mrgsolve",
@@ -133,11 +124,13 @@
   ],
   "mapbayr": [
     "mapbayr",
-    "https://github.com/FelicienLL/mapbayr"
+    "https://github.com/FelicienLL/mapbayr",
+    "https://cran.r-project.org/web/packages/mapbayr/index.html"
   ],
   "posologyr": [
     "posologyr",
-    "https://github.com/levenc/posologyr"
+    "https://github.com/levenc/posologyr",
+    "https://cran.r-project.org/web/packages/posologyr/index.html"
   ],
   "tucuxi": [
     "Tucuxi Core",
@@ -149,7 +142,8 @@
   ],
   "dosefinding": [
     "DoseFinding",
-    "https://github.com/openpharma/DoseFinding"
+    "https://github.com/openpharma/DoseFinding",
+    "https://cran.r-project.org/web/packages/DoseFinding/vignettes/faq.html"
   ],
   "crmpack": [
     "crmPack",
@@ -157,7 +151,8 @@
   ],
   "bayesertools": [
     "BayesERtools",
-    "https://github.com/Genentech/BayesERtools"
+    "https://github.com/Genentech/BayesERtools",
+    "https://genentech.github.io/BayesERtools/"
   ],
   "confounding": [
     "Confounded Exposure Metrics",
@@ -173,10 +168,12 @@
   ],
   "nlmixr2data": [
     "nlmixr2data",
-    "https://github.com/nlmixr2/nlmixr2data"
+    "https://github.com/nlmixr2/nlmixr2data",
+    "https://nlmixr2.github.io/nlmixr2data/reference/index.html"
   ],
   "tdc": [
     "Therapeutics Data Commons",
-    "https://github.com/mims-harvard/TDC"
+    "https://github.com/mims-harvard/TDC",
+    "https://tdcommons.ai/benchmark/admet_group/overview/"
   ]
 }

@@ -44,12 +44,44 @@
         <h1 id="home-title">临床药代动力学与定量药理学</h1>
         <p>比较开源软件，查找可复现的实例，为你的下一个药代动力学或定量药理学项目选择合适的工作流程。</p>
         <div class="hero-actions">
-          <a class="button button-mint" href="#guides">浏览专题指南</a>
+          <a class="button button-mint" href="#paths">查看工作流程</a>
           <a class="button button-outline" href="resources/">资源库</a>
         </div>
       </div>
       <div class="hero-image" aria-hidden="true">
         <img src="../assets/lab.webp" alt="" width="1260" height="840" fetchpriority="high">
+      </div>
+    </section>
+    <section class="project-paths" id="paths" aria-labelledby="paths-title">
+      <div class="section-heading">
+        <h2 id="paths-title">从任务出发</h2>
+      </div>
+      <div class="path-grid">
+        <div class="decision">
+          <h3>拟合并诊断群体 PK 模型</h3>
+          <p>从事件表和模型拟合开始，最终得到可复现的预测检验。</p>
+          <ol class="path-links">
+            <li><a href="guides/poppk-data-preparation/#toolchain">数据准备与质控</a></li>
+              <li><a href="guides/poppk-tools/#toolchain">PopPK 与 NLME</a></li>
+              <li><a href="guides/poppk-diagnostics/#toolchain">模型诊断</a></li>
+          </ol>
+        </div>
+        <div class="decision">
+          <h3>分析研究中的药物暴露</h3>
+          <p>先算各周期暴露，再按研究问题选择生物等效性或暴露–反应分析。</p>
+          <ol class="path-links">
+            <li><a href="guides/nca-bioequivalence/#toolchain">NCA 与生物等效性</a></li>
+              <li><a href="guides/exposure-response-dose-finding/#toolchain">暴露–反应与剂量探索</a></li>
+          </ol>
+        </div>
+        <div class="decision">
+          <h3>对照机制模型模拟</h3>
+          <p>先找到已发表的 PK 曲线，复现对应的 PBPK 情景，再调整参数。</p>
+          <ol class="path-links">
+            <li><a href="guides/open-pk-datasets/#toolchain">公开 PK 数据</a></li>
+              <li><a href="guides/pbpk-ddi/#toolchain">PBPK 与药物相互作用</a></li>
+          </ol>
+        </div>
       </div>
     </section>
     <section class="home-guides" id="guides" aria-labelledby="guide-title">
@@ -104,12 +136,6 @@
           <p class="topic-name">模型诊断</p>
           <h3><a href="guides/poppk-diagnostics/">用诊断图和 VPC 评价群体药代动力学模型</a></h3>
           <p class="summary">检查残差、执行可视化预测检验，并记录模型评审。</p>
-          <span class="card-arrow" aria-hidden="true">↗</span>
-        </li>
-        <li class="guide-card topic-learning">
-          <p class="topic-name">韩语学习路线</p>
-          <h3><a href="guides/korean-poppk-learning/">韩语群体药代动力学与定量药理学入门资源</a></h3>
-          <p class="summary">串联韩语教材、入门研修、R 示例和韩国食品医药品安全处指南。</p>
           <span class="card-arrow" aria-hidden="true">↗</span>
         </li>
       </ul>

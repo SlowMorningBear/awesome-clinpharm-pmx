@@ -53,6 +53,8 @@
           <h2 id="toc-title">本页目录</h2>
           <ul>
           <li><a href="#start">从哪里入手</a></li>
+          <li><a href="#toolchain">工具怎么接起来</a></li>
+          <li><a href="#example">动手核对</a></li>
           <li><a href="#resources">工具与数据</a></li>
           <li><a href="#workflow">快速核对</a></li>
           </ul>
@@ -65,6 +67,39 @@
           <dl class="decision-grid">
             <div class="decision"><dt>在 R 中验证流程</dt><dd>根据模型接口选择 mapbayr 或 posologyr。</dd></div>
             <div class="decision"><dt>比较预测表现</dt><dd>不同模型使用相同的历史观测和预测截点。</dd></div>
+          </dl>
+        </section>
+        <section id="toolchain" class="guide-section" aria-labelledby="toolchain-title">
+          <h2 id="toolchain-title">工具怎么接起来</h2>
+          <ol class="toolchain">
+            <li>
+              <h3>重建预测时点可见的数据</h3>
+              <p>从实际给药时间、采样时间、浓度和协变量构建回顾性事件表。选定预测截点，标记之后的样本供评价。记录时区及低于定量下限的处理规则。</p>
+              <p class="handoff"><strong>交付物</strong> 预测截点前的输入表和单独留出的观测表。</p>
+              <p class="step-sources"><a href="https://nmautoverse.github.io/NMdata/reference/NMcheckData.html">NMdata</a></p>
+            </li>
+            <li>
+              <h3>按模型接口选预测引擎</h3>
+              <p>mrgsolve 模型可接 mapbayr，rxode2 模型可接 posologyr。Tucuxi 使用自己的引擎和药物模型格式。跨引擎比较时统一模型假设与观测时点。</p>
+              <p class="handoff"><strong>交付物</strong> 按受试者、预测截点和预测目标时点标识的个体预测。</p>
+              <p class="step-sources"><a href="https://cran.r-project.org/web/packages/mapbayr/index.html">mapbayr</a> · <a href="https://cran.r-project.org/web/packages/posologyr/index.html">posologyr</a> · <a href="https://github.com/sotalya/tucuxi-core">Tucuxi Core</a></p>
+            </li>
+            <li>
+              <h3>在留出样本上评价预测</h3>
+              <p>参考 mipdeval 的回顾性评估流程，把预测值与指定预测时距的留出浓度配对，按亚组和距预测截点的时间查看有符号误差与绝对误差。</p>
+              <p class="handoff"><strong>交付物</strong> 配对预测与观测、可评价样本数和分组误差。</p>
+              <p class="step-sources"><a href="https://github.com/InsightRX/mipdeval">mipdeval</a></p>
+            </li>
+          </ol>
+        </section>
+        <section id="example" class="guide-section worked-example" aria-labelledby="example-title">
+          <h2 id="example-title">动手核对</h2>
+          <h3>检查回顾性验证有没有用到未来信息</h3>
+          <dl>
+            <dt>设置</dt>
+            <dd>一个虚拟受试者在 08:00、10:00、14:00 各有一次浓度观测。把 10:00 设为预测截点，预测 14:00 的浓度。</dd>
+            <dt>预期结果</dt>
+            <dd>08:00 和 10:00 的观测只有在截点时已知才进入拟合。14:00 观测只用于评价。修改 14:00 的观测值，预测输出应保持一致。</dd>
           </dl>
         </section>
         <section id="resources" class="guide-section" aria-labelledby="resources-title">

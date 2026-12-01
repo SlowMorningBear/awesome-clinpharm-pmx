@@ -53,6 +53,8 @@
           <h2 id="toc-title">On this page</h2>
           <ul>
           <li><a href="#start">Where to start</a></li>
+          <li><a href="#toolchain">How the tools fit together</a></li>
+          <li><a href="#example">Worked check</a></li>
           <li><a href="#resources">Tools and datasets</a></li>
           <li><a href="#workflow">Quick checks</a></li>
           </ul>
@@ -65,6 +67,39 @@
           <dl class="decision-grid">
             <div class="decision"><dt>Prototype in R</dt><dd>Start with mapbayr or posologyr, depending on the model interface.</dd></div>
             <div class="decision"><dt>Compare forecasts</dt><dd>Use the same historical observations and forecast cutoffs for each model.</dd></div>
+          </dl>
+        </section>
+        <section id="toolchain" class="guide-section" aria-labelledby="toolchain-title">
+          <h2 id="toolchain-title">How the tools fit together</h2>
+          <ol class="toolchain">
+            <li>
+              <h3>Prepare the information available at prediction time</h3>
+              <p>Build a retrospective event table with actual dose and sample times, concentrations and covariates. Choose a forecast cutoff and mark later samples for evaluation. Record local time conventions and the handling of below-quantification values.</p>
+              <p class="handoff"><strong>Output</strong> An as-of input table and a separate held-out observation table.</p>
+              <p class="step-sources"><a href="https://nmautoverse.github.io/NMdata/reference/NMcheckData.html">NMdata</a></p>
+            </li>
+            <li>
+              <h3>Match the forecasting engine to the model</h3>
+              <p>Use mapbayr with an mrgsolve model or posologyr with an rxode2 model. Tucuxi uses its own engine and drug-model representation. Compare forecasts with matched model assumptions and observation times across engines.</p>
+              <p class="handoff"><strong>Output</strong> Individual forecasts keyed by subject, prediction cutoff and target time.</p>
+              <p class="step-sources"><a href="https://cran.r-project.org/web/packages/mapbayr/index.html">mapbayr</a> · <a href="https://cran.r-project.org/web/packages/posologyr/index.html">posologyr</a> · <a href="https://github.com/sotalya/tucuxi-core">Tucuxi Core</a></p>
+            </li>
+            <li>
+              <h3>Evaluate forecast performance</h3>
+              <p>Use mipdeval as a starting point for retrospective model comparison. Join forecasts to held-out concentrations at the intended horizon and inspect signed error and absolute error by subgroup and time since cutoff.</p>
+              <p class="handoff"><strong>Output</strong> Paired predictions and observations, a coverage count and subgroup error summaries.</p>
+              <p class="step-sources"><a href="https://github.com/InsightRX/mipdeval">mipdeval</a></p>
+            </li>
+          </ol>
+        </section>
+        <section id="example" class="guide-section worked-example" aria-labelledby="example-title">
+          <h2 id="example-title">Worked check</h2>
+          <h3>Test for look-ahead in a retrospective dataset</h3>
+          <dl>
+            <dt>Try this</dt>
+            <dd>A synthetic subject has observed concentrations at 08:00, 10:00 and 14:00. Set the prediction cutoff to 10:00 and predict the 14:00 sampling result.</dd>
+            <dt>Expected result</dt>
+            <dd>The 08:00 and 10:00 observations may inform the fit when both were available by the cutoff. The 14:00 value enters only the evaluation table. Verify that changing it leaves the forecast unchanged.</dd>
           </dl>
         </section>
         <section id="resources" class="guide-section" aria-labelledby="resources-title">

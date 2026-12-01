@@ -53,6 +53,8 @@
           <h2 id="toc-title">On this page</h2>
           <ul>
           <li><a href="#start">Where to start</a></li>
+          <li><a href="#toolchain">How the tools fit together</a></li>
+          <li><a href="#example">Worked check</a></li>
           <li><a href="#resources">Tools and datasets</a></li>
           <li><a href="#workflow">Quick checks</a></li>
           </ul>
@@ -65,6 +67,39 @@
           <dl class="decision-grid">
             <div class="decision"><dt>Compare candidate dose–response curves</dt><dd>Use DoseFinding for a dose-ranging study.</dd></div>
             <div class="decision"><dt>Investigate exposure–response</dt><dd>Specify how exposure is derived and check possible confounding.</dd></div>
+          </dl>
+        </section>
+        <section id="toolchain" class="guide-section" aria-labelledby="toolchain-title">
+          <h2 id="toolchain-title">How the tools fit together</h2>
+          <ol class="toolchain">
+            <li>
+              <h3>Match the analysis to the endpoint and study question</h3>
+              <p>Use crmPack to simulate dose-escalation rules under assumed toxicity scenarios. For dose-ranging data, use DoseFinding to prespecify candidate curves and contrasts for MCP-Mod. Decide which decision or estimand each analysis is intended to support.</p>
+              <p class="handoff"><strong>Output</strong> Operating characteristics for escalation or a set of candidate curves and contrasts for dose ranging.</p>
+              <p class="step-sources"><a href="https://github.com/openpharma/crmPack">crmPack</a> · <a href="https://cran.r-project.org/web/packages/DoseFinding/vignettes/faq.html">DoseFinding</a></p>
+            </li>
+            <li>
+              <h3>Build exposure and outcome records at a fixed time</h3>
+              <p>For exposure–response, derive a prespecified AUC or concentration metric, document its time window and link it to outcome and covariate records. Use BayesERtools for supported Bayesian endpoint models and keep the prior and uncertainty assumptions with the fit.</p>
+              <p class="handoff"><strong>Output</strong> A traceable analysis table with exposure, endpoint and confounders.</p>
+              <p class="step-sources"><a href="https://genentech.github.io/BayesERtools/">BayesERtools</a></p>
+            </li>
+            <li>
+              <h3>Recheck associations under competing assumptions</h3>
+              <p>Use the confounded-exposure-metrics examples to see how outcome-related treatment duration can affect exposure metrics. Compare plausible time windows and covariate adjustments when the data permit, then document limitations.</p>
+              <p class="handoff"><strong>Output</strong> Sensitivity results for exposure definition and confounding assumptions.</p>
+              <p class="step-sources"><a href="https://github.com/metrumresearchgroup/confounded-exposure-metrics">Confounded Exposure Metrics</a></p>
+            </li>
+          </ol>
+        </section>
+        <section id="example" class="guide-section worked-example" aria-labelledby="example-title">
+          <h2 id="example-title">Worked check</h2>
+          <h3>Test whether exposure uses post-outcome information</h3>
+          <dl>
+            <dt>Try this</dt>
+            <dd>For an early response analysis, compare a first-week exposure metric with cumulative exposure through a later assessment. In a synthetic scenario, suppose early toxicity shortens treatment for some participants.</dd>
+            <dt>Expected result</dt>
+            <dd>Cumulative exposure will depend on subsequent time on treatment. Flag it for temporal bias and compare against an earlier, prespecified exposure window before interpreting the fitted association.</dd>
           </dl>
         </section>
         <section id="resources" class="guide-section" aria-labelledby="resources-title">

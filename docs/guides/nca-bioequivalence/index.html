@@ -53,6 +53,8 @@
           <h2 id="toc-title">On this page</h2>
           <ul>
           <li><a href="#start">Where to start</a></li>
+          <li><a href="#toolchain">How the tools fit together</a></li>
+          <li><a href="#example">Worked check</a></li>
           <li><a href="#resources">Map the analysis to the software</a></li>
           <li><a href="#workflow">Make the results comparable</a></li>
           </ul>
@@ -65,6 +67,39 @@
           <dl class="decision-grid">
             <div class="decision"><dt>Analyze concentration–time data</dt><dd>Choose PKNCA for a scripted workflow or aNCA if you want to inspect settings interactively.</dd></div>
             <div class="decision"><dt>Plan a bioequivalence study</dt><dd>Specify its design and variance assumptions before calculating power or choosing an analysis method.</dd></div>
+          </dl>
+        </section>
+        <section id="toolchain" class="guide-section" aria-labelledby="toolchain-title">
+          <h2 id="toolchain-title">How the tools fit together</h2>
+          <ol class="toolchain">
+            <li>
+              <h3>Agree on the NCA settings</h3>
+              <p>Explore one profile in aNCA and export its R script to reproduce the PKNCA analysis outside the app. For a separate NonCompart run, match the time and concentration columns, intervals, terminal points, integration method and BLQ rules.</p>
+              <p class="handoff"><strong>Output</strong> A frozen profile dataset, interval definitions and per-period NCA output.</p>
+              <p class="step-sources"><a href="https://pharmaverse.github.io/aNCA/articles/aNCA.html">aNCA</a> · <a href="https://pknca.humanpredictions.com/">PKNCA</a> · <a href="https://github.com/asancpt/NonCompart">NonCompart</a></p>
+            </li>
+            <li>
+              <h3>Use prior estimates for study planning</h3>
+              <p>Use PowerTOST for standard designs and Power2Stage for a prespecified two-stage design. The design and a design-appropriate variability estimate are needed. A single period’s AUC cannot supply the within-subject CV.</p>
+              <p class="handoff"><strong>Output</strong> Power assumptions, variability estimate and design-specific sample size.</p>
+              <p class="step-sources"><a href="https://cran.r-project.org/web/packages/PowerTOST/vignettes/vignette.html">PowerTOST</a> · <a href="https://github.com/Detlew/Power2Stage">Power2Stage</a></p>
+            </li>
+            <li>
+              <h3>Join study metadata for the BE analysis</h3>
+              <p>Join each subject-period exposure metric back to treatment, sequence and period. For a suitable replicate design, evaluate the applicable jurisdiction’s criteria before choosing a method such as those implemented in replicateBE.</p>
+              <p class="handoff"><strong>Output</strong> Analysis-ready subject-period table and a recorded decision rule.</p>
+              <p class="step-sources"><a href="https://github.com/Helmut01/replicateBE">replicateBE</a></p>
+            </li>
+          </ol>
+        </section>
+        <section id="example" class="guide-section worked-example" aria-labelledby="example-title">
+          <h2 id="example-title">Worked check</h2>
+          <h3>Reconcile a partial AUC by hand</h3>
+          <dl>
+            <dt>Try this</dt>
+            <dd>For one synthetic profile, use times 0, 1 and 2 h with concentrations 0, 8 and 4 mg/L. Request AUC from 0 to 2 h using linear trapezoids only, with no extrapolation.</dd>
+            <dt>Expected result</dt>
+            <dd>The two areas are 4 and 6 mg·h/L, for AUC 10 mg·h/L. A linear-up/log-down rule gives a different result. Compare rules and intervals before investigating software discrepancies.</dd>
           </dl>
         </section>
         <section id="resources" class="guide-section" aria-labelledby="resources-title">

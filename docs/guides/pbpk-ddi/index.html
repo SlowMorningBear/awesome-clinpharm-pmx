@@ -53,6 +53,8 @@
           <h2 id="toc-title">On this page</h2>
           <ul>
           <li><a href="#start">Where to start</a></li>
+          <li><a href="#toolchain">How the tools fit together</a></li>
+          <li><a href="#example">Worked check</a></li>
           <li><a href="#resources">PBPK platforms and worked examples</a></li>
           <li><a href="#workflow">A reproducible PBPK comparison</a></li>
           </ul>
@@ -65,6 +67,39 @@
           <dl class="decision-grid">
             <div class="decision"><dt>Start with a whole-body model</dt><dd>Use a PK-Sim example with published evaluation materials and rerun the reference simulation.</dd></div>
             <div class="decision"><dt>Explore a custom mechanism</dt><dd>Use MoBi for changes to model structure, or OSPSuite-R to run a repeatable set of parameter scenarios.</dd></div>
+          </dl>
+        </section>
+        <section id="toolchain" class="guide-section" aria-labelledby="toolchain-title">
+          <h2 id="toolchain-title">How the tools fit together</h2>
+          <ol class="toolchain">
+            <li>
+              <h3>Reproduce a reference model in PK-Sim</h3>
+              <p>Start with a model in the OSP PBPK library. Match the compound, population, regimen and sampling grid to the original evaluation. Save that baseline before editing any model inputs.</p>
+              <p class="handoff"><strong>Output</strong> Versioned project and reference concentration–time outputs.</p>
+              <p class="step-sources"><a href="https://docs.open-systems-pharmacology.org/working-with-pk-sim/pk-sim-documentation/importing-exporting-project-data-models">PK-Sim</a> · <a href="https://github.com/Open-Systems-Pharmacology/OSP-PBPK-Model-Library">OSP PBPK Model Library</a></p>
+            </li>
+            <li>
+              <h3>Export the simulation for the next tool</h3>
+              <p>Use PK-Sim’s simulation export for MoBi when changing compartments or reaction structure. For scripted parameter scenarios, export a simulation to PKML and load it in OSPSuite-R with loadSimulation(). Reproduce the baseline after either handoff.</p>
+              <p class="handoff"><strong>Output</strong> A PKML file with the baseline settings and a documented modification.</p>
+              <p class="step-sources"><a href="https://docs.open-systems-pharmacology.org/working-with-pk-sim/pk-sim-documentation/importing-exporting-project-data-models">PK-Sim</a> · <a href="https://docs.open-systems-pharmacology.org/working-with-mobi/mobi-documentation/setting-up-simulation">MoBi</a> · <a href="https://www.open-systems-pharmacology.org/OSPSuite-R/reference/loadSimulation.html">OSPSuite-R</a></p>
+            </li>
+            <li>
+              <h3>Compare a DDI scenario against a benchmark</h3>
+              <p>Run matched reference and interaction scenarios and calculate exposure ratios. Use the OSP CYP3A4 qualification as a worked benchmark. If the model is implemented separately in mrgsolve, align equations and parameters and reproduce the baseline independently.</p>
+              <p class="handoff"><strong>Output</strong> Concentration profiles, AUC and Cmax ratios, and the scope of the comparison.</p>
+              <p class="step-sources"><a href="https://www.open-systems-pharmacology.org/OSP-Qualification-Reports/DDI_Qualification_CYP3A4/">OSP CYP3A4 DDI Qualification</a> · <a href="https://mrgsolve.org/">mrgsolve</a></p>
+            </li>
+          </ol>
+        </section>
+        <section id="example" class="guide-section worked-example" aria-labelledby="example-title">
+          <h2 id="example-title">Worked check</h2>
+          <h3>Audit a paired exposure comparison</h3>
+          <dl>
+            <dt>Try this</dt>
+            <dd>Compare synthetic AUC values of 10 mg·h/L for the reference run and 14 mg·h/L for the interaction run. Use the same population, sampling window and AUC integration rule.</dd>
+            <dt>Expected result</dt>
+            <dd>Interaction/reference AUC is 1.40. A value near 0.71 reverses the numerator. A changed sampling window makes the result a different comparison.</dd>
           </dl>
         </section>
         <section id="resources" class="guide-section" aria-labelledby="resources-title">

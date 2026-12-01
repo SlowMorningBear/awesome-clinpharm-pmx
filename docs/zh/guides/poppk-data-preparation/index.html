@@ -53,6 +53,8 @@
           <h2 id="toc-title">本页目录</h2>
           <ul>
           <li><a href="#start">从哪里入手</a></li>
+          <li><a href="#toolchain">工具怎么接起来</a></li>
+          <li><a href="#example">动手核对</a></li>
           <li><a href="#resources">数据衍生与质控工具</a></li>
           <li><a href="#workflow">可复现的数据交接</a></li>
           </ul>
@@ -65,6 +67,39 @@
           <dl class="decision-grid">
             <div class="decision"><dt>衍生研究分析数据集</dt><dd>先查看研究数据规范，再对照 admiral 的 ADPC 或 ADPPK 示例。</dd></div>
             <div class="decision"><dt>检查给药和观测事件</dt><dd>用 NMdata 核对 NONMEM 输入，或用小型 rxode2 事件表测试规则不明确的情况。</dd></div>
+          </dl>
+        </section>
+        <section id="toolchain" class="guide-section" aria-labelledby="toolchain-title">
+          <h2 id="toolchain-title">工具怎么接起来</h2>
+          <ol class="toolchain">
+            <li>
+              <h3>衍生可追溯的分析数据</h3>
+              <p>用 admiral 的 PK 指引与 pharmaverseadam 示例查看 ADPC、ADPPK 的衍生过程。先映射给药和采样时间、单位、源记录主键，再衍生标称时间或处理低于定量下限的值。</p>
+              <p class="handoff"><strong>交付物</strong> 数据字典、衍生日志和能回溯到源数据的分析记录。</p>
+              <p class="step-sources"><a href="https://pharmaverse.github.io/admiral/">admiral</a> · <a href="https://github.com/pharmaverse/pharmaverseadam">pharmaverseadam</a></p>
+            </li>
+            <li>
+              <h3>核对目标引擎如何读取事件</h3>
+              <p>准备 NONMEM 数据时，用 NMcheckData 检查输入，并和控制流声明的列和筛选规则对照。用 Pharmpy 检查数据列角色。在 R 中可用 rxode2 事件表测试给药与采样同一时刻的处理顺序。</p>
+              <p class="handoff"><strong>交付物</strong> 可供引擎使用的数据、纳入排除计数和事件检查记录。</p>
+              <p class="step-sources"><a href="https://nmautoverse.github.io/NMdata/reference/NMcheckData.html">NMdata</a> · <a href="https://pharmpy.github.io/latest/data.html">Pharmpy dataset guide</a> · <a href="https://nlmixr2.github.io/rxode2/articles/rxode2-event-table.html">rxode2 event tables</a></p>
+            </li>
+            <li>
+              <h3>拟合前逐条追溯少量记录</h3>
+              <p>选一条常规记录和一条边界记录回溯到原始数据。确认排序和排除后，引擎读取的剂量、输注速度、房室和观测数都符合预期。分别保存面向各引擎的导出版本。</p>
+              <p class="handoff"><strong>交付物</strong> 带预期给药和观测记录的小型测试样本。</p>
+              <p class="step-sources"><a href="https://nmautoverse.github.io/NMdata/reference/NMcheckData.html">NMdata</a> · <a href="https://nlmixr2.github.io/rxode2/articles/rxode2-event-table.html">rxode2 event tables</a></p>
+            </li>
+          </ol>
+        </section>
+        <section id="example" class="guide-section worked-example" aria-labelledby="example-title">
+          <h2 id="example-title">动手核对</h2>
+          <h3>核对一个输注及采样事件</h3>
+          <dl>
+            <dt>设置</dt>
+            <dd>为一个虚拟受试者构造 100 mg、持续两小时的输注，输注开始后一小时采样。剂量用 mg，时间用小时。</dd>
+            <dt>预期结果</dt>
+            <dd>输注速率为 50 mg/h。引擎应识别一条给药、一条观测，房室映射正确。对于 NONMEM 格式，按控制流核对 EVID、AMT、RATE 与观测字段。</dd>
           </dl>
         </section>
         <section id="resources" class="guide-section" aria-labelledby="resources-title">

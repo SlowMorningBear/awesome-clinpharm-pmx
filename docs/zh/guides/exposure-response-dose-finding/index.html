@@ -53,6 +53,8 @@
           <h2 id="toc-title">本页目录</h2>
           <ul>
           <li><a href="#start">从哪里入手</a></li>
+          <li><a href="#toolchain">工具怎么接起来</a></li>
+          <li><a href="#example">动手核对</a></li>
           <li><a href="#resources">工具与数据</a></li>
           <li><a href="#workflow">快速核对</a></li>
           </ul>
@@ -65,6 +67,39 @@
           <dl class="decision-grid">
             <div class="decision"><dt>比较候选剂量–反应曲线</dt><dd>剂量范围研究可从 DoseFinding 入手。</dd></div>
             <div class="decision"><dt>分析暴露–反应</dt><dd>先明确暴露衍生方法，并检查潜在混杂。</dd></div>
+          </dl>
+        </section>
+        <section id="toolchain" class="guide-section" aria-labelledby="toolchain-title">
+          <h2 id="toolchain-title">工具怎么接起来</h2>
+          <ol class="toolchain">
+            <li>
+              <h3>按终点和研究问题选择设计工具</h3>
+              <p>用 crmPack 在假设的毒性情景下模拟剂量递增规则。对剂量范围试验，可预先用 DoseFinding 指定 MCP-Mod 的候选曲线与对比。写明每个分析要支持的决策或估计目标。</p>
+              <p class="handoff"><strong>交付物</strong> 递增设计的运行特征，或剂量范围分析的候选曲线与对比。</p>
+              <p class="step-sources"><a href="https://github.com/openpharma/crmPack">crmPack</a> · <a href="https://cran.r-project.org/web/packages/DoseFinding/vignettes/faq.html">DoseFinding</a></p>
+            </li>
+            <li>
+              <h3>在明确的窗口内构建暴露与结局数据</h3>
+              <p>预先定义 AUC 或浓度指标及时间窗口，再和结局及协变量关联。BayesERtools 可拟合其支持的贝叶斯终点模型，需同时记录先验和不确定性假设。</p>
+              <p class="handoff"><strong>交付物</strong> 可追溯的暴露、终点与潜在混杂变量分析表。</p>
+              <p class="step-sources"><a href="https://genentech.github.io/BayesERtools/">BayesERtools</a></p>
+            </li>
+            <li>
+              <h3>对照不同假设进行敏感性分析</h3>
+              <p>用 confounded-exposure-metrics 的实例理解结局相关的治疗时长如何影响暴露指标。数据允许时，对照合理的时间窗口及协变量调整方式，并记录局限。</p>
+              <p class="handoff"><strong>交付物</strong> 不同暴露定义与混杂假设下的敏感性分析结果。</p>
+              <p class="step-sources"><a href="https://github.com/metrumresearchgroup/confounded-exposure-metrics">Confounded Exposure Metrics</a></p>
+            </li>
+          </ol>
+        </section>
+        <section id="example" class="guide-section worked-example" aria-labelledby="example-title">
+          <h2 id="example-title">动手核对</h2>
+          <h3>排查结局发生后才有的暴露信息</h3>
+          <dl>
+            <dt>设置</dt>
+            <dd>对早期反应建模时，对比首周暴露与后续评价时点前的累积暴露。在虚构情景中，部分参与者因早期毒性提前停止治疗。</dd>
+            <dt>预期结果</dt>
+            <dd>累积暴露受到后续治疗时长影响。先标记可能的时间偏倚，并与预先指定的早期暴露窗口做对照，再解释模型关联。</dd>
           </dl>
         </section>
         <section id="resources" class="guide-section" aria-labelledby="resources-title">

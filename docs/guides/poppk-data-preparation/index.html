@@ -53,6 +53,8 @@
           <h2 id="toc-title">On this page</h2>
           <ul>
           <li><a href="#start">Where to start</a></li>
+          <li><a href="#toolchain">How the tools fit together</a></li>
+          <li><a href="#example">Worked check</a></li>
           <li><a href="#resources">Data derivation and quality checks</a></li>
           <li><a href="#workflow">A reproducible handoff</a></li>
           </ul>
@@ -65,6 +67,39 @@
           <dl class="decision-grid">
             <div class="decision"><dt>Derive a study analysis dataset</dt><dd>Start from the study specification and look up the relevant ADPC or ADPPK examples in admiral.</dd></div>
             <div class="decision"><dt>Check engine-ready dose and observation records</dt><dd>Use NMdata for NONMEM checks, or make a small rxode2 event table to test an ambiguous case.</dd></div>
+          </dl>
+        </section>
+        <section id="toolchain" class="guide-section" aria-labelledby="toolchain-title">
+          <h2 id="toolchain-title">How the tools fit together</h2>
+          <ol class="toolchain">
+            <li>
+              <h3>Derive a traceable analysis dataset</h3>
+              <p>Use admiral’s PK vignettes and pharmaverseadam examples to identify ADPC and ADPPK derivations. Map dosing and sample timestamps, units and source identifiers before deriving nominal time or handling BLQ.</p>
+              <p class="handoff"><strong>Output</strong> A data dictionary, derivation log and traceable analysis records.</p>
+              <p class="step-sources"><a href="https://pharmaverse.github.io/admiral/">admiral</a> · <a href="https://github.com/pharmaverse/pharmaverseadam">pharmaverseadam</a></p>
+            </li>
+            <li>
+              <h3>Check the target engine’s event semantics</h3>
+              <p>For NONMEM, run NMcheckData and reconcile the control stream’s input columns and exclusions. Use Pharmpy to inspect dataset column roles. To prototype in R, use rxode2 event tables and explicitly test ordering when dose and sample timestamps coincide.</p>
+              <p class="handoff"><strong>Output</strong> Engine-ready data, an inclusion/exclusion count and event checks.</p>
+              <p class="step-sources"><a href="https://nmautoverse.github.io/NMdata/reference/NMcheckData.html">NMdata</a> · <a href="https://pharmpy.github.io/latest/data.html">Pharmpy dataset guide</a> · <a href="https://nlmixr2.github.io/rxode2/articles/rxode2-event-table.html">rxode2 event tables</a></p>
+            </li>
+            <li>
+              <h3>Round-trip a few records before fitting</h3>
+              <p>Trace a routine record and an edge case back to source. Check that the engine sees the expected dose amount, infusion rate, compartment and observation count after sorting and exclusion. Keep engine-specific columns in versioned exports.</p>
+              <p class="handoff"><strong>Output</strong> A small fixture with expected dose and observation records.</p>
+              <p class="step-sources"><a href="https://nmautoverse.github.io/NMdata/reference/NMcheckData.html">NMdata</a> · <a href="https://nlmixr2.github.io/rxode2/articles/rxode2-event-table.html">rxode2 event tables</a></p>
+            </li>
+          </ol>
+        </section>
+        <section id="example" class="guide-section worked-example" aria-labelledby="example-title">
+          <h2 id="example-title">Worked check</h2>
+          <h3>Check infusion and sampling events</h3>
+          <dl>
+            <dt>Try this</dt>
+            <dd>For a fictional one-subject fixture, encode a 100 mg infusion over two hours and a sample one hour after infusion start. Use amount in mg and time in hours.</dd>
+            <dt>Expected result</dt>
+            <dd>The rate is 50 mg/h. The engine should see one dose event and one observation event with the correct compartment mapping. For NONMEM-style data, verify the corresponding EVID, AMT, RATE and observation fields against the control stream.</dd>
           </dl>
         </section>
         <section id="resources" class="guide-section" aria-labelledby="resources-title">

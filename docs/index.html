@@ -44,12 +44,44 @@
         <h1 id="home-title">Clinical pharmacokinetics &amp; pharmacometrics</h1>
         <p>Compare open-source tools, find reproducible examples, and choose a workflow for your next PK or pharmacometrics project.</p>
         <div class="hero-actions">
-          <a class="button button-mint" href="#guides">Browse the guides</a>
+          <a class="button button-mint" href="#paths">Choose a workflow</a>
           <a class="button button-outline" href="resources/">Resource library</a>
         </div>
       </div>
       <div class="hero-image" aria-hidden="true">
         <img src="./assets/lab.webp" alt="" width="1260" height="840" fetchpriority="high">
+      </div>
+    </section>
+    <section class="project-paths" id="paths" aria-labelledby="paths-title">
+      <div class="section-heading">
+        <h2 id="paths-title">Start with a project</h2>
+      </div>
+      <div class="path-grid">
+        <div class="decision">
+          <h3>Fit and check a PopPK model</h3>
+          <p>Go from an event table to a fitted model and a reproducible predictive check.</p>
+          <ol class="path-links">
+            <li><a href="guides/poppk-data-preparation/#toolchain">Data preparation &amp; QC</a></li>
+              <li><a href="guides/poppk-tools/#toolchain">PopPK &amp; NLME</a></li>
+              <li><a href="guides/poppk-diagnostics/#toolchain">Model diagnostics</a></li>
+          </ol>
+        </div>
+        <div class="decision">
+          <h3>Analyze exposure in a study</h3>
+          <p>Calculate per-period exposure, then decide whether the study calls for bioequivalence or exposure–response analysis.</p>
+          <ol class="path-links">
+            <li><a href="guides/nca-bioequivalence/#toolchain">NCA &amp; bioequivalence</a></li>
+              <li><a href="guides/exposure-response-dose-finding/#toolchain">Exposure–response</a></li>
+          </ol>
+        </div>
+        <div class="decision">
+          <h3>Compare a mechanistic simulation</h3>
+          <p>Find a published PK profile, then reproduce the corresponding PBPK scenario before changing parameters.</p>
+          <ol class="path-links">
+            <li><a href="guides/open-pk-datasets/#toolchain">Open PK datasets</a></li>
+              <li><a href="guides/pbpk-ddi/#toolchain">PBPK &amp; drug interactions</a></li>
+          </ol>
+        </div>
       </div>
     </section>
     <section class="home-guides" id="guides" aria-labelledby="guide-title">
@@ -104,12 +136,6 @@
           <p class="topic-name">Model diagnostics</p>
           <h3><a href="guides/poppk-diagnostics/">Evaluate a PopPK model with diagnostics and VPCs</a></h3>
           <p class="summary">Check residuals, run visual predictive checks and document the model review.</p>
-          <span class="card-arrow" aria-hidden="true">↗</span>
-        </li>
-        <li class="guide-card topic-learning">
-          <p class="topic-name">Korean learning path</p>
-          <h3><a href="guides/korean-poppk-learning/">Korean-language resources for learning population pharmacokinetics</a></h3>
-          <p class="summary">Follow Korean textbooks, a beginner workshop, R examples and the MFDS guidance.</p>
           <span class="card-arrow" aria-hidden="true">↗</span>
         </li>
       </ul>

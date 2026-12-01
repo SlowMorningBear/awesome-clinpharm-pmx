@@ -53,6 +53,8 @@
           <h2 id="toc-title">이 페이지의 목차</h2>
           <ul>
           <li><a href="#start">어디서 시작할까요?</a></li>
+          <li><a href="#toolchain">도구를 연결하는 방법</a></li>
+          <li><a href="#example">실습 점검</a></li>
           <li><a href="#resources">데이터 파생 및 품질 점검 도구</a></li>
           <li><a href="#workflow">재현 가능한 데이터 인계</a></li>
           </ul>
@@ -65,6 +67,39 @@
           <dl class="decision-grid">
             <div class="decision"><dt>연구 분석용 데이터셋 파생</dt><dd>해당 연구의 명세를 먼저 확인하고 admiral의 ADPC 또는 ADPPK 예제를 참조합니다.</dd></div>
             <div class="decision"><dt>투여 및 관측 이벤트 확인</dt><dd>NONMEM 입력을 NMdata로 점검하거나 rxode2의 작은 이벤트 표로 모호한 사례를 테스트합니다.</dd></div>
+          </dl>
+        </section>
+        <section id="toolchain" class="guide-section" aria-labelledby="toolchain-title">
+          <h2 id="toolchain-title">도구를 연결하는 방법</h2>
+          <ol class="toolchain">
+            <li>
+              <h3>추적 가능한 분석 데이터셋 파생</h3>
+              <p>admiral PK 문서와 pharmaverseadam 예제로 ADPC 및 ADPPK 파생 규칙을 확인합니다. 계획 시각을 파생하거나 정량한계 미만 값을 처리하기 전에 투여와 채혈 시각, 단위 및 원본 식별자를 연결합니다.</p>
+              <p class="handoff"><strong>산출물</strong> 데이터 사전, 파생 작업 기록과 원본으로 추적 가능한 분석 행.</p>
+              <p class="step-sources"><a href="https://pharmaverse.github.io/admiral/">admiral</a> · <a href="https://github.com/pharmaverse/pharmaverseadam">pharmaverseadam</a></p>
+            </li>
+            <li>
+              <h3>사용할 엔진의 이벤트 처리 확인</h3>
+              <p>NONMEM 입력은 NMcheckData로 점검하고 제어 파일의 입력 열과 제외 규칙을 대조합니다. Pharmpy로 열의 역할을 확인합니다. R에서 시험할 때는 rxode2 이벤트 표로 투여와 채혈이 같은 시각의 처리 순서를 점검합니다.</p>
+              <p class="handoff"><strong>산출물</strong> 엔진 입력 데이터, 포함·제외 건수와 이벤트 점검 기록.</p>
+              <p class="step-sources"><a href="https://nmautoverse.github.io/NMdata/reference/NMcheckData.html">NMdata</a> · <a href="https://pharmpy.github.io/latest/data.html">Pharmpy dataset guide</a> · <a href="https://nlmixr2.github.io/rxode2/articles/rxode2-event-table.html">rxode2 event tables</a></p>
+            </li>
+            <li>
+              <h3>적합 전에 표본 행을 원본으로 추적</h3>
+              <p>일반 기록과 경계 사례를 하나씩 원본과 대조합니다. 정렬과 제외 이후 엔진이 읽는 투여량, 주입 속도, 구획 및 관측 건수를 확인합니다. 엔진별 내보내기 버전을 보관합니다.</p>
+              <p class="handoff"><strong>산출물</strong> 예상 투여·관측 행을 포함한 소규모 테스트 자료.</p>
+              <p class="step-sources"><a href="https://nmautoverse.github.io/NMdata/reference/NMcheckData.html">NMdata</a> · <a href="https://nlmixr2.github.io/rxode2/articles/rxode2-event-table.html">rxode2 event tables</a></p>
+            </li>
+          </ol>
+        </section>
+        <section id="example" class="guide-section worked-example" aria-labelledby="example-title">
+          <h2 id="example-title">실습 점검</h2>
+          <h3>주입과 채혈 이벤트 검증</h3>
+          <dl>
+            <dt>설정</dt>
+            <dd>가상 대상자에게 100 mg을 두 시간에 걸쳐 주입하고 시작 한 시간 후 채혈합니다. 용량은 mg, 시각은 시간 단위를 사용합니다.</dd>
+            <dt>예상 결과</dt>
+            <dd>속도는 50 mg/h입니다. 모델이 투여와 관측을 각각 한 행씩 올바른 구획으로 읽는지 봅니다. NONMEM 형식에서는 제어 파일과 EVID, AMT, RATE 및 관측 열을 대조합니다.</dd>
           </dl>
         </section>
         <section id="resources" class="guide-section" aria-labelledby="resources-title">

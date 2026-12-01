@@ -8,7 +8,7 @@
 
 ## Start here
 
-Explore the [pharmacometrics guides](https://slowmorningbear.github.io/awesome-clinpharm-pmx/) for PopPK modeling, NCA and bioequivalence tools, and a Korean-language PopPK learning path.
+Explore the [pharmacometrics guides](https://slowmorningbear.github.io/awesome-clinpharm-pmx/) for tool workflows and worked checks across PopPK, NCA, bioequivalence, PBPK, TDM, and exposure–response.
 
 - **Fit a population PK/PD model** — [open-source NLME engines](#2-open-source-nlme--ode-engines) and [NONMEM, Monolix and Phoenix workflow tools](#1-workflow-editors--orchestration)
 - **Run noncompartmental analysis (NCA) or plan a bioequivalence study** — [NCA, bioequivalence, IVIVC and dissolution tools](#4-nca-bioequivalence-ivivc--dissolution)

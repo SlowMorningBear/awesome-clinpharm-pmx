@@ -53,6 +53,8 @@
           <h2 id="toc-title">本页目录</h2>
           <ul>
           <li><a href="#start">从哪里入手</a></li>
+          <li><a href="#toolchain">工具怎么接起来</a></li>
+          <li><a href="#example">动手核对</a></li>
           <li><a href="#resources">PBPK 平台与可复现示例</a></li>
           <li><a href="#workflow">可复现的 PBPK 比较</a></li>
           </ul>
@@ -65,6 +67,39 @@
           <dl class="decision-grid">
             <div class="decision"><dt>从现有全身模型起步</dt><dd>选择有公开评价资料的 PK-Sim 实例，先复现参考模拟结果。</dd></div>
             <div class="decision"><dt>探索自定义机制</dt><dd>可用 MoBi 修改结构，也可用 OSPSuite-R 脚本化运行一组参数情景。</dd></div>
+          </dl>
+        </section>
+        <section id="toolchain" class="guide-section" aria-labelledby="toolchain-title">
+          <h2 id="toolchain-title">工具怎么接起来</h2>
+          <ol class="toolchain">
+            <li>
+              <h3>用 PK-Sim 复现参考模型</h3>
+              <p>从 OSP PBPK 模型库选一个带评价报告的模型。先按报告对齐化合物、人群、给药方案及采样网格，再保存基线结果。</p>
+              <p class="handoff"><strong>交付物</strong> 带版本的项目文件与参考浓度–时间曲线。</p>
+              <p class="step-sources"><a href="https://docs.open-systems-pharmacology.org/working-with-pk-sim/pk-sim-documentation/importing-exporting-project-data-models">PK-Sim</a> · <a href="https://github.com/Open-Systems-Pharmacology/OSP-PBPK-Model-Library">OSP PBPK Model Library</a></p>
+            </li>
+            <li>
+              <h3>按用途导出模拟</h3>
+              <p>如果要修改房室或反应结构，用 PK-Sim 的仿真导出功能在 MoBi 中继续。若需要脚本化参数扫描，将模拟导出为 PKML，再用 OSPSuite-R 的 loadSimulation() 读取。两条路径都先复现基线。</p>
+              <p class="handoff"><strong>交付物</strong> 携带基线配置的 PKML 文件和改动记录。</p>
+              <p class="step-sources"><a href="https://docs.open-systems-pharmacology.org/working-with-pk-sim/pk-sim-documentation/importing-exporting-project-data-models">PK-Sim</a> · <a href="https://docs.open-systems-pharmacology.org/working-with-mobi/mobi-documentation/setting-up-simulation">MoBi</a> · <a href="https://www.open-systems-pharmacology.org/OSPSuite-R/reference/loadSimulation.html">OSPSuite-R</a></p>
+            </li>
+            <li>
+              <h3>以公开实例核对 DDI 情景</h3>
+              <p>用配对的参考与合用情景计算暴露比，参考 OSP 的 CYP3A4 相互作用评价实例。若在 mrgsolve 中重新实现，先对齐方程与参数，然后独立复现基线结果。</p>
+              <p class="handoff"><strong>交付物</strong> 浓度曲线、AUC 与 Cmax 比值及适用情景。</p>
+              <p class="step-sources"><a href="https://www.open-systems-pharmacology.org/OSP-Qualification-Reports/DDI_Qualification_CYP3A4/">OSP CYP3A4 DDI Qualification</a> · <a href="https://mrgsolve.org/">mrgsolve</a></p>
+            </li>
+          </ol>
+        </section>
+        <section id="example" class="guide-section worked-example" aria-labelledby="example-title">
+          <h2 id="example-title">动手核对</h2>
+          <h3>核对配对模拟的暴露比</h3>
+          <dl>
+            <dt>设置</dt>
+            <dd>合成参考情景 AUC 为 10 mg·h/L，相互作用情景为 14 mg·h/L。两组使用同一人群、采样窗口及积分规则。</dd>
+            <dt>预期结果</dt>
+            <dd>合用与参考的 AUC 比为 1.40。约 0.71 表明分子分母颠倒。若采样窗口不同，两者已经不是同一个比较问题。</dd>
           </dl>
         </section>
         <section id="resources" class="guide-section" aria-labelledby="resources-title">

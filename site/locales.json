@@ -10,7 +10,7 @@
     "guides": "Guides",
     "library": "Resource library",
     "home": "Home",
-    "browse": "Browse the guides",
+    "browse": "Choose a workflow",
     "topics": "Find a guide for your task",
     "topics_intro": "From structuring dose records to fitting, evaluating and simulating a model.",
     "our_catalog": "Explore the full catalog",
@@ -26,7 +26,7 @@
       "Use it for",
       "What to check"
     ],
-    "library_intro": "Search the software, datasets and learning materials featured in the guides. Each entry links to its source and explains where to use it.",
+    "library_intro": "Find software, datasets and reproducible examples. Search by tool or task, then open the guide for inputs, outputs and checks.",
     "search": "Search resources",
     "placeholder": "Try nlmixr2, VPC, or R",
     "filter": "Topic",
@@ -112,21 +112,6 @@
           ]
         ]
       ],
-      "learning": [
-        "Korean learning path",
-        "Follow Korean textbooks, a beginner workshop, R examples and the MFDS guidance.",
-        "12-multi-lingual-open-textbooks--workshops",
-        [
-          [
-            "Build PK fundamentals",
-            "Read the PIPET textbook alongside the R examples from Asan Medical Center."
-          ],
-          [
-            "Work through a population model",
-            "Follow the PIPET workshop and compare the input, control stream and output in the NONMEM companion materials."
-          ]
-        ]
-      ],
       "tdm": [
         "Precision dosing & TDM",
         "Compare Bayesian forecasting tools and evaluate predictions on historical data.",
@@ -173,7 +158,43 @@
         ]
       ]
     },
-    "breadcrumb": "Breadcrumb"
+    "breadcrumb": "Breadcrumb",
+    "toolchain": "How the tools fit together",
+    "outputs": "Output",
+    "example": "Worked check",
+    "example_setup": "Try this",
+    "example_check": "Expected result",
+    "paths_title": "Start with a project",
+    "library_paths_title": "Find tools by workflow",
+    "library_paths_intro": "Each guide shows what to pass between tools and what to check at each step.",
+    "library_results": "Search the collection",
+    "project_paths": [
+      [
+        "Fit and check a PopPK model",
+        "Go from an event table to a fitted model and a reproducible predictive check.",
+        [
+          "data",
+          "pop",
+          "diagnostics"
+        ]
+      ],
+      [
+        "Analyze exposure in a study",
+        "Calculate per-period exposure, then decide whether the study calls for bioequivalence or exposure–response analysis.",
+        [
+          "nca",
+          "response"
+        ]
+      ],
+      [
+        "Compare a mechanistic simulation",
+        "Find a published PK profile, then reproduce the corresponding PBPK scenario before changing parameters.",
+        [
+          "datasets",
+          "pbpk"
+        ]
+      ]
+    ]
   },
   "zh": {
     "lang": "zh-Hans",
@@ -186,7 +207,7 @@
     "guides": "专题指南",
     "library": "资源库",
     "home": "首页",
-    "browse": "浏览专题指南",
+    "browse": "查看工作流程",
     "topics": "按研究任务查找指南",
     "topics_intro": "涵盖给药数据整理、模型拟合、诊断与模拟。",
     "our_catalog": "查看完整项目目录",
@@ -202,7 +223,7 @@
       "适用任务",
       "核对要点"
     ],
-    "library_intro": "搜索指南引用的软件、示例数据和学习材料。每项资源都附有原始链接和适用任务。",
+    "library_intro": "按工具名称或任务搜索软件、数据集和可复现示例，再查阅专题中的输入、输出和核对要点。",
     "search": "搜索资源",
     "placeholder": "试试 nlmixr2、非房室分析或 R",
     "filter": "专题",
@@ -287,21 +308,6 @@
           ]
         ]
       ],
-      "learning": [
-        "韩语学习路线",
-        "串联韩语教材、入门研修、R 示例和韩国食品医药品安全处指南。",
-        "12-多语种开源教材与代码库",
-        [
-          [
-            "打好药代动力学基础",
-            "将 PIPET 教材与首尔峨山医院的 R 示例配合阅读。"
-          ],
-          [
-            "跑通群体药代动力学实例",
-            "按 PIPET 研修材料学习，并用 NONMEM 配套教材核对输入、控制流及输出。"
-          ]
-        ]
-      ],
       "tdm": [
         "精准给药与 TDM",
         "比较贝叶斯预测工具，用历史数据评价预测表现。",
@@ -348,7 +354,43 @@
         ]
       ]
     },
-    "breadcrumb": "页面路径"
+    "breadcrumb": "页面路径",
+    "toolchain": "工具怎么接起来",
+    "outputs": "交付物",
+    "example": "动手核对",
+    "example_setup": "设置",
+    "example_check": "预期结果",
+    "paths_title": "从任务出发",
+    "library_paths_title": "按工作流程找工具",
+    "library_paths_intro": "打开专题即可查看各工具如何衔接、每步应得到什么，以及需要核对哪些结果。",
+    "library_results": "搜索资源",
+    "project_paths": [
+      [
+        "拟合并诊断群体 PK 模型",
+        "从事件表和模型拟合开始，最终得到可复现的预测检验。",
+        [
+          "data",
+          "pop",
+          "diagnostics"
+        ]
+      ],
+      [
+        "分析研究中的药物暴露",
+        "先算各周期暴露，再按研究问题选择生物等效性或暴露–反应分析。",
+        [
+          "nca",
+          "response"
+        ]
+      ],
+      [
+        "对照机制模型模拟",
+        "先找到已发表的 PK 曲线，复现对应的 PBPK 情景，再调整参数。",
+        [
+          "datasets",
+          "pbpk"
+        ]
+      ]
+    ]
   },
   "ko": {
     "lang": "ko",
@@ -361,7 +403,7 @@
     "guides": "주제별 가이드",
     "library": "자료 모음",
     "home": "홈",
-    "browse": "가이드 둘러보기",
+    "browse": "분석 절차 선택",
     "topics": "분석 목적에 맞는 가이드 찾기",
     "topics_intro": "투여 데이터 준비부터 모델 적합, 진단과 시뮬레이션까지 살펴봅니다.",
     "our_catalog": "전체 목록 살펴보기",
@@ -377,7 +419,7 @@
       "활용할 작업",
       "확인할 점"
     ],
-    "library_intro": "가이드에 소개된 소프트웨어, 예제 데이터와 학습 자료를 검색하세요. 자료마다 원본 링크와 활용 방법이 있습니다.",
+    "library_intro": "도구 또는 작업으로 소프트웨어, 데이터셋과 재현 가능한 예제를 검색하고 가이드에서 입력, 산출물 및 점검 항목을 살펴봅니다.",
     "search": "자료 검색",
     "placeholder": "nlmixr2, 비구획 분석 또는 R 검색",
     "filter": "주제",
@@ -462,21 +504,6 @@
           ]
         ]
       ],
-      "learning": [
-        "한국어 학습 경로",
-        "한국어 교재, 초급 워크숍, R 예제와 식품의약품안전처 가이드라인을 이어서 봅니다.",
-        null,
-        [
-          [
-            "약동학 기초 다지기",
-            "PIPET 교재와 서울아산병원의 R 예제를 함께 살펴봅니다."
-          ],
-          [
-            "집단 약동학 모델 실습",
-            "PIPET 워크숍을 따라가며 NONMEM 교재의 입력 자료, 제어 파일 및 출력 결과를 비교합니다."
-          ]
-        ]
-      ],
       "tdm": [
         "정밀 투여와 TDM",
         "베이지안 예측 도구를 비교하고 과거 자료에서 성능을 평가합니다.",
@@ -523,6 +550,42 @@
         ]
       ]
     },
-    "breadcrumb": "현재 위치"
+    "breadcrumb": "현재 위치",
+    "toolchain": "도구를 연결하는 방법",
+    "outputs": "산출물",
+    "example": "실습 점검",
+    "example_setup": "설정",
+    "example_check": "예상 결과",
+    "paths_title": "분석 과제에서 시작하기",
+    "library_paths_title": "분석 절차별 도구 찾기",
+    "library_paths_intro": "각 가이드에서 도구 사이에 전달하는 자료와 단계별 점검 항목을 확인합니다.",
+    "library_results": "자료 검색",
+    "project_paths": [
+      [
+        "집단 약동학 모델 적합 및 진단",
+        "이벤트 표를 작성하고 모델을 적합한 뒤 예측 점검을 재현합니다.",
+        [
+          "data",
+          "pop",
+          "diagnostics"
+        ]
+      ],
+      [
+        "시험의 약물 노출 분석",
+        "기간별 노출을 계산하고 연구 질문에 따라 생물학적 동등성 또는 노출–반응 분석을 선택합니다.",
+        [
+          "nca",
+          "response"
+        ]
+      ],
+      [
+        "기전 모델 시뮬레이션 비교",
+        "출판된 약동학 곡선을 찾고 PBPK 시나리오를 재현한 뒤 모수를 바꿉니다.",
+        [
+          "datasets",
+          "pbpk"
+        ]
+      ]
+    ]
   }
 }

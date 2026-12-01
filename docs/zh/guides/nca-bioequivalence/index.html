@@ -53,6 +53,8 @@
           <h2 id="toc-title">本页目录</h2>
           <ul>
           <li><a href="#start">从哪里入手</a></li>
+          <li><a href="#toolchain">工具怎么接起来</a></li>
+          <li><a href="#example">动手核对</a></li>
           <li><a href="#resources">按分析任务选择 R 工具</a></li>
           <li><a href="#workflow">怎样做可复现的比较</a></li>
           </ul>
@@ -65,6 +67,39 @@
           <dl class="decision-grid">
             <div class="decision"><dt>分析浓度–时间数据</dt><dd>脚本化分析可从 PKNCA 入手。想交互检查设置时，可用 aNCA。</dd></div>
             <div class="decision"><dt>规划生物等效性研究</dt><dd>估算把握度或选择分析方法前，先明确研究设计和方差假设。</dd></div>
+          </dl>
+        </section>
+        <section id="toolchain" class="guide-section" aria-labelledby="toolchain-title">
+          <h2 id="toolchain-title">工具怎么接起来</h2>
+          <ol class="toolchain">
+            <li>
+              <h3>先对齐非房室分析设置</h3>
+              <p>先在 aNCA 中检查一条曲线，再导出 R 脚本，在应用之外复现基于 PKNCA 的分析。用 NonCompart 另行对照时，对齐时间与浓度字段、分析区间、终末相点位、积分方式及低于定量下限的处理规则。</p>
+              <p class="handoff"><strong>交付物</strong> 冻结的浓度曲线数据、分析区间和各受试者各周期的 NCA 结果。</p>
+              <p class="step-sources"><a href="https://pharmaverse.github.io/aNCA/articles/aNCA.html">aNCA</a> · <a href="https://pknca.humanpredictions.com/">PKNCA</a> · <a href="https://github.com/asancpt/NonCompart">NonCompart</a></p>
+            </li>
+            <li>
+              <h3>使用已有的变异估计规划研究</h3>
+              <p>常见设计可用 PowerTOST。采用预先规定的两阶段设计时，可评估 Power2Stage。把握度计算需要设计相符的变异估计，单个周期的 AUC 无法提供受试者内 CV。</p>
+              <p class="handoff"><strong>交付物</strong> 设计假设、变异估计和对应样本量。</p>
+              <p class="step-sources"><a href="https://cran.r-project.org/web/packages/PowerTOST/vignettes/vignette.html">PowerTOST</a> · <a href="https://github.com/Detlew/Power2Stage">Power2Stage</a></p>
+            </li>
+            <li>
+              <h3>为生物等效性分析关联设计信息</h3>
+              <p>把各受试者各周期的暴露指标关联到制剂、序列及周期。对于适用的重复设计，先核对地区法规和评价标准，再选择 replicateBE 等工具所实现的方法。</p>
+              <p class="handoff"><strong>交付物</strong> 按受试者和周期组织的分析数据及已记录的判定规则。</p>
+              <p class="step-sources"><a href="https://github.com/Helmut01/replicateBE">replicateBE</a></p>
+            </li>
+          </ol>
+        </section>
+        <section id="example" class="guide-section worked-example" aria-labelledby="example-title">
+          <h2 id="example-title">动手核对</h2>
+          <h3>手算一次部分 AUC</h3>
+          <dl>
+            <dt>设置</dt>
+            <dd>使用合成曲线，0、1、2 h 的浓度分别为 0、8、4 mg/L。要求仅用线性梯形法计算 0 至 2 h 的 AUC，并关闭外推。</dd>
+            <dt>预期结果</dt>
+            <dd>两个梯形面积分别为 4 和 6 mg·h/L，总计 10 mg·h/L。若配置线性上升、对数下降法，结果会不同。先核对算法和区间，再定位差异。</dd>
           </dl>
         </section>
         <section id="resources" class="guide-section" aria-labelledby="resources-title">
