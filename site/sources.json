@@ -1,0 +1,134 @@
+{
+  "nlmixr2": [
+    "nlmixr2",
+    "https://nlmixr2.org/"
+  ],
+  "saemix": [
+    "saemix",
+    "https://github.com/iame-researchCenter/saemix"
+  ],
+  "pmetrics": [
+    "Pmetrics",
+    "https://github.com/LAPKB/Pmetrics"
+  ],
+  "rxode2": [
+    "rxode2",
+    "https://github.com/nlmixr2/rxode2"
+  ],
+  "psn": [
+    "PsN",
+    "https://github.com/UUPharmacometrics/PsN"
+  ],
+  "pharmpy": [
+    "Pharmpy",
+    "https://github.com/pharmpy/pharmpy"
+  ],
+  "pknca": [
+    "PKNCA",
+    "https://pknca.humanpredictions.com/"
+  ],
+  "noncompart": [
+    "NonCompart",
+    "https://github.com/asancpt/NonCompart"
+  ],
+  "anca": [
+    "aNCA",
+    "https://pharmaverse.github.io/aNCA/"
+  ],
+  "powertost": [
+    "PowerTOST",
+    "https://github.com/Detlew/PowerTOST"
+  ],
+  "power2stage": [
+    "Power2Stage",
+    "https://github.com/Detlew/Power2Stage"
+  ],
+  "replicatebe": [
+    "replicateBE",
+    "https://github.com/Helmut01/replicateBE"
+  ],
+  "pharmapk": [
+    "PIPET 실전 약동학",
+    "https://pipetcpt.github.io/pharmapk/"
+  ],
+  "pkwr": [
+    "Pharmacokinetics with R",
+    "https://github.com/AMC-CPT/PKwR"
+  ],
+  "pipetbasic": [
+    "PIPET 계량약리학 워크샵",
+    "https://pipetcpt.github.io/basic/"
+  ],
+  "amcpmx": [
+    "Pharmacometrics with NONMEM and R",
+    "https://github.com/AMC-CPT/PMx"
+  ],
+  "kguide": [
+    "MFDS 집단 약동학 가이드라인",
+    "https://pipetcpt.github.io/book-poppk/"
+  ],
+  "admiral": [
+    "admiral",
+    "https://pharmaverse.github.io/admiral/"
+  ],
+  "pharmaverseadam": [
+    "pharmaverseadam",
+    "https://github.com/pharmaverse/pharmaverseadam"
+  ],
+  "nmdata": [
+    "NMdata",
+    "https://github.com/NMautoverse/NMdata"
+  ],
+  "pharmpydata": [
+    "Pharmpy dataset guide",
+    "https://pharmpy.github.io/latest/data.html"
+  ],
+  "rxevents": [
+    "rxode2 event tables",
+    "https://nlmixr2.github.io/rxode2/articles/rxode2-event-table.html"
+  ],
+  "xpose": [
+    "xpose",
+    "https://uupharmacometrics.github.io/xpose/"
+  ],
+  "xposenlmixr2": [
+    "xpose.nlmixr2",
+    "https://github.com/nlmixr2/xpose.nlmixr2"
+  ],
+  "tidyvpc": [
+    "tidyvpc",
+    "https://github.com/certara/tidyvpc"
+  ],
+  "vpc": [
+    "vpc",
+    "https://github.com/ronkeizer/vpc"
+  ],
+  "bbr": [
+    "bbr",
+    "https://metrumresearchgroup.github.io/bbr/"
+  ],
+  "pksim": [
+    "PK-Sim",
+    "https://github.com/Open-Systems-Pharmacology/PK-Sim"
+  ],
+  "mobi": [
+    "MoBi",
+    "https://github.com/Open-Systems-Pharmacology/MoBi"
+  ],
+  "ospr": [
+    "OSPSuite-R",
+    "https://github.com/Open-Systems-Pharmacology/OSPSuite-R"
+  ],
+  "osplib": [
+    "OSP PBPK Model Library",
+    "https://github.com/Open-Systems-Pharmacology/OSP-PBPK-Model-Library"
+  ],
+  "ospddi": [
+    "OSP CYP3A4 DDI Qualification",
+    "https://github.com/Open-Systems-Pharmacology/Qualification-DDI-CYP3A4"
+  ],
+  "mrgsolve": [
+    "mrgsolve",
+    "https://mrgsolve.org/"
+  ]
+}

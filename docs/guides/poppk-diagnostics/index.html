@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evaluate a PopPK model with diagnostics and VPCs | Awesome ClinPharm &amp; PMx</title>
+  <meta name="description" content="Start with observed-versus-predicted and residual plots. Then use a visual predictive check (VPC) to assess how well simulations reproduce the observed distribution under the study design.">
+  <meta property="og:title" content="Evaluate a PopPK model with diagnostics and VPCs">
+  <meta property="og:description" content="Start with observed-versus-predicted and residual plots. Then use a visual predictive check (VPC) to assess how well simulations reproduce the observed distribution under the study design.">
+  <meta property="og:url" content="https://slowmorningbear.github.io/awesome-clinpharm-pmx/guides/poppk-diagnostics/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Awesome ClinPharm &amp; PMx">
+  <meta property="og:image" content="https://slowmorningbear.github.io/awesome-clinpharm-pmx/assets/lab.webp">
+  <link rel="canonical" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/guides/poppk-diagnostics/">
+  <link rel="alternate" hreflang="en" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/guides/poppk-diagnostics/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/zh/guides/poppk-diagnostics/">
+  <link rel="alternate" hreflang="ko" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/ko/guides/poppk-diagnostics/">
+  <link rel="alternate" hreflang="x-default" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/guides/poppk-diagnostics/">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../../">
+        <span class="brand-mark" aria-hidden="true">+</span>
+        <span>Awesome ClinPharm &amp; PMx</span>
+      </a>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <a href="../../#guides" aria-current="true">Guides</a>
+        <a href="../../resources/">Resource library</a>
+        <a href="https://github.com/SlowMorningBear/awesome-clinpharm-pmx">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+      <nav class="languages" aria-label="Languages">
+        <a href="./" lang="en" hreflang="en" aria-current="page">English</a>
+        <a href="../../zh/guides/poppk-diagnostics/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+        <a href="../../ko/guides/poppk-diagnostics/" lang="ko" hreflang="ko">한국어</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="shell inner-page">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Model diagnostics</span>
+    </nav>
+    <header class="page-hero guide-hero topic-diagnostics">
+      <p class="topic-name">Model diagnostics</p>
+      <h1>Evaluate a PopPK model with diagnostics and VPCs</h1>
+      <p class="lead">Start with observed-versus-predicted and residual plots. Then use a visual predictive check (VPC) to assess how well simulations reproduce the observed distribution under the study design.</p>
+    </header>
+    <div class="article-layout">
+      <aside class="page-aside">
+        <nav aria-labelledby="toc-title">
+          <h2 id="toc-title">On this page</h2>
+          <ul>
+          <li><a href="#start">Where to start</a></li>
+          <li><a href="#resources">Diagnostic and model management tools</a></li>
+          <li><a href="#workflow">A diagnostic review you can repeat</a></li>
+          </ul>
+        </nav>
+        <a class="text-link" href="../../resources/?topic=diagnostics">See resources for this topic</a>
+      </aside>
+      <article>
+        <section id="start" class="guide-section" aria-labelledby="start-title">
+          <h2 id="start-title">Where to start</h2>
+          <dl class="decision-grid">
+            <div class="decision"><dt>Identify fit issues</dt><dd>Open the observed-versus-predicted and residual views for the same run in xpose.</dd></div>
+            <div class="decision"><dt>Evaluate predictive performance</dt><dd>Match the observed study design in simulations and use tidyvpc or vpc to compare distributions.</dd></div>
+          </dl>
+        </section>
+        <section id="resources" class="guide-section" aria-labelledby="resources-title">
+          <h2 id="resources-title">Diagnostic and model management tools</h2>
+          <table role="table" aria-labelledby="resources-title">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th scope="col" role="columnheader">Resource</th>
+                <th scope="col" role="columnheader">Use it for</th>
+                <th scope="col" role="columnheader">What to check</th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup">
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://uupharmacometrics.github.io/xpose/">xpose</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">Use it for</span>Plot goodness of fit and VPCs from model output</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">What to check</span>Confirm that table columns and run metadata match the result you are diagnosing.</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://github.com/nlmixr2/xpose.nlmixr2">xpose.nlmixr2</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">Use it for</span>Use xpose with an nlmixr2 fit</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">What to check</span>Check which fitted and simulated data the adapter exposes and retain the fit identifier.</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://github.com/certara/tidyvpc">tidyvpc</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">Use it for</span>Compute binned, binless or prediction-corrected VPCs</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">What to check</span>Choose the binning and stratification based on the design. Check documented handling of observations below quantification.</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://github.com/ronkeizer/vpc">vpc</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">Use it for</span>Compare observations and simulated distributions in R</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">What to check</span>Check the vignette for the outcome type and keep observed and simulated inputs aligned.</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://metrumresearchgroup.github.io/bbr/">bbr</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">Use it for</span>Record model ancestry, run metadata and assessment notes</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">What to check</span>Link each plot and summary to the exact dataset and run before comparing candidate models.</td>
+            </tr>
+            </tbody>
+          </table>
+        </section>
+        <section id="workflow" class="guide-section workflow" aria-labelledby="workflow-title">
+          <h2 id="workflow-title">A diagnostic review you can repeat</h2>
+          <ol>
+            <li>Inspect observed-versus-predicted and residual-versus-time views together. Record patterns and sparse groups before declaring a model adequate.</li>
+            <li>Define what the VPC should reveal. Simulate under the observed dosing, sampling and censoring rules, then compare matching groups and time axes.</li>
+            <li>Save the simulation seed, tool versions, model identifier, plot inputs and decisions. Review prediction performance against the intended use of the model.</li>
+          </ol>
+          <p><a class="text-link" href="https://github.com/SlowMorningBear/awesome-clinpharm-pmx#5-diagnostics-visualization--automated-reporting">Browse the full model diagnostics, visualization and reporting catalog.</a></p>
+        </section>
+        <nav class="guide-section related" aria-labelledby="related-title">
+          <h2 id="related-title">Continue exploring</h2>
+          <ul>
+          <li><a href="../poppk-tools/">Open-source PopPK modeling tools and NONMEM alternatives</a></li>
+          <li><a href="../poppk-data-preparation/">Prepare and check a population PK dataset</a></li>
+          </ul>
+        </nav>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div><strong>Awesome ClinPharm &amp; PMx</strong><p>An open-source resource for clinical pharmacokinetics and pharmacometrics.</p></div>
+      <a class="text-link" href="https://github.com/SlowMorningBear/awesome-clinpharm-pmx">Open the catalog on GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>

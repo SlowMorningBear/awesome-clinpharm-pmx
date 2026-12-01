@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>자료 모음 | Awesome ClinPharm &amp; PMx</title>
+  <meta name="description" content="가이드에 소개된 소프트웨어, 예제 데이터와 학습 자료를 검색하세요. 자료마다 원본 링크와 활용 방법이 있습니다.">
+  <meta property="og:title" content="자료 모음">
+  <meta property="og:description" content="가이드에 소개된 소프트웨어, 예제 데이터와 학습 자료를 검색하세요. 자료마다 원본 링크와 활용 방법이 있습니다.">
+  <meta property="og:url" content="https://slowmorningbear.github.io/awesome-clinpharm-pmx/ko/resources/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Awesome ClinPharm &amp; PMx">
+  <meta property="og:image" content="https://slowmorningbear.github.io/awesome-clinpharm-pmx/assets/lab.webp">
+  <link rel="canonical" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/ko/resources/">
+  <link rel="alternate" hreflang="en" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/resources/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/zh/resources/">
+  <link rel="alternate" hreflang="ko" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/ko/resources/">
+  <link rel="alternate" hreflang="x-default" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/resources/">
+  <link rel="stylesheet" href="../../styles.css">
+  <script src="../../resources.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">+</span>
+        <span>Awesome ClinPharm &amp; PMx</span>
+      </a>
+      <nav class="primary-nav" aria-label="주 메뉴">
+        <a href="../#guides">주제별 가이드</a>
+        <a href="./" aria-current="page">자료 모음</a>
+        <a href="https://github.com/SlowMorningBear/awesome-clinpharm-pmx">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+      <nav class="languages" aria-label="언어 선택">
+        <a href="../../resources/" lang="en" hreflang="en">English</a>
+        <a href="../../zh/resources/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+        <a href="./" lang="ko" hreflang="ko" aria-current="page">한국어</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="shell inner-page">
+    <nav class="breadcrumbs" aria-label="현재 위치">
+      <a href="../">홈</a> <span aria-hidden="true">/</span> <span aria-current="page">자료 모음</span>
+    </nav>
+    <header class="page-hero library-hero">
+      <h1>자료 모음</h1>
+      <p class="lead">가이드에 소개된 소프트웨어, 예제 데이터와 학습 자료를 검색하세요. 자료마다 원본 링크와 활용 방법이 있습니다.</p>
+    </header>
+    <section class="library" aria-label="자료 모음">
+      <form class="filters" id="resource-filters" hidden>
+        <div class="filter-field">
+          <label for="query">자료 검색</label>
+          <input id="query" name="q" type="search" maxlength="200" placeholder="nlmixr2, 비구획 분석 또는 R 검색" autocomplete="off">
+        </div>
+        <div class="filter-field">
+          <label for="topic">주제</label>
+          <select id="topic" name="topic">
+            <option value="">모든 주제</option>
+            <option value="pop">PopPK와 NLME</option>
+          <option value="nca">NCA와 생물학적 동등성</option>
+          <option value="pbpk">PBPK와 약물 상호작용</option>
+          <option value="data">데이터 준비와 품질 점검</option>
+          <option value="diagnostics">모델 진단</option>
+          <option value="learning">한국어 학습 경로</option>
+          </select>
+        </div>
+        <button class="button button-secondary" type="reset">필터 초기화</button>
+      </form>
+      <p class="result-count" id="resource-count" aria-live="polite" aria-atomic="true" data-template="{count}개 자료" data-singular="{count}개 자료">33개 자료</p>
+      <p class="empty" id="resource-empty" hidden>검색 조건에 맞는 자료가 없습니다. 다른 검색어 또는 모든 주제를 선택하세요.</p>
+      <ul class="resource-grid" id="resource-results">
+        <li class="resource-card topic-pop" data-topic="pop" data-source="https://nlmixr2.org/">
+          <p class="topic-name"><a href="../guides/poppk-tools/">PopPK와 NLME</a></p>
+          <h2><a href="https://nlmixr2.org/">nlmixr2 <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">R에서 집단 PK/PD 모델 적합</p>
+          <p class="resource-details">문서화된 같은 모델로 FOCEi와 SAEM을 비교합니다. 동일한 투여 이벤트 규칙을 사용해 rxode2로 시뮬레이션할 수 있습니다.</p>
+        </li>
+        <li class="resource-card topic-pop" data-topic="pop" data-source="https://github.com/iame-researchCenter/saemix">
+          <p class="topic-name"><a href="../guides/poppk-tools/">PopPK와 NLME</a></p>
+          <h2><a href="https://github.com/iame-researchCenter/saemix">saemix <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">R 함수로 정의한 비선형 혼합효과 모델 적합</p>
+          <p class="resource-details">모델 함수, 무작위 효과 구조, 모수의 초깃값을 명시합니다.</p>
+        </li>
+        <li class="resource-card topic-pop" data-topic="pop" data-source="https://github.com/LAPKB/Pmetrics">
+          <p class="topic-name"><a href="../guides/poppk-tools/">PopPK와 NLME</a></p>
+          <h2><a href="https://github.com/LAPKB/Pmetrics">Pmetrics <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">R에서 비모수 집단 모델링 수행</p>
+          <p class="resource-details">다른 엔진의 분석을 재현하기 전에 예제 모델과 데이터 형식을 확인합니다.</p>
+        </li>
+        <li class="resource-card topic-pop" data-topic="pop" data-source="https://github.com/nlmixr2/rxode2">
+          <p class="topic-name"><a href="../guides/poppk-tools/">PopPK와 NLME</a></p>
+          <h2><a href="https://github.com/nlmixr2/rxode2">rxode2 <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">정의된 모델로 농도–시간 곡선 시뮬레이션</p>
+          <p class="resource-details">이벤트 표에 투여와 채혈을 기록합니다. 집단 모수 추정에는 적합 엔진을 함께 사용합니다.</p>
+        </li>
+        <li class="resource-card topic-pop" data-topic="pop" data-source="https://github.com/UUPharmacometrics/PsN">
+          <p class="topic-name"><a href="../guides/poppk-tools/">PopPK와 NLME</a></p>
+          <h2><a href="https://github.com/UUPharmacometrics/PsN">PsN <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">NONMEM의 부트스트랩, VPC 및 모델 개발 작업 실행</p>
+          <p class="resource-details">기존 NONMEM 설치 환경에서 실행합니다.</p>
+        </li>
+        <li class="resource-card topic-pop" data-topic="pop" data-source="https://github.com/pharmpy/pharmpy">
+          <p class="topic-name"><a href="../guides/poppk-tools/">PopPK와 NLME</a></p>
+          <h2><a href="https://github.com/pharmpy/pharmpy">Pharmpy <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">모델 파일을 읽고 모델 개발 작업 자동화</p>
+          <p class="resource-details">각 작업이 사용하는 추정 엔진과 필요한 소프트웨어를 확인합니다.</p>
+        </li>
+        <li class="resource-card topic-nca" data-topic="nca" data-source="https://pknca.humanpredictions.com/">
+          <p class="topic-name"><a href="../guides/nca-bioequivalence/">NCA와 생물학적 동등성</a></p>
+          <h2><a href="https://pknca.humanpredictions.com/">PKNCA <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">NCA를 스크립트로 일괄 실행</p>
+          <p class="resource-details">분석 구간, 적분 방법, 시간·농도 단위와 말단상 선택 기준을 기록합니다.</p>
+        </li>
+        <li class="resource-card topic-nca" data-topic="nca" data-source="https://github.com/asancpt/NonCompart">
+          <p class="topic-name"><a href="../guides/nca-bioequivalence/">NCA와 생물학적 동등성</a></p>
+          <h2><a href="https://github.com/asancpt/NonCompart">NonCompart <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">NCA 모수를 계산하고 표준 요약을 생성</p>
+          <p class="resource-details">다른 분석 결과와 비교할 때 패키지의 가정과 설정을 맞춥니다.</p>
+        </li>
+        <li class="resource-card topic-nca" data-topic="nca" data-source="https://pharmaverse.github.io/aNCA/">
+          <p class="topic-name"><a href="../guides/nca-bioequivalence/">NCA와 생물학적 동등성</a></p>
+          <h2><a href="https://pharmaverse.github.io/aNCA/">aNCA <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">Shiny 화면에서 입력 자료와 말단상 선택을 확인</p>
+          <p class="resource-details">분석을 재현하는 데 필요한 입력, 설정과 결과를 보관합니다.</p>
+        </li>
+        <li class="resource-card topic-nca" data-topic="nca" data-source="https://github.com/Detlew/PowerTOST">
+          <p class="topic-name"><a href="../guides/nca-bioequivalence/">NCA와 생물학적 동등성</a></p>
+          <h2><a href="https://github.com/Detlew/PowerTOST">PowerTOST <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">예정된 생물학적 동등성 설계의 검정력과 표본 크기를 평가</p>
+          <p class="resource-details">설계, 변이 가정, 기대 비율과 목표 검정력을 기록합니다.</p>
+        </li>
+        <li class="resource-card topic-nca" data-topic="nca" data-source="https://github.com/Detlew/Power2Stage">
+          <p class="topic-name"><a href="../guides/nca-bioequivalence/">NCA와 생물학적 동등성</a></p>
+          <h2><a href="https://github.com/Detlew/Power2Stage">Power2Stage <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">2단계 설계의 검정력과 표본 크기 분포를 평가</p>
+          <p class="resource-details">중간분석의 의사결정 규칙과 시뮬레이션 방법을 기록합니다.</p>
+        </li>
+        <li class="resource-card topic-nca" data-topic="nca" data-source="https://github.com/Helmut01/replicateBE">
+          <p class="topic-name"><a href="../guides/nca-bioequivalence/">NCA와 생물학적 동등성</a></p>
+          <h2><a href="https://github.com/Helmut01/replicateBE">replicateBE <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">반복 설계에 EMA의 확장 허용 한계(ABEL) 방법을 적용</p>
+          <p class="resource-details">연구 설계와 관련 지침에서 해당 방법을 지원하는지 확인합니다.</p>
+        </li>
+        <li class="resource-card topic-pbpk" data-topic="pbpk" data-source="https://github.com/Open-Systems-Pharmacology/PK-Sim">
+          <p class="topic-name"><a href="../guides/pbpk-ddi/">PBPK와 약물 상호작용</a></p>
+          <h2><a href="https://github.com/Open-Systems-Pharmacology/PK-Sim">PK-Sim <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">생리 템플릿으로 전신 PBPK 모델을 구축</p>
+          <p class="resource-details">대상 집단, 모델 버전과 화합물별 모수의 출처를 확인합니다.</p>
+        </li>
+        <li class="resource-card topic-pbpk" data-topic="pbpk" data-source="https://github.com/Open-Systems-Pharmacology/MoBi">
+          <p class="topic-name"><a href="../guides/pbpk-ddi/">PBPK와 약물 상호작용</a></p>
+          <h2><a href="https://github.com/Open-Systems-Pharmacology/MoBi">MoBi <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">구획, 반응 또는 기전을 추가하여 모델을 확장</p>
+          <p class="resource-details">PK-Sim 모델을 MoBi로 옮길 때 변경 사항을 기록하고 기준 시뮬레이션을 재현합니다.</p>
+        </li>
+        <li class="resource-card topic-pbpk" data-topic="pbpk" data-source="https://github.com/Open-Systems-Pharmacology/OSPSuite-R">
+          <p class="topic-name"><a href="../guides/pbpk-ddi/">PBPK와 약물 상호작용</a></p>
+          <h2><a href="https://github.com/Open-Systems-Pharmacology/OSPSuite-R">OSPSuite-R <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">R에서 시뮬레이션과 모수 시나리오를 실행</p>
+          <p class="resource-details">소프트웨어와 시뮬레이션 파일 버전을 기록하고 원본 프로젝트와 기준 출력을 비교합니다.</p>
+        </li>
+        <li class="resource-card topic-pbpk" data-topic="pbpk" data-source="https://github.com/Open-Systems-Pharmacology/OSP-PBPK-Model-Library">
+          <p class="topic-name"><a href="../guides/pbpk-ddi/">PBPK와 약물 상호작용</a></p>
+          <h2><a href="https://github.com/Open-Systems-Pharmacology/OSP-PBPK-Model-Library">OSP PBPK Model Library <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">기존 화합물 모델과 평가 자료를 검토</p>
+          <p class="resource-details">다른 맥락에서 모수를 재사용하기 전에 각 모델의 범위와 평가 내용을 읽습니다.</p>
+        </li>
+        <li class="resource-card topic-pbpk" data-topic="pbpk" data-source="https://github.com/Open-Systems-Pharmacology/Qualification-DDI-CYP3A4">
+          <p class="topic-name"><a href="../guides/pbpk-ddi/">PBPK와 약물 상호작용</a></p>
+          <h2><a href="https://github.com/Open-Systems-Pharmacology/Qualification-DDI-CYP3A4">OSP CYP3A4 DDI Qualification <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">CYP3A4 매개 약물 상호작용의 적격성 평가 예제를 검토</p>
+          <p class="resource-details">시나리오와 평가 기준의 문서화 방법 및 예제가 다루는 화합물과 기전을 확인합니다.</p>
+        </li>
+        <li class="resource-card topic-pbpk" data-topic="pbpk" data-source="https://mrgsolve.org/">
+          <p class="topic-name"><a href="../guides/pbpk-ddi/">PBPK와 약물 상호작용</a></p>
+          <h2><a href="https://mrgsolve.org/">mrgsolve <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">R에서 직접 구현한 모델 방정식과 투여 시나리오를 시뮬레이션</p>
+          <p class="resource-details">PBPK 모델을 작성할 때 생리 구조, 방정식과 모수 설정을 정의하고 검증합니다.</p>
+        </li>
+        <li class="resource-card topic-data" data-topic="data" data-source="https://pharmaverse.github.io/admiral/">
+          <p class="topic-name"><a href="../guides/poppk-data-preparation/">데이터 준비와 품질 점검</a></p>
+          <h2><a href="https://pharmaverse.github.io/admiral/">admiral <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">R로 약동학 ADaM 데이터셋을 파생</p>
+          <p class="resource-details">ADPC 또는 ADPPK 등 대상 데이터셋의 문서를 확인하고 연구별 명세에 맞게 파생 규칙을 검토합니다.</p>
+        </li>
+        <li class="resource-card topic-data" data-topic="data" data-source="https://github.com/pharmaverse/pharmaverseadam">
+          <p class="topic-name"><a href="../guides/poppk-data-preparation/">데이터 준비와 품질 점검</a></p>
+          <h2><a href="https://github.com/pharmaverse/pharmaverseadam">pharmaverseadam <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">ADaM 예제 데이터로 실습</p>
+          <p class="resource-details">예제로 코드와 표 구조를 점검하고 패키지 버전과 포함된 데이터셋을 기록합니다.</p>
+        </li>
+        <li class="resource-card topic-data" data-topic="data" data-source="https://github.com/NMautoverse/NMdata">
+          <p class="topic-name"><a href="../guides/poppk-data-preparation/">데이터 준비와 품질 점검</a></p>
+          <h2><a href="https://github.com/NMautoverse/NMdata">NMdata <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">NONMEM 입력 데이터를 준비하고 점검</p>
+          <p class="resource-details">투여 행, 관측 행, 제외 항목, 구획 번호 및 시간 순서를 점검하고 원본 기록으로 추적할 수 있게 합니다.</p>
+        </li>
+        <li class="resource-card topic-data" data-topic="data" data-source="https://pharmpy.github.io/latest/data.html">
+          <p class="topic-name"><a href="../guides/poppk-data-preparation/">데이터 준비와 품질 점검</a></p>
+          <h2><a href="https://pharmpy.github.io/latest/data.html">Pharmpy dataset guide <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">투여, 관측, 공변량 열의 역할을 검토</p>
+          <p class="resource-details">메타데이터와 단위를 확인하고 모델이 관측값 결측을 어떻게 해석하는지 살펴봅니다.</p>
+        </li>
+        <li class="resource-card topic-data" data-topic="data" data-source="https://nlmixr2.github.io/rxode2/articles/rxode2-event-table.html">
+          <p class="topic-name"><a href="../guides/poppk-data-preparation/">데이터 준비와 품질 점검</a></p>
+          <h2><a href="https://nlmixr2.github.io/rxode2/articles/rxode2-event-table.html">rxode2 event tables <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">rxode2에서 투여 및 채혈 이벤트를 구성</p>
+          <p class="resource-details">반복 투여와 주입이 있는 작은 예제로 시간 및 용량 단위와 같은 시각의 이벤트 처리 순서를 확인합니다.</p>
+        </li>
+        <li class="resource-card topic-diagnostics" data-topic="diagnostics" data-source="https://uupharmacometrics.github.io/xpose/">
+          <p class="topic-name"><a href="../guides/poppk-diagnostics/">모델 진단</a></p>
+          <h2><a href="https://uupharmacometrics.github.io/xpose/">xpose <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">모델 출력으로 적합도 그림과 VPC를 생성</p>
+          <p class="resource-details">출력 열과 실행 정보가 진단하려는 모델과 일치하는지 확인합니다.</p>
+        </li>
+        <li class="resource-card topic-diagnostics" data-topic="diagnostics" data-source="https://github.com/nlmixr2/xpose.nlmixr2">
+          <p class="topic-name"><a href="../guides/poppk-diagnostics/">모델 진단</a></p>
+          <h2><a href="https://github.com/nlmixr2/xpose.nlmixr2">xpose.nlmixr2 <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">nlmixr2 적합 결과를 xpose에 연결</p>
+          <p class="resource-details">변환 도구가 제공하는 적합 및 시뮬레이션 자료를 확인하고 실행 식별자를 보관합니다.</p>
+        </li>
+        <li class="resource-card topic-diagnostics" data-topic="diagnostics" data-source="https://github.com/certara/tidyvpc">
+          <p class="topic-name"><a href="../guides/poppk-diagnostics/">모델 진단</a></p>
+          <h2><a href="https://github.com/certara/tidyvpc">tidyvpc <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">구간화, 비구간화 또는 예측 보정 VPC를 계산</p>
+          <p class="resource-details">연구 설계에 맞게 구간과 층을 정하고 정량한계 미만 관측을 처리하는 방법을 확인합니다.</p>
+        </li>
+        <li class="resource-card topic-diagnostics" data-topic="diagnostics" data-source="https://github.com/ronkeizer/vpc">
+          <p class="topic-name"><a href="../guides/poppk-diagnostics/">모델 진단</a></p>
+          <h2><a href="https://github.com/ronkeizer/vpc">vpc <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">R에서 관측 분포와 시뮬레이션 분포를 비교</p>
+          <p class="resource-details">결과변수 유형별 예제를 확인하고 두 입력 자료의 구조를 맞춥니다.</p>
+        </li>
+        <li class="resource-card topic-diagnostics" data-topic="diagnostics" data-source="https://metrumresearchgroup.github.io/bbr/">
+          <p class="topic-name"><a href="../guides/poppk-diagnostics/">모델 진단</a></p>
+          <h2><a href="https://metrumresearchgroup.github.io/bbr/">bbr <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">모델 계보, 실행 정보와 검토 내용을 기록</p>
+          <p class="resource-details">후보 모델을 비교하기 전에 그림과 요약을 정확한 데이터셋 및 실행에 연결합니다.</p>
+        </li>
+        <li class="resource-card topic-learning" data-topic="learning" data-source="https://pipetcpt.github.io/pharmapk/">
+          <p class="topic-name"><a href="../guides/korean-poppk-learning/">한국어 학습 경로</a></p>
+          <h2><a href="https://pipetcpt.github.io/pharmapk/">PIPET 실전 약동학 <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">청소율, 분포, 농도–시간 곡선의 기초를 이해</p>
+          <p class="resource-details">혼합효과 모델링을 시작하기 전에 온라인 교재로 기본 개념을 정리합니다.</p>
+        </li>
+        <li class="resource-card topic-learning" data-topic="learning" data-source="https://github.com/AMC-CPT/PKwR">
+          <p class="topic-name"><a href="../guides/korean-poppk-learning/">한국어 학습 경로</a></p>
+          <h2><a href="https://github.com/AMC-CPT/PKwR">Pharmacokinetics with R <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">R로 약동학 분석을 연습</p>
+          <p class="resource-details">공개 코드와 함께 제공된 실행 결과를 확인하고 직접 실행한 결과와 비교합니다.</p>
+        </li>
+        <li class="resource-card topic-learning" data-topic="learning" data-source="https://pipetcpt.github.io/basic/">
+          <p class="topic-name"><a href="../guides/korean-poppk-learning/">한국어 학습 경로</a></p>
+          <h2><a href="https://pipetcpt.github.io/basic/">PIPET 계량약리학 워크샵 <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">집단 PK/PD 분석 흐름을 익힘</p>
+          <p class="resource-details">워크숍 예제에서 이벤트 자료, 제어 파일, 공변량과 모델 진단이 연결되는 과정을 살펴봅니다.</p>
+        </li>
+        <li class="resource-card topic-learning" data-topic="learning" data-source="https://github.com/AMC-CPT/PMx">
+          <p class="topic-name"><a href="../guides/korean-poppk-learning/">한국어 학습 경로</a></p>
+          <h2><a href="https://github.com/AMC-CPT/PMx">Pharmacometrics with NONMEM and R <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">NONMEM과 R의 계량약리학 예제를 읽음</p>
+          <p class="resource-details">입력 자료, 제어 파일과 저장된 결과를 함께 확인합니다. NONMEM 예제를 실행하려면 해당 소프트웨어가 필요합니다.</p>
+        </li>
+        <li class="resource-card topic-learning" data-topic="learning" data-source="https://pipetcpt.github.io/book-poppk/">
+          <p class="topic-name"><a href="../guides/korean-poppk-learning/">한국어 학습 경로</a></p>
+          <h2><a href="https://pipetcpt.github.io/book-poppk/">MFDS 집단 약동학 가이드라인 <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">식품의약품안전처의 집단 약동학 가이드라인을 읽음</p>
+          <p class="resource-details">모델 평가와 보고서 작성에 필요한 항목을 파악합니다. 규제 업무에는 최신 공식 문서를 확인합니다.</p>
+        </li>
+      </ul>
+      <p class="library-catalog"><a class="text-link" href="https://github.com/SlowMorningBear/awesome-clinpharm-pmx">GitHub 영문 전체 목록 열기</a></p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div><strong>Awesome ClinPharm &amp; PMx</strong><p>임상 약동학과 계량약리학을 위한 오픈소스 자료입니다.</p></div>
+      <a class="text-link" href="https://github.com/SlowMorningBear/awesome-clinpharm-pmx">GitHub 영문 목록 열기</a>
+    </div>
+  </footer>
+</body>
+</html>

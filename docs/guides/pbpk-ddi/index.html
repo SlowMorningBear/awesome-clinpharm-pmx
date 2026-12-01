@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open-source PBPK and drug interaction modeling tools | Awesome ClinPharm &amp; PMx</title>
+  <meta name="description" content="Select a platform for whole-body physiology, custom mechanistic models or scripted simulation. Use worked drug–drug interaction (DDI) examples to understand what a model can support under a defined use case.">
+  <meta property="og:title" content="Open-source PBPK and drug interaction modeling tools">
+  <meta property="og:description" content="Select a platform for whole-body physiology, custom mechanistic models or scripted simulation. Use worked drug–drug interaction (DDI) examples to understand what a model can support under a defined use case.">
+  <meta property="og:url" content="https://slowmorningbear.github.io/awesome-clinpharm-pmx/guides/pbpk-ddi/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Awesome ClinPharm &amp; PMx">
+  <meta property="og:image" content="https://slowmorningbear.github.io/awesome-clinpharm-pmx/assets/lab.webp">
+  <link rel="canonical" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/guides/pbpk-ddi/">
+  <link rel="alternate" hreflang="en" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/guides/pbpk-ddi/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/zh/guides/pbpk-ddi/">
+  <link rel="alternate" hreflang="ko" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/ko/guides/pbpk-ddi/">
+  <link rel="alternate" hreflang="x-default" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/guides/pbpk-ddi/">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../../">
+        <span class="brand-mark" aria-hidden="true">+</span>
+        <span>Awesome ClinPharm &amp; PMx</span>
+      </a>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <a href="../../#guides" aria-current="true">Guides</a>
+        <a href="../../resources/">Resource library</a>
+        <a href="https://github.com/SlowMorningBear/awesome-clinpharm-pmx">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+      <nav class="languages" aria-label="Languages">
+        <a href="./" lang="en" hreflang="en" aria-current="page">English</a>
+        <a href="../../zh/guides/pbpk-ddi/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+        <a href="../../ko/guides/pbpk-ddi/" lang="ko" hreflang="ko">한국어</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="shell inner-page">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">PBPK &amp; drug interactions</span>
+    </nav>
+    <header class="page-hero guide-hero topic-pbpk">
+      <p class="topic-name">PBPK &amp; drug interactions</p>
+      <h1>Open-source PBPK and drug interaction modeling tools</h1>
+      <p class="lead">Select a platform for whole-body physiology, custom mechanistic models or scripted simulation. Use worked drug–drug interaction (DDI) examples to understand what a model can support under a defined use case.</p>
+    </header>
+    <div class="article-layout">
+      <aside class="page-aside">
+        <nav aria-labelledby="toc-title">
+          <h2 id="toc-title">On this page</h2>
+          <ul>
+          <li><a href="#start">Where to start</a></li>
+          <li><a href="#resources">PBPK platforms and worked examples</a></li>
+          <li><a href="#workflow">A reproducible PBPK comparison</a></li>
+          </ul>
+        </nav>
+        <a class="text-link" href="../../resources/?topic=pbpk">See resources for this topic</a>
+      </aside>
+      <article>
+        <section id="start" class="guide-section" aria-labelledby="start-title">
+          <h2 id="start-title">Where to start</h2>
+          <dl class="decision-grid">
+            <div class="decision"><dt>Start with a whole-body model</dt><dd>Use a PK-Sim example with published evaluation materials and rerun the reference simulation.</dd></div>
+            <div class="decision"><dt>Explore a custom mechanism</dt><dd>Use MoBi for changes to model structure, or OSPSuite-R to run a repeatable set of parameter scenarios.</dd></div>
+          </dl>
+        </section>
+        <section id="resources" class="guide-section" aria-labelledby="resources-title">
+          <h2 id="resources-title">PBPK platforms and worked examples</h2>
+          <table role="table" aria-labelledby="resources-title">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th scope="col" role="columnheader">Resource</th>
+                <th scope="col" role="columnheader">Use it for</th>
+                <th scope="col" role="columnheader">What to check</th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup">
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://github.com/Open-Systems-Pharmacology/PK-Sim">PK-Sim</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">Use it for</span>Build a whole-body PBPK model with physiological templates</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">What to check</span>Check the target population, model version and sources for compound-specific parameters.</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://github.com/Open-Systems-Pharmacology/MoBi">MoBi</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">Use it for</span>Extend a model with custom compartments, reactions or mechanisms</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">What to check</span>Document changes when moving a PK-Sim model into MoBi and reproduce the baseline simulation.</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://github.com/Open-Systems-Pharmacology/OSPSuite-R">OSPSuite-R</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">Use it for</span>Script simulations and parameter scenarios in R</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">What to check</span>Record the software and simulation-file versions and verify a baseline against the original project.</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://github.com/Open-Systems-Pharmacology/OSP-PBPK-Model-Library">OSP PBPK Model Library</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">Use it for</span>Study existing compound models and evaluation materials</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">What to check</span>Read the individual model&#x27;s scope and evaluation before reusing parameters in another setting.</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://github.com/Open-Systems-Pharmacology/Qualification-DDI-CYP3A4">OSP CYP3A4 DDI Qualification</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">Use it for</span>Work through an example of CYP3A4-mediated DDI qualification</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">What to check</span>Use the example to see how scenarios and benchmarks are documented. Check which compounds and mechanisms it covers.</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://mrgsolve.org/">mrgsolve</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">Use it for</span>Simulate model equations and dosing scenarios in R</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">What to check</span>Supply and validate the physiology, equations and parameterization when coding a PBPK model.</td>
+            </tr>
+            </tbody>
+          </table>
+        </section>
+        <section id="workflow" class="guide-section workflow" aria-labelledby="workflow-title">
+          <h2 id="workflow-title">A reproducible PBPK comparison</h2>
+          <ol>
+            <li>Define the question and use case first. Identify the population, regimens, exposure metrics and reference data you will compare.</li>
+            <li>Run a documented example before editing it. Save the model file, package versions, parameters and reference curves alongside your baseline results.</li>
+            <li>Change one assumption at a time and record which outputs move. Evaluate new predictions against appropriate data and document uncertainty.</li>
+          </ol>
+          <p><a class="text-link" href="https://github.com/SlowMorningBear/awesome-clinpharm-pmx#8-pbpk-ivive-ddi--special-populations">Browse the full PBPK, IVIVE, DDI and special-populations catalog.</a></p>
+        </section>
+        <nav class="guide-section related" aria-labelledby="related-title">
+          <h2 id="related-title">Continue exploring</h2>
+          <ul>
+          <li><a href="../poppk-tools/">Open-source PopPK modeling tools and NONMEM alternatives</a></li>
+          <li><a href="../poppk-diagnostics/">Evaluate a PopPK model with diagnostics and VPCs</a></li>
+          </ul>
+        </nav>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div><strong>Awesome ClinPharm &amp; PMx</strong><p>An open-source resource for clinical pharmacokinetics and pharmacometrics.</p></div>
+      <a class="text-link" href="https://github.com/SlowMorningBear/awesome-clinpharm-pmx">Open the catalog on GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>

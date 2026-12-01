@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prepare and check a population PK dataset | Awesome ClinPharm &amp; PMx</title>
+  <meta name="description" content="Follow the path from source dosing and concentration records to a traceable modeling dataset. Start with the rules for each event, then check that the analysis engine reads those events as intended.">
+  <meta property="og:title" content="Prepare and check a population PK dataset">
+  <meta property="og:description" content="Follow the path from source dosing and concentration records to a traceable modeling dataset. Start with the rules for each event, then check that the analysis engine reads those events as intended.">
+  <meta property="og:url" content="https://slowmorningbear.github.io/awesome-clinpharm-pmx/guides/poppk-data-preparation/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Awesome ClinPharm &amp; PMx">
+  <meta property="og:image" content="https://slowmorningbear.github.io/awesome-clinpharm-pmx/assets/lab.webp">
+  <link rel="canonical" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/guides/poppk-data-preparation/">
+  <link rel="alternate" hreflang="en" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/guides/poppk-data-preparation/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/zh/guides/poppk-data-preparation/">
+  <link rel="alternate" hreflang="ko" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/ko/guides/poppk-data-preparation/">
+  <link rel="alternate" hreflang="x-default" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/guides/poppk-data-preparation/">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../../">
+        <span class="brand-mark" aria-hidden="true">+</span>
+        <span>Awesome ClinPharm &amp; PMx</span>
+      </a>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <a href="../../#guides" aria-current="true">Guides</a>
+        <a href="../../resources/">Resource library</a>
+        <a href="https://github.com/SlowMorningBear/awesome-clinpharm-pmx">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+      <nav class="languages" aria-label="Languages">
+        <a href="./" lang="en" hreflang="en" aria-current="page">English</a>
+        <a href="../../zh/guides/poppk-data-preparation/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+        <a href="../../ko/guides/poppk-data-preparation/" lang="ko" hreflang="ko">한국어</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="shell inner-page">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Data preparation &amp; QC</span>
+    </nav>
+    <header class="page-hero guide-hero topic-data">
+      <p class="topic-name">Data preparation &amp; QC</p>
+      <h1>Prepare and check a population PK dataset</h1>
+      <p class="lead">Follow the path from source dosing and concentration records to a traceable modeling dataset. Start with the rules for each event, then check that the analysis engine reads those events as intended.</p>
+    </header>
+    <div class="article-layout">
+      <aside class="page-aside">
+        <nav aria-labelledby="toc-title">
+          <h2 id="toc-title">On this page</h2>
+          <ul>
+          <li><a href="#start">Where to start</a></li>
+          <li><a href="#resources">Data derivation and quality checks</a></li>
+          <li><a href="#workflow">A reproducible handoff</a></li>
+          </ul>
+        </nav>
+        <a class="text-link" href="../../resources/?topic=data">See resources for this topic</a>
+      </aside>
+      <article>
+        <section id="start" class="guide-section" aria-labelledby="start-title">
+          <h2 id="start-title">Where to start</h2>
+          <dl class="decision-grid">
+            <div class="decision"><dt>Derive a study analysis dataset</dt><dd>Start from the study specification and look up the relevant ADPC or ADPPK examples in admiral.</dd></div>
+            <div class="decision"><dt>Check engine-ready dose and observation records</dt><dd>Use NMdata for NONMEM checks, or make a small rxode2 event table to test an ambiguous case.</dd></div>
+          </dl>
+        </section>
+        <section id="resources" class="guide-section" aria-labelledby="resources-title">
+          <h2 id="resources-title">Data derivation and quality checks</h2>
+          <table role="table" aria-labelledby="resources-title">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th scope="col" role="columnheader">Resource</th>
+                <th scope="col" role="columnheader">Use it for</th>
+                <th scope="col" role="columnheader">What to check</th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup">
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://pharmaverse.github.io/admiral/">admiral</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">Use it for</span>Derive ADaM pharmacokinetic analysis datasets in R</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">What to check</span>Find the vignette for your output, such as ADPC or ADPPK. Confirm each derivation against your study-specific specification.</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://github.com/pharmaverse/pharmaverseadam">pharmaverseadam</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">Use it for</span>Practice on example ADaM data</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">What to check</span>Use the examples to test code and table structure. Record the package version and check which datasets it includes.</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://github.com/NMautoverse/NMdata">NMdata</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">Use it for</span>Prepare and check a NONMEM analysis dataset</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">What to check</span>Inspect dose and observation rows, exclusions, compartment assignments and time sorting. Keep an audit trail back to source records.</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://pharmpy.github.io/latest/data.html">Pharmpy dataset guide</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">Use it for</span>Inspect dose, observation and covariate column roles</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">What to check</span>Check the dataset metadata, unit conventions and the interpretation of missing observations for your model.</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://nlmixr2.github.io/rxode2/articles/rxode2-event-table.html">rxode2 event tables</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">Use it for</span>Build and inspect dose and sampling events in rxode2</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">What to check</span>Try a small case with repeated doses and infusions. Check the time and amount units and the order of same-time events.</td>
+            </tr>
+            </tbody>
+          </table>
+        </section>
+        <section id="workflow" class="guide-section workflow" aria-labelledby="workflow-title">
+          <h2 id="workflow-title">A reproducible handoff</h2>
+          <ol>
+            <li>Write a data specification before coding. Define the subject key, nominal versus actual time, dose and concentration units, and the rules for missing or below-quantification results.</li>
+            <li>Trace selected records from the source to the modeling input. Include a repeated dose, a same-time sample, an infusion and a missing observation where applicable.</li>
+            <li>Record all exclusions and imputations. Save the derivation code, review counts and engine-ready dataset so someone else can reproduce the handoff.</li>
+          </ol>
+          <p><a class="text-link" href="https://github.com/SlowMorningBear/awesome-clinpharm-pmx#3-data-preparation-cdisc--qc">Browse the full data preparation, CDISC and quality control catalog.</a></p>
+        </section>
+        <nav class="guide-section related" aria-labelledby="related-title">
+          <h2 id="related-title">Continue exploring</h2>
+          <ul>
+          <li><a href="../poppk-tools/">Open-source PopPK modeling tools and NONMEM alternatives</a></li>
+          <li><a href="../poppk-diagnostics/">Evaluate a PopPK model with diagnostics and VPCs</a></li>
+          </ul>
+        </nav>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div><strong>Awesome ClinPharm &amp; PMx</strong><p>An open-source resource for clinical pharmacokinetics and pharmacometrics.</p></div>
+      <a class="text-link" href="https://github.com/SlowMorningBear/awesome-clinpharm-pmx">Open the catalog on GitHub</a>
+    </div>
+  </footer>
+</body>
+</html>

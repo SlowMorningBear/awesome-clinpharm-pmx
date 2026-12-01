@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>资源库 | Awesome ClinPharm &amp; PMx</title>
+  <meta name="description" content="搜索指南引用的软件、示例数据和学习材料。每项资源都附有原始链接和适用任务。">
+  <meta property="og:title" content="资源库">
+  <meta property="og:description" content="搜索指南引用的软件、示例数据和学习材料。每项资源都附有原始链接和适用任务。">
+  <meta property="og:url" content="https://slowmorningbear.github.io/awesome-clinpharm-pmx/zh/resources/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Awesome ClinPharm &amp; PMx">
+  <meta property="og:image" content="https://slowmorningbear.github.io/awesome-clinpharm-pmx/assets/lab.webp">
+  <link rel="canonical" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/zh/resources/">
+  <link rel="alternate" hreflang="en" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/resources/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/zh/resources/">
+  <link rel="alternate" hreflang="ko" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/ko/resources/">
+  <link rel="alternate" hreflang="x-default" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/resources/">
+  <link rel="stylesheet" href="../../styles.css">
+  <script src="../../resources.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#content">跳到正文</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">+</span>
+        <span>Awesome ClinPharm &amp; PMx</span>
+      </a>
+      <nav class="primary-nav" aria-label="主导航">
+        <a href="../#guides">专题指南</a>
+        <a href="./" aria-current="page">资源库</a>
+        <a href="https://github.com/SlowMorningBear/awesome-clinpharm-pmx/blob/main/README.zh-CN.md">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+      <nav class="languages" aria-label="切换语言">
+        <a href="../../resources/" lang="en" hreflang="en">English</a>
+        <a href="./" lang="zh-Hans" hreflang="zh-Hans" aria-current="page">简体中文</a>
+        <a href="../../ko/resources/" lang="ko" hreflang="ko">한국어</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="shell inner-page">
+    <nav class="breadcrumbs" aria-label="页面路径">
+      <a href="../">首页</a> <span aria-hidden="true">/</span> <span aria-current="page">资源库</span>
+    </nav>
+    <header class="page-hero library-hero">
+      <h1>资源库</h1>
+      <p class="lead">搜索指南引用的软件、示例数据和学习材料。每项资源都附有原始链接和适用任务。</p>
+    </header>
+    <section class="library" aria-label="资源库">
+      <form class="filters" id="resource-filters" hidden>
+        <div class="filter-field">
+          <label for="query">搜索资源</label>
+          <input id="query" name="q" type="search" maxlength="200" placeholder="试试 nlmixr2、非房室分析或 R" autocomplete="off">
+        </div>
+        <div class="filter-field">
+          <label for="topic">专题</label>
+          <select id="topic" name="topic">
+            <option value="">全部专题</option>
+            <option value="pop">PopPK 与 NLME</option>
+          <option value="nca">NCA 与生物等效性</option>
+          <option value="pbpk">PBPK 与药物相互作用</option>
+          <option value="data">数据准备与质控</option>
+          <option value="diagnostics">模型诊断</option>
+          <option value="learning">韩语学习路线</option>
+          </select>
+        </div>
+        <button class="button button-secondary" type="reset">重置筛选</button>
+      </form>
+      <p class="result-count" id="resource-count" aria-live="polite" aria-atomic="true" data-template="{count} 项资源" data-singular="{count} 项资源">33 项资源</p>
+      <p class="empty" id="resource-empty" hidden>没有匹配的资源。请换个关键词，或选择全部专题。</p>
+      <ul class="resource-grid" id="resource-results">
+        <li class="resource-card topic-pop" data-topic="pop" data-source="https://nlmixr2.org/">
+          <p class="topic-name"><a href="../guides/poppk-tools/">PopPK 与 NLME</a></p>
+          <h2><a href="https://nlmixr2.org/">nlmixr2 <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">在 R 中拟合群体 PK/PD 模型</p>
+          <p class="resource-details">用同一个有文档说明的模型比较 FOCEi 与 SAEM，并用 rxode2 按同样的给药事件约定进行仿真。</p>
+        </li>
+        <li class="resource-card topic-pop" data-topic="pop" data-source="https://github.com/iame-researchCenter/saemix">
+          <p class="topic-name"><a href="../guides/poppk-tools/">PopPK 与 NLME</a></p>
+          <h2><a href="https://github.com/iame-researchCenter/saemix">saemix <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">拟合在 R 中定义的非线性混合效应模型</p>
+          <p class="resource-details">明确写出模型函数、随机效应结构和参数初值。</p>
+        </li>
+        <li class="resource-card topic-pop" data-topic="pop" data-source="https://github.com/LAPKB/Pmetrics">
+          <p class="topic-name"><a href="../guides/poppk-tools/">PopPK 与 NLME</a></p>
+          <h2><a href="https://github.com/LAPKB/Pmetrics">Pmetrics <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">用 R 开展非参数群体建模</p>
+          <p class="resource-details">迁移其他引擎的模型前，先核对数据格式和原项目中的示例。</p>
+        </li>
+        <li class="resource-card topic-pop" data-topic="pop" data-source="https://github.com/nlmixr2/rxode2">
+          <p class="topic-name"><a href="../guides/poppk-tools/">PopPK 与 NLME</a></p>
+          <h2><a href="https://github.com/nlmixr2/rxode2">rxode2 <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">根据给定模型模拟浓度–时间曲线</p>
+          <p class="resource-details">在事件表记录给药和采样。需要估计群体参数时，搭配相应的拟合引擎。</p>
+        </li>
+        <li class="resource-card topic-pop" data-topic="pop" data-source="https://github.com/UUPharmacometrics/PsN">
+          <p class="topic-name"><a href="../guides/poppk-tools/">PopPK 与 NLME</a></p>
+          <h2><a href="https://github.com/UUPharmacometrics/PsN">PsN <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">围绕 NONMEM 执行 bootstrap、VPC 和模型开发任务</p>
+          <p class="resource-details">运行依赖已有的 NONMEM 环境。</p>
+        </li>
+        <li class="resource-card topic-pop" data-topic="pop" data-source="https://github.com/pharmpy/pharmpy">
+          <p class="topic-name"><a href="../guides/poppk-tools/">PopPK 与 NLME</a></p>
+          <h2><a href="https://github.com/pharmpy/pharmpy">Pharmpy <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">解析模型文件和自动化建模工作流</p>
+          <p class="resource-details">先确认该工作流调用的估计引擎及其软件要求。</p>
+        </li>
+        <li class="resource-card topic-nca" data-topic="nca" data-source="https://pknca.humanpredictions.com/">
+          <p class="topic-name"><a href="../guides/nca-bioequivalence/">NCA 与生物等效性</a></p>
+          <h2><a href="https://pknca.humanpredictions.com/">PKNCA <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">批量执行 NCA 并保存计算设置</p>
+          <p class="resource-details">记录时间区间、积分方法、时间和浓度单位，以及终末相选点。</p>
+        </li>
+        <li class="resource-card topic-nca" data-topic="nca" data-source="https://github.com/asancpt/NonCompart">
+          <p class="topic-name"><a href="../guides/nca-bioequivalence/">NCA 与生物等效性</a></p>
+          <h2><a href="https://github.com/asancpt/NonCompart">NonCompart <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">计算 NCA 参数并输出标准化汇总</p>
+          <p class="resource-details">对比数据前，先对齐包的计算假设和设置。</p>
+        </li>
+        <li class="resource-card topic-nca" data-topic="nca" data-source="https://pharmaverse.github.io/aNCA/">
+          <p class="topic-name"><a href="../guides/nca-bioequivalence/">NCA 与生物等效性</a></p>
+          <h2><a href="https://pharmaverse.github.io/aNCA/">aNCA <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">在 Shiny 界面检查数据和终末相选点</p>
+          <p class="resource-details">保存复算所需的数据、参数设置和结果。</p>
+        </li>
+        <li class="resource-card topic-nca" data-topic="nca" data-source="https://github.com/Detlew/PowerTOST">
+          <p class="topic-name"><a href="../guides/nca-bioequivalence/">NCA 与生物等效性</a></p>
+          <h2><a href="https://github.com/Detlew/PowerTOST">PowerTOST <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">估算计划中的生物等效性研究把握度或样本量</p>
+          <p class="resource-details">记录设计、变异度假设、预期比值和目标把握度。</p>
+        </li>
+        <li class="resource-card topic-nca" data-topic="nca" data-source="https://github.com/Detlew/Power2Stage">
+          <p class="topic-name"><a href="../guides/nca-bioequivalence/">NCA 与生物等效性</a></p>
+          <h2><a href="https://github.com/Detlew/Power2Stage">Power2Stage <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">评估两阶段设计的把握度和样本量分布</p>
+          <p class="resource-details">记录期中决策规则及所用仿真方法。</p>
+        </li>
+        <li class="resource-card topic-nca" data-topic="nca" data-source="https://github.com/Helmut01/replicateBE">
+          <p class="topic-name"><a href="../guides/nca-bioequivalence/">NCA 与生物等效性</a></p>
+          <h2><a href="https://github.com/Helmut01/replicateBE">replicateBE <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">对重复设计按 EMA 扩展界值（ABEL）方法分析</p>
+          <p class="resource-details">确认研究设计与适用的规范支持该方法。</p>
+        </li>
+        <li class="resource-card topic-pbpk" data-topic="pbpk" data-source="https://github.com/Open-Systems-Pharmacology/PK-Sim">
+          <p class="topic-name"><a href="../guides/pbpk-ddi/">PBPK 与药物相互作用</a></p>
+          <h2><a href="https://github.com/Open-Systems-Pharmacology/PK-Sim">PK-Sim <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">基于生理模板创建全身 PBPK 模型</p>
+          <p class="resource-details">核对目标人群、模型版本及化合物参数的来源。</p>
+        </li>
+        <li class="resource-card topic-pbpk" data-topic="pbpk" data-source="https://github.com/Open-Systems-Pharmacology/MoBi">
+          <p class="topic-name"><a href="../guides/pbpk-ddi/">PBPK 与药物相互作用</a></p>
+          <h2><a href="https://github.com/Open-Systems-Pharmacology/MoBi">MoBi <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">用自定义房室、反应或机制扩展模型</p>
+          <p class="resource-details">从 PK-Sim 转到 MoBi 时记录具体改动，并先复现基线模拟。</p>
+        </li>
+        <li class="resource-card topic-pbpk" data-topic="pbpk" data-source="https://github.com/Open-Systems-Pharmacology/OSPSuite-R">
+          <p class="topic-name"><a href="../guides/pbpk-ddi/">PBPK 与药物相互作用</a></p>
+          <h2><a href="https://github.com/Open-Systems-Pharmacology/OSPSuite-R">OSPSuite-R <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">用 R 运行批量模拟和参数情景分析</p>
+          <p class="resource-details">记录软件和模拟文件版本，用原项目输出核对基线计算。</p>
+        </li>
+        <li class="resource-card topic-pbpk" data-topic="pbpk" data-source="https://github.com/Open-Systems-Pharmacology/OSP-PBPK-Model-Library">
+          <p class="topic-name"><a href="../guides/pbpk-ddi/">PBPK 与药物相互作用</a></p>
+          <h2><a href="https://github.com/Open-Systems-Pharmacology/OSP-PBPK-Model-Library">OSP PBPK Model Library <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">查找既有化合物模型和评价资料</p>
+          <p class="resource-details">复用参数前，阅读每个模型的适用范围和评价报告。</p>
+        </li>
+        <li class="resource-card topic-pbpk" data-topic="pbpk" data-source="https://github.com/Open-Systems-Pharmacology/Qualification-DDI-CYP3A4">
+          <p class="topic-name"><a href="../guides/pbpk-ddi/">PBPK 与药物相互作用</a></p>
+          <h2><a href="https://github.com/Open-Systems-Pharmacology/Qualification-DDI-CYP3A4">OSP CYP3A4 DDI Qualification <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">研读 CYP3A4 介导的药物相互作用平台适用性评价示例</p>
+          <p class="resource-details">观察如何定义模拟情景和评价基准，核对示例覆盖的化合物及机制。</p>
+        </li>
+        <li class="resource-card topic-pbpk" data-topic="pbpk" data-source="https://mrgsolve.org/">
+          <p class="topic-name"><a href="../guides/pbpk-ddi/">PBPK 与药物相互作用</a></p>
+          <h2><a href="https://mrgsolve.org/">mrgsolve <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">在 R 中模拟自定义模型方程与给药情景</p>
+          <p class="resource-details">自行编写 PBPK 模型时，需要提供并核对生理结构、方程和参数。</p>
+        </li>
+        <li class="resource-card topic-data" data-topic="data" data-source="https://pharmaverse.github.io/admiral/">
+          <p class="topic-name"><a href="../guides/poppk-data-preparation/">数据准备与质控</a></p>
+          <h2><a href="https://pharmaverse.github.io/admiral/">admiral <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">用 R 衍生药代动力学 ADaM 分析数据集</p>
+          <p class="resource-details">查找 ADPC 或 ADPPK 等目标数据集的文档，并按本研究的数据规范核对衍生规则。</p>
+        </li>
+        <li class="resource-card topic-data" data-topic="data" data-source="https://github.com/pharmaverse/pharmaverseadam">
+          <p class="topic-name"><a href="../guides/poppk-data-preparation/">数据准备与质控</a></p>
+          <h2><a href="https://github.com/pharmaverse/pharmaverseadam">pharmaverseadam <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">用示例 ADaM 数据练习</p>
+          <p class="resource-details">用示例测试代码和表结构，记录包版本，并核对其中包含的数据集。</p>
+        </li>
+        <li class="resource-card topic-data" data-topic="data" data-source="https://github.com/NMautoverse/NMdata">
+          <p class="topic-name"><a href="../guides/poppk-data-preparation/">数据准备与质控</a></p>
+          <h2><a href="https://github.com/NMautoverse/NMdata">NMdata <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">生成和检查 NONMEM 输入数据</p>
+          <p class="resource-details">检查给药行、观测行、排除记录、房室编号和时间顺序，保留回溯到源数据的记录。</p>
+        </li>
+        <li class="resource-card topic-data" data-topic="data" data-source="https://pharmpy.github.io/latest/data.html">
+          <p class="topic-name"><a href="../guides/poppk-data-preparation/">数据准备与质控</a></p>
+          <h2><a href="https://pharmpy.github.io/latest/data.html">Pharmpy dataset guide <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">核对给药、观测和协变量字段的角色</p>
+          <p class="resource-details">检查数据集元数据、单位，以及模型如何解释缺失观测。</p>
+        </li>
+        <li class="resource-card topic-data" data-topic="data" data-source="https://nlmixr2.github.io/rxode2/articles/rxode2-event-table.html">
+          <p class="topic-name"><a href="../guides/poppk-data-preparation/">数据准备与质控</a></p>
+          <h2><a href="https://nlmixr2.github.io/rxode2/articles/rxode2-event-table.html">rxode2 event tables <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">在 rxode2 中构建和检查给药及采样事件</p>
+          <p class="resource-details">先用包含重复给药和输注的小例子测试，核对时间、剂量单位及同一时点的事件顺序。</p>
+        </li>
+        <li class="resource-card topic-diagnostics" data-topic="diagnostics" data-source="https://uupharmacometrics.github.io/xpose/">
+          <p class="topic-name"><a href="../guides/poppk-diagnostics/">模型诊断</a></p>
+          <h2><a href="https://uupharmacometrics.github.io/xpose/">xpose <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">根据模型输出绘制拟合优度图和 VPC</p>
+          <p class="resource-details">确认输出表字段、运行信息与当前要诊断的模型对应。</p>
+        </li>
+        <li class="resource-card topic-diagnostics" data-topic="diagnostics" data-source="https://github.com/nlmixr2/xpose.nlmixr2">
+          <p class="topic-name"><a href="../guides/poppk-diagnostics/">模型诊断</a></p>
+          <h2><a href="https://github.com/nlmixr2/xpose.nlmixr2">xpose.nlmixr2 <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">将 nlmixr2 拟合结果接入 xpose</p>
+          <p class="resource-details">核对转换层提供的拟合和模拟数据，并保留模型运行标识。</p>
+        </li>
+        <li class="resource-card topic-diagnostics" data-topic="diagnostics" data-source="https://github.com/certara/tidyvpc">
+          <p class="topic-name"><a href="../guides/poppk-diagnostics/">模型诊断</a></p>
+          <h2><a href="https://github.com/certara/tidyvpc">tidyvpc <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">计算分箱、不分箱或预测校正的 VPC</p>
+          <p class="resource-details">根据研究设计选择分箱和分层，核对软件如何处理低于定量下限的观测。</p>
+        </li>
+        <li class="resource-card topic-diagnostics" data-topic="diagnostics" data-source="https://github.com/ronkeizer/vpc">
+          <p class="topic-name"><a href="../guides/poppk-diagnostics/">模型诊断</a></p>
+          <h2><a href="https://github.com/ronkeizer/vpc">vpc <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">在 R 中比较观测与模拟的分布</p>
+          <p class="resource-details">查阅对应结局类型的文档，确保观测和模拟输入对齐。</p>
+        </li>
+        <li class="resource-card topic-diagnostics" data-topic="diagnostics" data-source="https://metrumresearchgroup.github.io/bbr/">
+          <p class="topic-name"><a href="../guides/poppk-diagnostics/">模型诊断</a></p>
+          <h2><a href="https://metrumresearchgroup.github.io/bbr/">bbr <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">记录模型继承关系、运行信息和评审记录</p>
+          <p class="resource-details">比较候选模型前，将每张图和摘要关联到对应的数据集和运行。</p>
+        </li>
+        <li class="resource-card topic-learning" data-topic="learning" data-source="https://pipetcpt.github.io/pharmapk/">
+          <p class="topic-name"><a href="../guides/korean-poppk-learning/">韩语学习路线</a></p>
+          <h2><a href="https://pipetcpt.github.io/pharmapk/"><span lang="ko">PIPET 실전 약동학</span> <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">理解清除率、分布和浓度–时间曲线</p>
+          <p class="resource-details">在开始混合效应模型前，用在线教材串起基础概念。</p>
+        </li>
+        <li class="resource-card topic-learning" data-topic="learning" data-source="https://github.com/AMC-CPT/PKwR">
+          <p class="topic-name"><a href="../guides/korean-poppk-learning/">韩语学习路线</a></p>
+          <h2><a href="https://github.com/AMC-CPT/PKwR">Pharmacokinetics with R <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">用 R 练习药代动力学分析</p>
+          <p class="resource-details">同时查看所附的代码和固定版本的结果，方便复算对照。</p>
+        </li>
+        <li class="resource-card topic-learning" data-topic="learning" data-source="https://pipetcpt.github.io/basic/">
+          <p class="topic-name"><a href="../guides/korean-poppk-learning/">韩语学习路线</a></p>
+          <h2><a href="https://pipetcpt.github.io/basic/"><span lang="ko">PIPET 계량약리학 워크샵</span> <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">学习群体 PK/PD 建模流程</p>
+          <p class="resource-details">从研修材料中理解事件数据、控制流、协变量和诊断图如何衔接。</p>
+        </li>
+        <li class="resource-card topic-learning" data-topic="learning" data-source="https://github.com/AMC-CPT/PMx">
+          <p class="topic-name"><a href="../guides/korean-poppk-learning/">韩语学习路线</a></p>
+          <h2><a href="https://github.com/AMC-CPT/PMx">Pharmacometrics with NONMEM and R <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">阅读 NONMEM 和 R 的完整案例</p>
+          <p class="resource-details">把输入、控制流和既有结果放在一起看。复跑 NONMEM 实例需要相应运行环境。</p>
+        </li>
+        <li class="resource-card topic-learning" data-topic="learning" data-source="https://pipetcpt.github.io/book-poppk/">
+          <p class="topic-name"><a href="../guides/korean-poppk-learning/">韩语学习路线</a></p>
+          <h2><a href="https://pipetcpt.github.io/book-poppk/"><span lang="ko">MFDS 집단 약동학 가이드라인</span> <span aria-hidden="true">↗</span></a></h2>
+          <p class="resource-task">阅读韩国 MFDS 群体药代指南的网页版</p>
+          <p class="resource-details">用它梳理模型评价和报告的问题。实际监管工作以当前官方文件为准。</p>
+        </li>
+      </ul>
+      <p class="library-catalog"><a class="text-link" href="https://github.com/SlowMorningBear/awesome-clinpharm-pmx/blob/main/README.zh-CN.md">查看完整 GitHub 目录</a></p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div><strong>Awesome ClinPharm &amp; PMx</strong><p>面向临床药代动力学与定量药理学的开源资源。</p></div>
+      <a class="text-link" href="https://github.com/SlowMorningBear/awesome-clinpharm-pmx/blob/main/README.zh-CN.md">打开 GitHub 中文目录</a>
+    </div>
+  </footer>
+</body>
+</html>

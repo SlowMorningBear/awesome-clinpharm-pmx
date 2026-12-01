@@ -3,8 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>임상 약동학과 계량약리학 가이드 | Awesome ClinPharm &amp; PMx</title>
-  <meta name="description" content="집단 약동학 모델링, 비구획 분석과 생물학적 동등성 평가에 쓰이는 오픈소스 도구를 비교하고, 한국어 자료로 집단 약동학과 계량약리학을 공부할 수 있습니다.">
+  <title>임상 약동학과 계량약리학 | Awesome ClinPharm &amp; PMx</title>
+  <meta name="description" content="오픈소스 도구를 비교하고, 재현 가능한 예제로 연구에 맞는 약동학 및 계량약리학 분석 절차를 찾아보세요.">
+  <meta property="og:title" content="임상 약동학과 계량약리학">
+  <meta property="og:description" content="오픈소스 도구를 비교하고, 재현 가능한 예제로 연구에 맞는 약동학 및 계량약리학 분석 절차를 찾아보세요.">
+  <meta property="og:url" content="https://slowmorningbear.github.io/awesome-clinpharm-pmx/ko/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Awesome ClinPharm &amp; PMx">
+  <meta property="og:image" content="https://slowmorningbear.github.io/awesome-clinpharm-pmx/assets/lab.webp">
   <link rel="canonical" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/ko/">
   <link rel="alternate" hreflang="en" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/">
   <link rel="alternate" hreflang="zh-Hans" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/zh/">
@@ -16,8 +22,16 @@
   <a class="skip" href="#content">본문으로 건너뛰기</a>
   <header class="site-header">
     <div class="shell header-inner">
-      <a class="brand" href="./">Awesome ClinPharm &amp; PMx</a>
-      <nav class="languages" aria-label="언어">
+      <a class="brand" href="./">
+        <span class="brand-mark" aria-hidden="true">+</span>
+        <span>Awesome ClinPharm &amp; PMx</span>
+      </a>
+      <nav class="primary-nav" aria-label="주 메뉴">
+        <a href="./#guides">주제별 가이드</a>
+        <a href="resources/">자료 모음</a>
+        <a href="https://github.com/SlowMorningBear/awesome-clinpharm-pmx">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+      <nav class="languages" aria-label="언어 선택">
         <a href="../" lang="en" hreflang="en">English</a>
         <a href="../zh/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
         <a href="./" lang="ko" hreflang="ko" aria-current="page">한국어</a>
@@ -25,31 +39,76 @@
     </div>
   </header>
   <main id="content" class="shell">
-    <header class="hero">
-      <h1>임상 약동학과 계량약리학 가이드</h1>
-      <p class="lead">집단 약동학 모델링, 비구획 분석과 생물학적 동등성 평가에 쓰이는 오픈소스 도구를 비교하고, 한국어 자료로 집단 약동학과 계량약리학을 공부할 수 있습니다.</p>
-      <a class="button" href="https://github.com/SlowMorningBear/awesome-clinpharm-pmx">GitHub에서 영문 전체 목록 보기</a>
-    </header>
-    <section class="topics" aria-labelledby="topics">
-      <h2 id="topics">주제별 가이드</h2>
-      <ul class="cards">
-        <li class="card">
+    <section class="home-hero" aria-labelledby="home-title">
+      <div class="hero-copy">
+        <h1 id="home-title">임상 약동학과 계량약리학</h1>
+        <p>오픈소스 도구를 비교하고, 재현 가능한 예제로 연구에 맞는 약동학 및 계량약리학 분석 절차를 찾아보세요.</p>
+        <div class="hero-actions">
+          <a class="button button-mint" href="#guides">가이드 둘러보기</a>
+          <a class="button button-outline" href="resources/">자료 모음</a>
+        </div>
+      </div>
+      <div class="hero-image" aria-hidden="true">
+        <img src="../assets/lab.webp" alt="" width="1260" height="840" fetchpriority="high">
+      </div>
+    </section>
+    <section class="home-guides" id="guides" aria-labelledby="guide-title">
+      <div class="section-heading">
+        <h2 id="guide-title">분석 목적에 맞는 가이드 찾기</h2>
+        <p>투여 데이터 준비부터 모델 적합, 진단과 시뮬레이션까지 살펴봅니다.</p>
+      </div>
+      <ul class="guide-grid">
+        <li class="guide-card topic-pop">
+          <p class="topic-name">PopPK와 NLME</p>
           <h3><a href="guides/poppk-tools/">오픈소스 집단 약동학 모델링 도구와 NONMEM 대안</a></h3>
-          <p>R에서 실행하는 모수 추정, 비모수 모델링, 시뮬레이션과 기존 NONMEM 분석 지원 도구를 비교합니다.</p>
+          <p class="summary">R에서 집단 약동학 모델을 적합하고 시뮬레이션하거나 기존 NONMEM 분석 절차를 확장합니다.</p>
+          <span class="card-arrow" aria-hidden="true">↗</span>
         </li>
-        <li class="card">
+        <li class="guide-card topic-nca">
+          <p class="topic-name">NCA와 생물학적 동등성</p>
           <h3><a href="guides/nca-bioequivalence/">R을 이용한 비구획 분석(NCA)과 생물학적 동등성 평가</a></h3>
-          <p>농도–시간 분석, 표본 수 계획과 반복 교차설계 분석에 알맞은 도구를 고릅니다.</p>
+          <p class="summary">농도–시간 데이터에서 노출을 계산하고 생물학적 동등성 시험에 적합한 도구를 고릅니다.</p>
+          <span class="card-arrow" aria-hidden="true">↗</span>
         </li>
-        <li class="card">
+        <li class="guide-card topic-pbpk">
+          <p class="topic-name">PBPK와 약물 상호작용</p>
+          <h3><a href="guides/pbpk-ddi/">생리기반 약동학(PBPK)과 약물 상호작용 모델링 도구</a></h3>
+          <p class="summary">생리기반 모델링 플랫폼을 선택하고 문서화된 상호작용 시나리오를 재현합니다.</p>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </li>
+        <li class="guide-card topic-data">
+          <p class="topic-name">데이터 준비와 품질 점검</p>
+          <h3><a href="guides/poppk-data-preparation/">집단 약동학 데이터셋 준비와 품질 점검</a></h3>
+          <p class="summary">원본 기록에서 추적 가능한 ADaM 데이터와 모델 입력 데이터를 만듭니다.</p>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </li>
+        <li class="guide-card topic-diagnostics">
+          <p class="topic-name">모델 진단</p>
+          <h3><a href="guides/poppk-diagnostics/">진단 그림과 VPC로 집단 약동학 모델 평가하기</a></h3>
+          <p class="summary">잔차와 시각적 예측 점검을 검토하고 모델 평가 근거를 기록합니다.</p>
+          <span class="card-arrow" aria-hidden="true">↗</span>
+        </li>
+        <li class="guide-card topic-learning">
+          <p class="topic-name">한국어 학습 경로</p>
           <h3><a href="guides/korean-poppk-learning/">한국어로 배우는 집단 약동학과 계량약리학</a></h3>
-          <p>한국어 교재, 초급 워크숍, R 예제와 식품의약품안전처 가이드라인을 순서대로 살펴봅니다.</p>
+          <p class="summary">한국어 교재, 초급 워크숍, R 예제와 식품의약품안전처 가이드라인을 이어서 봅니다.</p>
+          <span class="card-arrow" aria-hidden="true">↗</span>
         </li>
       </ul>
     </section>
+    <section class="catalog-panel" aria-labelledby="catalog-title">
+      <div>
+        <h2 id="catalog-title">전체 목록 살펴보기</h2>
+        <p>GitHub 목록에는 정밀 투여, 임상 데이터셋, 정량적 시스템 약리학 등 다양한 분야의 소프트웨어와 다국어 학습 자료도 수록되어 있습니다.</p>
+      </div>
+      <a class="button button-dark" href="https://github.com/SlowMorningBear/awesome-clinpharm-pmx">GitHub 영문 목록 열기</a>
+    </section>
   </main>
   <footer class="site-footer">
-    <div class="shell"><a href="https://github.com/SlowMorningBear/awesome-clinpharm-pmx">GitHub에서 영문 전체 목록 보기</a></div>
+    <div class="shell footer-inner">
+      <div><strong>Awesome ClinPharm &amp; PMx</strong><p>임상 약동학과 계량약리학을 위한 오픈소스 자료입니다.</p></div>
+      <a class="text-link" href="https://github.com/SlowMorningBear/awesome-clinpharm-pmx">GitHub 영문 목록 열기</a>
+    </div>
   </footer>
 </body>
 </html>

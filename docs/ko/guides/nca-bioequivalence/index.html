@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>R을 이용한 비구획 분석(NCA)과 생물학적 동등성 평가 | Awesome ClinPharm &amp; PMx</title>
   <meta name="description" content="농도–시간 자료로 노출 지표를 계산하려면 PKNCA 또는 NonCompart를 살펴보세요. 그래픽 화면에서 NCA 설정을 확인하려면 aNCA가 적합합니다. 생물학적 동등성 시험의 검정력과 표본 크기는 PowerTOST 또는 Power2Stage로 검토하고, 실제 설계와 적용 지침에 맞춰 분석 방법을 정합니다.">
+  <meta property="og:title" content="R을 이용한 비구획 분석(NCA)과 생물학적 동등성 평가">
+  <meta property="og:description" content="농도–시간 자료로 노출 지표를 계산하려면 PKNCA 또는 NonCompart를 살펴보세요. 그래픽 화면에서 NCA 설정을 확인하려면 aNCA가 적합합니다. 생물학적 동등성 시험의 검정력과 표본 크기는 PowerTOST 또는 Power2Stage로 검토하고, 실제 설계와 적용 지침에 맞춰 분석 방법을 정합니다.">
+  <meta property="og:url" content="https://slowmorningbear.github.io/awesome-clinpharm-pmx/ko/guides/nca-bioequivalence/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Awesome ClinPharm &amp; PMx">
+  <meta property="og:image" content="https://slowmorningbear.github.io/awesome-clinpharm-pmx/assets/lab.webp">
   <link rel="canonical" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/ko/guides/nca-bioequivalence/">
   <link rel="alternate" hreflang="en" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/guides/nca-bioequivalence/">
   <link rel="alternate" hreflang="zh-Hans" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/zh/guides/nca-bioequivalence/">
@@ -16,31 +22,62 @@
   <a class="skip" href="#content">본문으로 건너뛰기</a>
   <header class="site-header">
     <div class="shell header-inner">
-      <a class="brand" href="../../">Awesome ClinPharm &amp; PMx</a>
-      <nav class="languages" aria-label="언어">
+      <a class="brand" href="../../">
+        <span class="brand-mark" aria-hidden="true">+</span>
+        <span>Awesome ClinPharm &amp; PMx</span>
+      </a>
+      <nav class="primary-nav" aria-label="주 메뉴">
+        <a href="../../#guides" aria-current="true">주제별 가이드</a>
+        <a href="../../resources/">자료 모음</a>
+        <a href="https://github.com/SlowMorningBear/awesome-clinpharm-pmx">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+      <nav class="languages" aria-label="언어 선택">
         <a href="../../../guides/nca-bioequivalence/" lang="en" hreflang="en">English</a>
         <a href="../../../zh/guides/nca-bioequivalence/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
         <a href="./" lang="ko" hreflang="ko" aria-current="page">한국어</a>
       </nav>
     </div>
   </header>
-  <main id="content" class="shell">
-    <article>
-      <header class="hero guide-hero">
-        <h1>R을 이용한 비구획 분석(NCA)과 생물학적 동등성 평가</h1>
-        <p class="lead">농도–시간 자료로 노출 지표를 계산하려면 PKNCA 또는 NonCompart를 살펴보세요. 그래픽 화면에서 NCA 설정을 확인하려면 aNCA가 적합합니다. 생물학적 동등성 시험의 검정력과 표본 크기는 PowerTOST 또는 Power2Stage로 검토하고, 실제 설계와 적용 지침에 맞춰 분석 방법을 정합니다.</p>
-      </header>
-      <section class="guide-section" aria-labelledby="resources">
-        <h2 id="resources">분석 단계별 R 도구</h2>
-        <table role="table" aria-labelledby="resources">
-          <thead role="rowgroup">
-            <tr role="row">
-              <th scope="col" role="columnheader">자료</th>
-              <th scope="col" role="columnheader">활용할 작업</th>
-              <th scope="col" role="columnheader">확인할 점</th>
-            </tr>
-          </thead>
-          <tbody role="rowgroup">
+  <main id="content" class="shell inner-page">
+    <nav class="breadcrumbs" aria-label="현재 위치">
+      <a href="../../">홈</a> <span aria-hidden="true">/</span> <span aria-current="page">NCA와 생물학적 동등성</span>
+    </nav>
+    <header class="page-hero guide-hero topic-nca">
+      <p class="topic-name">NCA와 생물학적 동등성</p>
+      <h1>R을 이용한 비구획 분석(NCA)과 생물학적 동등성 평가</h1>
+      <p class="lead">농도–시간 자료로 노출 지표를 계산하려면 PKNCA 또는 NonCompart를 살펴보세요. 그래픽 화면에서 NCA 설정을 확인하려면 aNCA가 적합합니다. 생물학적 동등성 시험의 검정력과 표본 크기는 PowerTOST 또는 Power2Stage로 검토하고, 실제 설계와 적용 지침에 맞춰 분석 방법을 정합니다.</p>
+    </header>
+    <div class="article-layout">
+      <aside class="page-aside">
+        <nav aria-labelledby="toc-title">
+          <h2 id="toc-title">이 페이지의 목차</h2>
+          <ul>
+          <li><a href="#start">어디서 시작할까요?</a></li>
+          <li><a href="#resources">분석 단계별 R 도구</a></li>
+          <li><a href="#workflow">재현 가능한 결과 비교</a></li>
+          </ul>
+        </nav>
+        <a class="text-link" href="../../resources/?topic=nca">이 주제의 자료 보기</a>
+      </aside>
+      <article>
+        <section id="start" class="guide-section" aria-labelledby="start-title">
+          <h2 id="start-title">어디서 시작할까요?</h2>
+          <dl class="decision-grid">
+            <div class="decision"><dt>농도–시간 데이터 분석</dt><dd>스크립트 작업에는 PKNCA, 화면에서 설정을 점검하려면 aNCA를 검토합니다.</dd></div>
+            <div class="decision"><dt>생물학적 동등성 시험 계획</dt><dd>검정력을 계산하거나 분석 방법을 정하기 전에 연구 설계와 분산 가정을 명시합니다.</dd></div>
+          </dl>
+        </section>
+        <section id="resources" class="guide-section" aria-labelledby="resources-title">
+          <h2 id="resources-title">분석 단계별 R 도구</h2>
+          <table role="table" aria-labelledby="resources-title">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th scope="col" role="columnheader">자료</th>
+                <th scope="col" role="columnheader">활용할 작업</th>
+                <th scope="col" role="columnheader">확인할 점</th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup">
             <tr role="row">
               <th scope="row" role="rowheader"><a href="https://pknca.humanpredictions.com/">PKNCA</a></th>
               <td role="cell"><span class="cell-label" aria-hidden="true">활용할 작업</span>NCA를 스크립트로 일괄 실행</td>
@@ -71,29 +108,33 @@
               <td role="cell"><span class="cell-label" aria-hidden="true">활용할 작업</span>반복 설계에 EMA의 확장 허용 한계(ABEL) 방법을 적용</td>
               <td role="cell"><span class="cell-label" aria-hidden="true">확인할 점</span>연구 설계와 관련 지침에서 해당 방법을 지원하는지 확인합니다.</td>
             </tr>
-          </tbody>
-        </table>
-      </section>
-      <section class="guide-section measure" aria-labelledby="practice">
-        <h2 id="practice">재현 가능한 결과 비교</h2>
-        <ol class="steps">
-          <li>자료의 단위, 명목 시각과 실제 채혈 시각의 적용, 정량한계 미만 자료의 처리 방법을 확인하고 비교 전에 확정합니다.</li>
-          <li>한 대상자의 동일한 농도–시간 자료로 Cmax, Tmax, AUC와 말단 기울기를 비교합니다. 적분과 외삽 규칙을 기록하고 차이의 원인을 확인합니다.</li>
-          <li>NCA 결과와 시험 수준의 생물학적 동등성 분석을 구분해 보관합니다. 동등성 결과에는 설계, 추정 대상과 분석 절차를 함께 기록합니다.</li>
-        </ol>
-        <p><a href="https://github.com/SlowMorningBear/awesome-clinpharm-pmx#4-nca-bioequivalence-ivivc--dissolution">영문 전체 목록에서 NCA, 생물학적 동등성, IVIVC와 용출 도구를 확인하세요.</a></p>
-      </section>
-    </article>
-    <nav class="guide-section related" aria-labelledby="related">
-      <h2 id="related">관련 가이드</h2>
-      <ul>
-        <li><a href="../poppk-tools/">오픈소스 집단 약동학 모델링 도구와 NONMEM 대안</a></li>
-        <li><a href="../korean-poppk-learning/">한국어로 배우는 집단 약동학과 계량약리학</a></li>
-      </ul>
-    </nav>
+            </tbody>
+          </table>
+        </section>
+        <section id="workflow" class="guide-section workflow" aria-labelledby="workflow-title">
+          <h2 id="workflow-title">재현 가능한 결과 비교</h2>
+          <ol>
+            <li>자료의 단위, 명목 시각과 실제 채혈 시각의 적용, 정량한계 미만 자료의 처리 방법을 확인하고 비교 전에 확정합니다.</li>
+            <li>한 대상자의 동일한 농도–시간 자료로 Cmax, Tmax, AUC와 말단 기울기를 비교합니다. 적분과 외삽 규칙을 기록하고 차이의 원인을 확인합니다.</li>
+            <li>NCA 결과와 시험 수준의 생물학적 동등성 분석을 구분해 보관합니다. 동등성 결과에는 설계, 추정 대상과 분석 절차를 함께 기록합니다.</li>
+          </ol>
+          <p><a class="text-link" href="https://github.com/SlowMorningBear/awesome-clinpharm-pmx#4-nca-bioequivalence-ivivc--dissolution">영문 전체 목록에서 NCA, 생물학적 동등성, IVIVC와 용출 도구를 확인하세요.</a></p>
+        </section>
+        <nav class="guide-section related" aria-labelledby="related-title">
+          <h2 id="related-title">관련 가이드</h2>
+          <ul>
+          <li><a href="../poppk-data-preparation/">집단 약동학 데이터셋 준비와 품질 점검</a></li>
+          <li><a href="../pbpk-ddi/">생리기반 약동학(PBPK)과 약물 상호작용 모델링 도구</a></li>
+          </ul>
+        </nav>
+      </article>
+    </div>
   </main>
   <footer class="site-footer">
-    <div class="shell"><a href="https://github.com/SlowMorningBear/awesome-clinpharm-pmx">GitHub에서 영문 전체 목록 보기</a></div>
+    <div class="shell footer-inner">
+      <div><strong>Awesome ClinPharm &amp; PMx</strong><p>임상 약동학과 계량약리학을 위한 오픈소스 자료입니다.</p></div>
+      <a class="text-link" href="https://github.com/SlowMorningBear/awesome-clinpharm-pmx">GitHub 영문 목록 열기</a>
+    </div>
   </footer>
 </body>
 </html>

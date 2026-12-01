@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Korean-language resources for learning population pharmacokinetics | Awesome ClinPharm &amp; PMx</title>
   <meta name="description" content="Read PIPET’s Korean pharmacokinetics material for the fundamentals, then use its beginner pharmacometrics workshop to trace a population model from data to control stream. The Asan Medical Center companion repositories provide R examples and reference outputs.">
+  <meta property="og:title" content="Korean-language resources for learning population pharmacokinetics">
+  <meta property="og:description" content="Read PIPET’s Korean pharmacokinetics material for the fundamentals, then use its beginner pharmacometrics workshop to trace a population model from data to control stream. The Asan Medical Center companion repositories provide R examples and reference outputs.">
+  <meta property="og:url" content="https://slowmorningbear.github.io/awesome-clinpharm-pmx/guides/korean-poppk-learning/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Awesome ClinPharm &amp; PMx">
+  <meta property="og:image" content="https://slowmorningbear.github.io/awesome-clinpharm-pmx/assets/lab.webp">
   <link rel="canonical" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/guides/korean-poppk-learning/">
   <link rel="alternate" hreflang="en" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/guides/korean-poppk-learning/">
   <link rel="alternate" hreflang="zh-Hans" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/zh/guides/korean-poppk-learning/">
@@ -16,7 +22,15 @@
   <a class="skip" href="#content">Skip to content</a>
   <header class="site-header">
     <div class="shell header-inner">
-      <a class="brand" href="../../">Awesome ClinPharm &amp; PMx</a>
+      <a class="brand" href="../../">
+        <span class="brand-mark" aria-hidden="true">+</span>
+        <span>Awesome ClinPharm &amp; PMx</span>
+      </a>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <a href="../../#guides" aria-current="true">Guides</a>
+        <a href="../../resources/">Resource library</a>
+        <a href="https://github.com/SlowMorningBear/awesome-clinpharm-pmx">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
       <nav class="languages" aria-label="Languages">
         <a href="./" lang="en" hreflang="en" aria-current="page">English</a>
         <a href="../../zh/guides/korean-poppk-learning/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
@@ -24,25 +38,48 @@
       </nav>
     </div>
   </header>
-  <main id="content" class="shell">
-    <article>
-      <header class="hero guide-hero">
-        <h1>Korean-language resources for learning population pharmacokinetics</h1>
-        <p class="lead">Read PIPET’s Korean pharmacokinetics material for the fundamentals, then use its beginner pharmacometrics workshop to trace a population model from data to control stream. The Asan Medical Center companion repositories provide R examples and reference outputs.</p>
-      </header>
-      <section class="guide-section" aria-labelledby="resources">
-        <h2 id="resources">A learning path in Korean</h2>
-        <table role="table" aria-labelledby="resources">
-          <thead role="rowgroup">
+  <main id="content" class="shell inner-page">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="../../">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Korean learning path</span>
+    </nav>
+    <header class="page-hero guide-hero topic-learning">
+      <p class="topic-name">Korean learning path</p>
+      <h1>Korean-language resources for learning population pharmacokinetics</h1>
+      <p class="lead">Read PIPET’s Korean pharmacokinetics material for the fundamentals, then use its beginner pharmacometrics workshop to trace a population model from data to control stream. The Asan Medical Center companion repositories provide R examples and reference outputs.</p>
+    </header>
+    <div class="article-layout">
+      <aside class="page-aside">
+        <nav aria-labelledby="toc-title">
+          <h2 id="toc-title">On this page</h2>
+          <ul>
+          <li><a href="#start">Where to start</a></li>
+          <li><a href="#resources">A learning path in Korean</a></li>
+          <li><a href="#workflow">A short hands-on exercise</a></li>
+          </ul>
+        </nav>
+        <a class="text-link" href="../../resources/?topic=learning">See resources for this topic</a>
+      </aside>
+      <article>
+        <section id="start" class="guide-section" aria-labelledby="start-title">
+          <h2 id="start-title">Where to start</h2>
+          <dl class="decision-grid">
+            <div class="decision"><dt>Build PK fundamentals</dt><dd>Read the PIPET textbook alongside the R examples from Asan Medical Center.</dd></div>
+            <div class="decision"><dt>Work through a population model</dt><dd>Follow the PIPET workshop and compare the input, control stream and output in the NONMEM companion materials.</dd></div>
+          </dl>
+        </section>
+        <section id="resources" class="guide-section" aria-labelledby="resources-title">
+          <h2 id="resources-title">A learning path in Korean</h2>
+          <table role="table" aria-labelledby="resources-title">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th scope="col" role="columnheader">Resource</th>
+                <th scope="col" role="columnheader">Use it for</th>
+                <th scope="col" role="columnheader">What to check</th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup">
             <tr role="row">
-              <th scope="col" role="columnheader">Resource</th>
-              <th scope="col" role="columnheader">Use it for</th>
-              <th scope="col" role="columnheader">What to check</th>
-            </tr>
-          </thead>
-          <tbody role="rowgroup">
-            <tr role="row">
-              <th scope="row" role="rowheader"><span lang="ko"><a href="https://pipetcpt.github.io/pharmapk/">PIPET 실전 약동학</a></span></th>
+              <th scope="row" role="rowheader"><a href="https://pipetcpt.github.io/pharmapk/"><span lang="ko">PIPET 실전 약동학</span></a></th>
               <td role="cell"><span class="cell-label" aria-hidden="true">Use it for</span>Learn clearance, distribution and concentration–time concepts</td>
               <td role="cell"><span class="cell-label" aria-hidden="true">What to check</span>Use the online material to orient yourself before tackling mixed-effects modeling.</td>
             </tr>
@@ -52,7 +89,7 @@
               <td role="cell"><span class="cell-label" aria-hidden="true">What to check</span>Start with the supplied code and frozen outputs so you have a reference for your own run.</td>
             </tr>
             <tr role="row">
-              <th scope="row" role="rowheader"><span lang="ko"><a href="https://pipetcpt.github.io/basic/">PIPET 계량약리학 워크샵</a></span></th>
+              <th scope="row" role="rowheader"><a href="https://pipetcpt.github.io/basic/"><span lang="ko">PIPET 계량약리학 워크샵</span></a></th>
               <td role="cell"><span class="cell-label" aria-hidden="true">Use it for</span>Learn population PK/PD workflow in Korean</td>
               <td role="cell"><span class="cell-label" aria-hidden="true">What to check</span>Use the workshop material to connect event data, control streams, covariates and diagnostics.</td>
             </tr>
@@ -62,33 +99,37 @@
               <td role="cell"><span class="cell-label" aria-hidden="true">What to check</span>Compare the input, control stream and saved output. Running the NONMEM examples requires the relevant installation.</td>
             </tr>
             <tr role="row">
-              <th scope="row" role="rowheader"><span lang="ko"><a href="https://pipetcpt.github.io/book-poppk/">MFDS 집단 약동학 가이드라인</a></span></th>
+              <th scope="row" role="rowheader"><a href="https://pipetcpt.github.io/book-poppk/"><span lang="ko">MFDS 집단 약동학 가이드라인</span></a></th>
               <td role="cell"><span class="cell-label" aria-hidden="true">Use it for</span>Read the Korean MFDS population PK guidance in web form</td>
               <td role="cell"><span class="cell-label" aria-hidden="true">What to check</span>Use the guidance to map model evaluation and reporting questions. Check current official guidance for regulatory work.</td>
             </tr>
-          </tbody>
-        </table>
-      </section>
-      <section class="guide-section measure" aria-labelledby="practice">
-        <h2 id="practice">A short hands-on exercise</h2>
-        <ol class="steps">
-          <li>Choose a public example. Identify subject, time, dose and observed concentration columns, then write down the units and event ordering.</li>
-          <li>Inspect one model’s structural parameters and between-subject variability. Compare one observed-versus-predicted plot with the archived result before changing the model.</li>
-          <li>Record the source revision, tool versions and what you changed. For an R-native estimation route, see the PopPK tools comparison.</li>
-        </ol>
-        <p><a href="https://github.com/SlowMorningBear/awesome-clinpharm-pmx#12-multi-lingual-open-textbooks--workshops">Open the full catalog for Korean textbooks, worked examples and workshops.</a></p>
-      </section>
-    </article>
-    <nav class="guide-section related" aria-labelledby="related">
-      <h2 id="related">Related guides</h2>
-      <ul>
-        <li><a href="../poppk-tools/">Open-source PopPK modeling tools and NONMEM alternatives</a></li>
-        <li><a href="../nca-bioequivalence/">R tools for noncompartmental analysis and bioequivalence</a></li>
-      </ul>
-    </nav>
+            </tbody>
+          </table>
+        </section>
+        <section id="workflow" class="guide-section workflow" aria-labelledby="workflow-title">
+          <h2 id="workflow-title">A short hands-on exercise</h2>
+          <ol>
+            <li>Choose a public example. Identify subject, time, dose and observed concentration columns, then write down the units and event ordering.</li>
+            <li>Inspect one model’s structural parameters and between-subject variability. Compare one observed-versus-predicted plot with the archived result before changing the model.</li>
+            <li>Record the source revision, tool versions and what you changed. For an R-native estimation route, see the PopPK tools comparison.</li>
+          </ol>
+          <p><a class="text-link" href="https://github.com/SlowMorningBear/awesome-clinpharm-pmx#12-multi-lingual-open-textbooks--workshops">Open the full catalog for Korean textbooks, worked examples and workshops.</a></p>
+        </section>
+        <nav class="guide-section related" aria-labelledby="related-title">
+          <h2 id="related-title">Continue exploring</h2>
+          <ul>
+          <li><a href="../poppk-data-preparation/">Prepare and check a population PK dataset</a></li>
+          <li><a href="../poppk-tools/">Open-source PopPK modeling tools and NONMEM alternatives</a></li>
+          </ul>
+        </nav>
+      </article>
+    </div>
   </main>
   <footer class="site-footer">
-    <div class="shell"><a href="https://github.com/SlowMorningBear/awesome-clinpharm-pmx">Full catalog on GitHub</a></div>
+    <div class="shell footer-inner">
+      <div><strong>Awesome ClinPharm &amp; PMx</strong><p>An open-source resource for clinical pharmacokinetics and pharmacometrics.</p></div>
+      <a class="text-link" href="https://github.com/SlowMorningBear/awesome-clinpharm-pmx">Open the catalog on GitHub</a>
+    </div>
   </footer>
 </body>
 </html>

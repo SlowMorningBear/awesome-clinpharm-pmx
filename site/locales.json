@@ -1,0 +1,393 @@
+{
+  "en": {
+    "lang": "en",
+    "language": "English",
+    "languages": "Languages",
+    "title": "Clinical pharmacokinetics & pharmacometrics",
+    "intro": "Compare open-source tools, find reproducible examples, and choose a workflow for your next PK or pharmacometrics project.",
+    "skip": "Skip to content",
+    "navigation": "Main navigation",
+    "guides": "Guides",
+    "library": "Resource library",
+    "home": "Home",
+    "browse": "Browse the guides",
+    "topics": "Find a guide for your task",
+    "topics_intro": "From structuring dose records to fitting, evaluating and simulating a model.",
+    "our_catalog": "Explore the full catalog",
+    "catalog_intro": "The GitHub directory also covers precision dosing, clinical datasets, QSP and other areas of clinical pharmacology. It includes software, examples and course material in multiple languages.",
+    "catalog": "Open the catalog on GitHub",
+    "footer": "An open-source resource for clinical pharmacokinetics and pharmacometrics.",
+    "on_page": "On this page",
+    "choose": "Where to start",
+    "related": "Continue exploring",
+    "view_resources": "See resources for this topic",
+    "columns": [
+      "Resource",
+      "Use it for",
+      "What to check"
+    ],
+    "library_intro": "Search the software, datasets and learning materials featured in the guides. Each entry links to its source and explains where to use it.",
+    "search": "Search resources",
+    "placeholder": "Try nlmixr2, VPC, or R",
+    "filter": "Topic",
+    "all": "All topics",
+    "clear": "Reset filters",
+    "count": "{count} resources",
+    "count_one": "{count} resource",
+    "empty": "No resources match these filters. Try another term or select all topics.",
+    "index_cta": "Browse the full GitHub catalog",
+    "topics_data": {
+      "pop": [
+        "PopPK & NLME",
+        "Fit and simulate population PK models in R, or extend an existing NONMEM workflow.",
+        "2-open-source-nlme--ode-engines",
+        [
+          [
+            "Fit and simulate within R",
+            "Start with a public nlmixr2 example and rerun the same event schedule in rxode2."
+          ],
+          [
+            "Compare estimation methods",
+            "Use the same structural model, data and initial values before comparing SAEM or nonparametric fits."
+          ]
+        ]
+      ],
+      "nca": [
+        "NCA & bioequivalence",
+        "Calculate exposure from concentration–time data and choose tools for bioequivalence studies.",
+        "4-nca-bioequivalence-ivivc--dissolution",
+        [
+          [
+            "Analyze concentration–time data",
+            "Choose PKNCA for a scripted workflow or aNCA if you want to inspect settings interactively."
+          ],
+          [
+            "Plan a bioequivalence study",
+            "Specify its design and variance assumptions before calculating power or choosing an analysis method."
+          ]
+        ]
+      ],
+      "pbpk": [
+        "PBPK & drug interactions",
+        "Select a physiology-based modeling platform and reproduce a documented interaction scenario.",
+        "8-pbpk-ivive-ddi--special-populations",
+        [
+          [
+            "Start with a whole-body model",
+            "Use a PK-Sim example with published evaluation materials and rerun the reference simulation."
+          ],
+          [
+            "Explore a custom mechanism",
+            "Use MoBi for changes to model structure, or OSPSuite-R to run a repeatable set of parameter scenarios."
+          ]
+        ]
+      ],
+      "data": [
+        "Data preparation & QC",
+        "Build a traceable data handoff from source records to ADaM or a modeling engine.",
+        "3-data-preparation-cdisc--qc",
+        [
+          [
+            "Derive a study analysis dataset",
+            "Start from the study specification and look up the relevant ADPC or ADPPK examples in admiral."
+          ],
+          [
+            "Check engine-ready dose and observation records",
+            "Use NMdata for NONMEM checks, or make a small rxode2 event table to test an ambiguous case."
+          ]
+        ]
+      ],
+      "diagnostics": [
+        "Model diagnostics",
+        "Check residuals, run visual predictive checks and document the model review.",
+        "5-diagnostics-visualization--automated-reporting",
+        [
+          [
+            "Identify fit issues",
+            "Open the observed-versus-predicted and residual views for the same run in xpose."
+          ],
+          [
+            "Evaluate predictive performance",
+            "Match the observed study design in simulations and use tidyvpc or vpc to compare distributions."
+          ]
+        ]
+      ],
+      "learning": [
+        "Korean learning path",
+        "Follow Korean textbooks, a beginner workshop, R examples and the MFDS guidance.",
+        "12-multi-lingual-open-textbooks--workshops",
+        [
+          [
+            "Build PK fundamentals",
+            "Read the PIPET textbook alongside the R examples from Asan Medical Center."
+          ],
+          [
+            "Work through a population model",
+            "Follow the PIPET workshop and compare the input, control stream and output in the NONMEM companion materials."
+          ]
+        ]
+      ]
+    },
+    "breadcrumb": "Breadcrumb"
+  },
+  "zh": {
+    "lang": "zh-Hans",
+    "language": "简体中文",
+    "languages": "切换语言",
+    "title": "临床药代动力学与定量药理学",
+    "intro": "比较开源软件，查找可复现的实例，为你的下一个药代动力学或定量药理学项目选择合适的工作流程。",
+    "skip": "跳到正文",
+    "navigation": "主导航",
+    "guides": "专题指南",
+    "library": "资源库",
+    "home": "首页",
+    "browse": "浏览专题指南",
+    "topics": "按研究任务查找指南",
+    "topics_intro": "涵盖给药数据整理、模型拟合、诊断与模拟。",
+    "our_catalog": "查看完整项目目录",
+    "catalog_intro": "GitHub 目录还收录精准给药、临床数据集、定量系统药理学等方向的软件、实例和多语种课程材料。",
+    "catalog": "打开 GitHub 中文目录",
+    "footer": "面向临床药代动力学与定量药理学的开源资源。",
+    "on_page": "本页目录",
+    "choose": "从哪里入手",
+    "related": "继续探索",
+    "view_resources": "查看本专题资源",
+    "columns": [
+      "资源",
+      "适用任务",
+      "核对要点"
+    ],
+    "library_intro": "搜索指南引用的软件、示例数据和学习材料。每项资源都附有原始链接和适用任务。",
+    "search": "搜索资源",
+    "placeholder": "试试 nlmixr2、非房室分析或 R",
+    "filter": "专题",
+    "all": "全部专题",
+    "clear": "重置筛选",
+    "count": "{count} 项资源",
+    "empty": "没有匹配的资源。请换个关键词，或选择全部专题。",
+    "index_cta": "查看完整 GitHub 目录",
+    "topics_data": {
+      "pop": [
+        "PopPK 与 NLME",
+        "在 R 中拟合和模拟群体 PK 模型，或扩展已有的 NONMEM 工作流。",
+        "2-开源-poppk--nlme-建模与多语言-ode-仿真引擎",
+        [
+          [
+            "希望在 R 中拟合并模拟",
+            "先跑通 nlmixr2 的公开实例，再用 rxode2 复现相同给药和采样方案。"
+          ],
+          [
+            "希望比较估计方法",
+            "比较 SAEM 或非参数拟合前，先统一结构模型、数据及初始参数。"
+          ]
+        ]
+      ],
+      "nca": [
+        "NCA 与生物等效性",
+        "从浓度–时间数据计算暴露量，并为生物等效性研究选择工具。",
+        "4-非房室分析nca生物等效性beivivc-与溶出",
+        [
+          [
+            "分析浓度–时间数据",
+            "脚本化分析可从 PKNCA 入手。想交互检查设置时，可用 aNCA。"
+          ],
+          [
+            "规划生物等效性研究",
+            "估算把握度或选择分析方法前，先明确研究设计和方差假设。"
+          ]
+        ]
+      ],
+      "pbpk": [
+        "PBPK 与药物相互作用",
+        "选择基于生理的模型平台，并复现有文档的药物相互作用情景。",
+        "8-生理药代动力学pbpkiviveddi-与特殊人群",
+        [
+          [
+            "从现有全身模型起步",
+            "选择有公开评价资料的 PK-Sim 实例，先复现参考模拟结果。"
+          ],
+          [
+            "探索自定义机制",
+            "可用 MoBi 修改结构，也可用 OSPSuite-R 脚本化运行一组参数情景。"
+          ]
+        ]
+      ],
+      "data": [
+        "数据准备与质控",
+        "从源记录衍生可追溯的 ADaM 数据或建模引擎输入。",
+        "3-数据准备cdisc-转换与数据质控",
+        [
+          [
+            "衍生研究分析数据集",
+            "先查看研究数据规范，再对照 admiral 的 ADPC 或 ADPPK 示例。"
+          ],
+          [
+            "检查给药和观测事件",
+            "用 NMdata 核对 NONMEM 输入，或用小型 rxode2 事件表测试规则不明确的情况。"
+          ]
+        ]
+      ],
+      "diagnostics": [
+        "模型诊断",
+        "检查残差、执行可视化预测检验，并记录模型评审。",
+        "5-模型诊断可视化与自动化报告",
+        [
+          [
+            "排查拟合问题",
+            "在 xpose 中查看同一次运行的观测值对预测值图和残差图。"
+          ],
+          [
+            "评价预测表现",
+            "按原研究设计模拟，再用 tidyvpc 或 vpc 比较观测分布与模拟分布。"
+          ]
+        ]
+      ],
+      "learning": [
+        "韩语学习路线",
+        "串联韩语教材、入门研修、R 示例和韩国食品医药品安全处指南。",
+        "12-多语种开源教材与代码库",
+        [
+          [
+            "打好药代动力学基础",
+            "将 PIPET 教材与首尔峨山医院的 R 示例配合阅读。"
+          ],
+          [
+            "跑通群体药代动力学实例",
+            "按 PIPET 研修材料学习，并用 NONMEM 配套教材核对输入、控制流及输出。"
+          ]
+        ]
+      ]
+    },
+    "breadcrumb": "页面路径"
+  },
+  "ko": {
+    "lang": "ko",
+    "language": "한국어",
+    "languages": "언어 선택",
+    "title": "임상 약동학과 계량약리학",
+    "intro": "오픈소스 도구를 비교하고, 재현 가능한 예제로 연구에 맞는 약동학 및 계량약리학 분석 절차를 찾아보세요.",
+    "skip": "본문으로 건너뛰기",
+    "navigation": "주 메뉴",
+    "guides": "주제별 가이드",
+    "library": "자료 모음",
+    "home": "홈",
+    "browse": "가이드 둘러보기",
+    "topics": "분석 목적에 맞는 가이드 찾기",
+    "topics_intro": "투여 데이터 준비부터 모델 적합, 진단과 시뮬레이션까지 살펴봅니다.",
+    "our_catalog": "전체 목록 살펴보기",
+    "catalog_intro": "GitHub 목록에는 정밀 투여, 임상 데이터셋, 정량적 시스템 약리학 등 다양한 분야의 소프트웨어와 다국어 학습 자료도 수록되어 있습니다.",
+    "catalog": "GitHub 영문 목록 열기",
+    "footer": "임상 약동학과 계량약리학을 위한 오픈소스 자료입니다.",
+    "on_page": "이 페이지의 목차",
+    "choose": "어디서 시작할까요?",
+    "related": "관련 가이드",
+    "view_resources": "이 주제의 자료 보기",
+    "columns": [
+      "자료",
+      "활용할 작업",
+      "확인할 점"
+    ],
+    "library_intro": "가이드에 소개된 소프트웨어, 예제 데이터와 학습 자료를 검색하세요. 자료마다 원본 링크와 활용 방법이 있습니다.",
+    "search": "자료 검색",
+    "placeholder": "nlmixr2, 비구획 분석 또는 R 검색",
+    "filter": "주제",
+    "all": "모든 주제",
+    "clear": "필터 초기화",
+    "count": "{count}개 자료",
+    "empty": "검색 조건에 맞는 자료가 없습니다. 다른 검색어 또는 모든 주제를 선택하세요.",
+    "index_cta": "GitHub 영문 전체 목록 열기",
+    "topics_data": {
+      "pop": [
+        "PopPK와 NLME",
+        "R에서 집단 약동학 모델을 적합하고 시뮬레이션하거나 기존 NONMEM 분석 절차를 확장합니다.",
+        null,
+        [
+          [
+            "R에서 적합과 시뮬레이션을 이어서 실행",
+            "nlmixr2 공개 예제를 실행한 후 rxode2에서 같은 투여 및 채혈 일정을 재현합니다."
+          ],
+          [
+            "추정 방법 비교",
+            "SAEM 또는 비모수 적합을 비교하기 전에 구조 모델, 데이터와 초깃값을 맞춥니다."
+          ]
+        ]
+      ],
+      "nca": [
+        "NCA와 생물학적 동등성",
+        "농도–시간 데이터에서 노출을 계산하고 생물학적 동등성 시험에 적합한 도구를 고릅니다.",
+        null,
+        [
+          [
+            "농도–시간 데이터 분석",
+            "스크립트 작업에는 PKNCA, 화면에서 설정을 점검하려면 aNCA를 검토합니다."
+          ],
+          [
+            "생물학적 동등성 시험 계획",
+            "검정력을 계산하거나 분석 방법을 정하기 전에 연구 설계와 분산 가정을 명시합니다."
+          ]
+        ]
+      ],
+      "pbpk": [
+        "PBPK와 약물 상호작용",
+        "생리기반 모델링 플랫폼을 선택하고 문서화된 상호작용 시나리오를 재현합니다.",
+        null,
+        [
+          [
+            "기존 전신 모델에서 시작",
+            "공개 평가 자료가 있는 PK-Sim 예제를 골라 참조 시뮬레이션을 재현합니다."
+          ],
+          [
+            "기전이나 모수 시나리오 탐색",
+            "모델 구조 변경에는 MoBi, 반복 가능한 모수 시나리오 실행에는 OSPSuite-R을 검토합니다."
+          ]
+        ]
+      ],
+      "data": [
+        "데이터 준비와 품질 점검",
+        "원본 기록에서 추적 가능한 ADaM 데이터와 모델 입력 데이터를 만듭니다.",
+        null,
+        [
+          [
+            "연구 분석용 데이터셋 파생",
+            "해당 연구의 명세를 먼저 확인하고 admiral의 ADPC 또는 ADPPK 예제를 참조합니다."
+          ],
+          [
+            "투여 및 관측 이벤트 확인",
+            "NONMEM 입력을 NMdata로 점검하거나 rxode2의 작은 이벤트 표로 모호한 사례를 테스트합니다."
+          ]
+        ]
+      ],
+      "diagnostics": [
+        "모델 진단",
+        "잔차와 시각적 예측 점검을 검토하고 모델 평가 근거를 기록합니다.",
+        null,
+        [
+          [
+            "적합 문제 확인",
+            "xpose에서 동일 실행의 관측값 대 예측값 그림과 잔차 그림을 확인합니다."
+          ],
+          [
+            "예측 성능 평가",
+            "원래 연구 설계에 맞춰 시뮬레이션한 뒤 tidyvpc 또는 vpc로 관측 분포와 비교합니다."
+          ]
+        ]
+      ],
+      "learning": [
+        "한국어 학습 경로",
+        "한국어 교재, 초급 워크숍, R 예제와 식품의약품안전처 가이드라인을 이어서 봅니다.",
+        null,
+        [
+          [
+            "약동학 기초 다지기",
+            "PIPET 교재와 서울아산병원의 R 예제를 함께 살펴봅니다."
+          ],
+          [
+            "집단 약동학 모델 실습",
+            "PIPET 워크숍을 따라가며 NONMEM 교재의 입력 자료, 제어 파일 및 출력 결과를 비교합니다."
+          ]
+        ]
+      ]
+    },
+    "breadcrumb": "현재 위치"
+  }
+}

@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>用诊断图和 VPC 评价群体药代动力学模型 | Awesome ClinPharm &amp; PMx</title>
+  <meta name="description" content="先用观测值对预测值图和残差图排查拟合问题，再用可视化预测检验（VPC）评价在原研究设计下，模型模拟能否重现观测分布。">
+  <meta property="og:title" content="用诊断图和 VPC 评价群体药代动力学模型">
+  <meta property="og:description" content="先用观测值对预测值图和残差图排查拟合问题，再用可视化预测检验（VPC）评价在原研究设计下，模型模拟能否重现观测分布。">
+  <meta property="og:url" content="https://slowmorningbear.github.io/awesome-clinpharm-pmx/zh/guides/poppk-diagnostics/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Awesome ClinPharm &amp; PMx">
+  <meta property="og:image" content="https://slowmorningbear.github.io/awesome-clinpharm-pmx/assets/lab.webp">
+  <link rel="canonical" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/zh/guides/poppk-diagnostics/">
+  <link rel="alternate" hreflang="en" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/guides/poppk-diagnostics/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/zh/guides/poppk-diagnostics/">
+  <link rel="alternate" hreflang="ko" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/ko/guides/poppk-diagnostics/">
+  <link rel="alternate" hreflang="x-default" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/guides/poppk-diagnostics/">
+  <link rel="stylesheet" href="../../../styles.css">
+</head>
+<body>
+  <a class="skip" href="#content">跳到正文</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../../">
+        <span class="brand-mark" aria-hidden="true">+</span>
+        <span>Awesome ClinPharm &amp; PMx</span>
+      </a>
+      <nav class="primary-nav" aria-label="主导航">
+        <a href="../../#guides" aria-current="true">专题指南</a>
+        <a href="../../resources/">资源库</a>
+        <a href="https://github.com/SlowMorningBear/awesome-clinpharm-pmx/blob/main/README.zh-CN.md">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+      <nav class="languages" aria-label="切换语言">
+        <a href="../../../guides/poppk-diagnostics/" lang="en" hreflang="en">English</a>
+        <a href="./" lang="zh-Hans" hreflang="zh-Hans" aria-current="page">简体中文</a>
+        <a href="../../../ko/guides/poppk-diagnostics/" lang="ko" hreflang="ko">한국어</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="shell inner-page">
+    <nav class="breadcrumbs" aria-label="页面路径">
+      <a href="../../">首页</a> <span aria-hidden="true">/</span> <span aria-current="page">模型诊断</span>
+    </nav>
+    <header class="page-hero guide-hero topic-diagnostics">
+      <p class="topic-name">模型诊断</p>
+      <h1>用诊断图和 VPC 评价群体药代动力学模型</h1>
+      <p class="lead">先用观测值对预测值图和残差图排查拟合问题，再用可视化预测检验（VPC）评价在原研究设计下，模型模拟能否重现观测分布。</p>
+    </header>
+    <div class="article-layout">
+      <aside class="page-aside">
+        <nav aria-labelledby="toc-title">
+          <h2 id="toc-title">本页目录</h2>
+          <ul>
+          <li><a href="#start">从哪里入手</a></li>
+          <li><a href="#resources">诊断与模型运行管理工具</a></li>
+          <li><a href="#workflow">可复现的诊断流程</a></li>
+          </ul>
+        </nav>
+        <a class="text-link" href="../../resources/?topic=diagnostics">查看本专题资源</a>
+      </aside>
+      <article>
+        <section id="start" class="guide-section" aria-labelledby="start-title">
+          <h2 id="start-title">从哪里入手</h2>
+          <dl class="decision-grid">
+            <div class="decision"><dt>排查拟合问题</dt><dd>在 xpose 中查看同一次运行的观测值对预测值图和残差图。</dd></div>
+            <div class="decision"><dt>评价预测表现</dt><dd>按原研究设计模拟，再用 tidyvpc 或 vpc 比较观测分布与模拟分布。</dd></div>
+          </dl>
+        </section>
+        <section id="resources" class="guide-section" aria-labelledby="resources-title">
+          <h2 id="resources-title">诊断与模型运行管理工具</h2>
+          <table role="table" aria-labelledby="resources-title">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th scope="col" role="columnheader">资源</th>
+                <th scope="col" role="columnheader">适用任务</th>
+                <th scope="col" role="columnheader">核对要点</th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup">
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://uupharmacometrics.github.io/xpose/">xpose</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">适用任务</span>根据模型输出绘制拟合优度图和 VPC</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">核对要点</span>确认输出表字段、运行信息与当前要诊断的模型对应。</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://github.com/nlmixr2/xpose.nlmixr2">xpose.nlmixr2</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">适用任务</span>将 nlmixr2 拟合结果接入 xpose</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">核对要点</span>核对转换层提供的拟合和模拟数据，并保留模型运行标识。</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://github.com/certara/tidyvpc">tidyvpc</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">适用任务</span>计算分箱、不分箱或预测校正的 VPC</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">核对要点</span>根据研究设计选择分箱和分层，核对软件如何处理低于定量下限的观测。</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://github.com/ronkeizer/vpc">vpc</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">适用任务</span>在 R 中比较观测与模拟的分布</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">核对要点</span>查阅对应结局类型的文档，确保观测和模拟输入对齐。</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://metrumresearchgroup.github.io/bbr/">bbr</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">适用任务</span>记录模型继承关系、运行信息和评审记录</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">核对要点</span>比较候选模型前，将每张图和摘要关联到对应的数据集和运行。</td>
+            </tr>
+            </tbody>
+          </table>
+        </section>
+        <section id="workflow" class="guide-section workflow" aria-labelledby="workflow-title">
+          <h2 id="workflow-title">可复现的诊断流程</h2>
+          <ol>
+            <li>同时查看观测值对预测值图和残差随时间图，记录系统性偏差和样本稀疏的分组。</li>
+            <li>先明确 VPC 要回答的问题，再按原来的给药、采样和删失规则模拟。比较相同分组和时间轴上的分布。</li>
+            <li>保存随机种子、软件版本、模型标识、绘图数据和判断依据，并按模型预期用途评价预测表现。</li>
+          </ol>
+          <p><a class="text-link" href="https://github.com/SlowMorningBear/awesome-clinpharm-pmx/blob/main/README.zh-CN.md#5-%E6%A8%A1%E5%9E%8B%E8%AF%8A%E6%96%AD%E5%8F%AF%E8%A7%86%E5%8C%96%E4%B8%8E%E8%87%AA%E5%8A%A8%E5%8C%96%E6%8A%A5%E5%91%8A">查看完整目录中的模型诊断、可视化和自动化报告工具。</a></p>
+        </section>
+        <nav class="guide-section related" aria-labelledby="related-title">
+          <h2 id="related-title">继续探索</h2>
+          <ul>
+          <li><a href="../poppk-tools/">开源群体药代动力学建模工具与 NONMEM 替代方案</a></li>
+          <li><a href="../poppk-data-preparation/">群体药代动力学建模数据准备与质控</a></li>
+          </ul>
+        </nav>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div><strong>Awesome ClinPharm &amp; PMx</strong><p>面向临床药代动力学与定量药理学的开源资源。</p></div>
+      <a class="text-link" href="https://github.com/SlowMorningBear/awesome-clinpharm-pmx/blob/main/README.zh-CN.md">打开 GitHub 中文目录</a>
+    </div>
+  </footer>
+</body>
+</html>

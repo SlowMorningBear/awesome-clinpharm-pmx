@@ -1,0 +1,755 @@
+{
+  "en": {
+    "pop": {
+      "title": "Open-source PopPK modeling tools and NONMEM alternatives",
+      "lead": "Start with nlmixr2 if you need an R-native population PK fit and a linked simulation workflow. Consider saemix for an R model function fitted with SAEM, or Pmetrics for a nonparametric population analysis. If you already run NONMEM, PsN and Pharmpy help manage or automate that workflow.",
+      "h2": "Choose the tool by the job",
+      "rows": [
+        [
+          "nlmixr2",
+          "Fit population PK/PD models in R",
+          "Compare FOCEi and SAEM for a documented model. Pair with rxode2 for simulation using the same event conventions."
+        ],
+        [
+          "saemix",
+          "Fit a nonlinear mixed-effects model specified in R",
+          "Implement the model function and set the random-effects structure and initial values explicitly."
+        ],
+        [
+          "pmetrics",
+          "Explore nonparametric population modeling in R",
+          "Check the model examples and data format before reproducing a model from another engine."
+        ],
+        [
+          "rxode2",
+          "Simulate concentration–time profiles from a defined model",
+          "Use an event table for dosing and sampling. Pair with an estimator when the population parameters are unknown."
+        ],
+        [
+          "psn",
+          "Run bootstraps, VPCs and model-building steps around NONMEM",
+          "The workflow runs against an existing NONMEM installation."
+        ],
+        [
+          "pharmpy",
+          "Parse and automate model-development workflows",
+          "Confirm the chosen estimation backend and its software requirements for each workflow."
+        ]
+      ],
+      "checksTitle": "Before changing engines",
+      "checks": [
+        "Reproduce a baseline with the same observations, dose records, compartment assignments, covariates and units.",
+        "Align below-quantification handling, residual error, random-effects structure and parameter transformations. Where objective functions differ, compare estimates and predictive diagnostics with the model assumptions in view.",
+        "Run a small prediction check on a shared observation grid. Compare typical profiles, variability, convergence and sensitivity to starting values. Save package versions, seeds and control files."
+      ],
+      "next": "Open the full catalog for NLME engines, model diagnostics and workflow tools."
+    },
+    "nca": {
+      "title": "R tools for noncompartmental analysis and bioequivalence",
+      "lead": "Use PKNCA or NonCompart to calculate exposure from concentration–time data, and aNCA to explore an interactive NCA workflow. Plan bioequivalence power with PowerTOST or Power2Stage. Use an analysis method that matches the actual study design and applicable guidance.",
+      "h2": "Map the analysis to the software",
+      "rows": [
+        [
+          "pknca",
+          "Script batch NCA and retain the calculation settings",
+          "Record the analysis interval, integration method, time and concentration units, and terminal-phase selection."
+        ],
+        [
+          "noncompart",
+          "Calculate NCA parameters and generate standardized summaries in R",
+          "Match the package assumptions and calculation settings to your comparison workflow."
+        ],
+        [
+          "anca",
+          "Inspect NCA inputs and terminal-phase choices in a Shiny interface",
+          "Record the inputs, settings and results needed to reproduce the analysis."
+        ],
+        [
+          "powertost",
+          "Estimate power or sample size for a planned bioequivalence design",
+          "Record the design, variability assumption, expected ratio and target power."
+        ],
+        [
+          "power2stage",
+          "Evaluate power and sample-size distribution for a two-stage design",
+          "Record interim decision rules and the method used in the simulation."
+        ],
+        [
+          "replicatebe",
+          "Analyze replicate designs using the EMA expanding-limits approach",
+          "Check that the study design and the applicable framework support the specific method."
+        ]
+      ],
+      "checksTitle": "Make the results comparable",
+      "checks": [
+        "Check the input units, nominal versus actual times and the rule for below-quantification values. Freeze these before comparing tools.",
+        "Compare one subject’s Cmax, Tmax, AUC and terminal slope on the same concentration–time records. Document integration and extrapolation rules and review any disagreement.",
+        "Record the NCA output separately from the study-level bioequivalence analysis. For bioequivalence, document the design, estimand and analysis procedure alongside the output."
+      ],
+      "next": "Open the catalog for NCA, bioequivalence, IVIVC and dissolution resources."
+    },
+    "learning": {
+      "title": "Korean-language resources for learning population pharmacokinetics",
+      "lead": "Read PIPET’s Korean pharmacokinetics material for the fundamentals, then use its beginner pharmacometrics workshop to trace a population model from data to control stream. The Asan Medical Center companion repositories provide R examples and reference outputs.",
+      "h2": "A learning path in Korean",
+      "rows": [
+        [
+          "pharmapk",
+          "Learn clearance, distribution and concentration–time concepts",
+          "Use the online material to orient yourself before tackling mixed-effects modeling."
+        ],
+        [
+          "pkwr",
+          "Work through pharmacokinetics examples in R",
+          "Start with the supplied code and frozen outputs so you have a reference for your own run."
+        ],
+        [
+          "pipetbasic",
+          "Learn population PK/PD workflow in Korean",
+          "Use the workshop material to connect event data, control streams, covariates and diagnostics."
+        ],
+        [
+          "amcpmx",
+          "Read worked NONMEM and R examples",
+          "Compare the input, control stream and saved output. Running the NONMEM examples requires the relevant installation."
+        ],
+        [
+          "kguide",
+          "Read the Korean MFDS population PK guidance in web form",
+          "Use the guidance to map model evaluation and reporting questions. Check current official guidance for regulatory work."
+        ]
+      ],
+      "checksTitle": "A short hands-on exercise",
+      "checks": [
+        "Choose a public example. Identify subject, time, dose and observed concentration columns, then write down the units and event ordering.",
+        "Inspect one model’s structural parameters and between-subject variability. Compare one observed-versus-predicted plot with the archived result before changing the model.",
+        "Record the source revision, tool versions and what you changed. For an R-native estimation route, see the PopPK tools comparison."
+      ],
+      "next": "Open the full catalog for Korean textbooks, worked examples and workshops."
+    },
+    "data": {
+      "title": "Prepare and check a population PK dataset",
+      "lead": "Follow the path from source dosing and concentration records to a traceable modeling dataset. Start with the rules for each event, then check that the analysis engine reads those events as intended.",
+      "h2": "Data derivation and quality checks",
+      "rows": [
+        [
+          "admiral",
+          "Derive ADaM pharmacokinetic analysis datasets in R",
+          "Find the vignette for your output, such as ADPC or ADPPK. Confirm each derivation against your study-specific specification."
+        ],
+        [
+          "pharmaverseadam",
+          "Practice on example ADaM data",
+          "Use the examples to test code and table structure. Record the package version and check which datasets it includes."
+        ],
+        [
+          "nmdata",
+          "Prepare and check a NONMEM analysis dataset",
+          "Inspect dose and observation rows, exclusions, compartment assignments and time sorting. Keep an audit trail back to source records."
+        ],
+        [
+          "pharmpydata",
+          "Inspect dose, observation and covariate column roles",
+          "Check the dataset metadata, unit conventions and the interpretation of missing observations for your model."
+        ],
+        [
+          "rxevents",
+          "Build and inspect dose and sampling events in rxode2",
+          "Try a small case with repeated doses and infusions. Check the time and amount units and the order of same-time events."
+        ]
+      ],
+      "checksTitle": "A reproducible handoff",
+      "checks": [
+        "Write a data specification before coding. Define the subject key, nominal versus actual time, dose and concentration units, and the rules for missing or below-quantification results.",
+        "Trace selected records from the source to the modeling input. Include a repeated dose, a same-time sample, an infusion and a missing observation where applicable.",
+        "Record all exclusions and imputations. Save the derivation code, review counts and engine-ready dataset so someone else can reproduce the handoff."
+      ],
+      "next": "Browse the full data preparation, CDISC and quality control catalog."
+    },
+    "diagnostics": {
+      "title": "Evaluate a PopPK model with diagnostics and VPCs",
+      "lead": "Start with observed-versus-predicted and residual plots. Then use a visual predictive check (VPC) to assess how well simulations reproduce the observed distribution under the study design.",
+      "h2": "Diagnostic and model management tools",
+      "rows": [
+        [
+          "xpose",
+          "Plot goodness of fit and VPCs from model output",
+          "Confirm that table columns and run metadata match the result you are diagnosing."
+        ],
+        [
+          "xposenlmixr2",
+          "Use xpose with an nlmixr2 fit",
+          "Check which fitted and simulated data the adapter exposes and retain the fit identifier."
+        ],
+        [
+          "tidyvpc",
+          "Compute binned, binless or prediction-corrected VPCs",
+          "Choose the binning and stratification based on the design. Check documented handling of observations below quantification."
+        ],
+        [
+          "vpc",
+          "Compare observations and simulated distributions in R",
+          "Check the vignette for the outcome type and keep observed and simulated inputs aligned."
+        ],
+        [
+          "bbr",
+          "Record model ancestry, run metadata and assessment notes",
+          "Link each plot and summary to the exact dataset and run before comparing candidate models."
+        ]
+      ],
+      "checksTitle": "A diagnostic review you can repeat",
+      "checks": [
+        "Inspect observed-versus-predicted and residual-versus-time views together. Record patterns and sparse groups before declaring a model adequate.",
+        "Define what the VPC should reveal. Simulate under the observed dosing, sampling and censoring rules, then compare matching groups and time axes.",
+        "Save the simulation seed, tool versions, model identifier, plot inputs and decisions. Review prediction performance against the intended use of the model."
+      ],
+      "next": "Browse the full model diagnostics, visualization and reporting catalog."
+    },
+    "pbpk": {
+      "title": "Open-source PBPK and drug interaction modeling tools",
+      "lead": "Select a platform for whole-body physiology, custom mechanistic models or scripted simulation. Use worked drug–drug interaction (DDI) examples to understand what a model can support under a defined use case.",
+      "h2": "PBPK platforms and worked examples",
+      "rows": [
+        [
+          "pksim",
+          "Build a whole-body PBPK model with physiological templates",
+          "Check the target population, model version and sources for compound-specific parameters."
+        ],
+        [
+          "mobi",
+          "Extend a model with custom compartments, reactions or mechanisms",
+          "Document changes when moving a PK-Sim model into MoBi and reproduce the baseline simulation."
+        ],
+        [
+          "ospr",
+          "Script simulations and parameter scenarios in R",
+          "Record the software and simulation-file versions and verify a baseline against the original project."
+        ],
+        [
+          "osplib",
+          "Study existing compound models and evaluation materials",
+          "Read the individual model's scope and evaluation before reusing parameters in another setting."
+        ],
+        [
+          "ospddi",
+          "Work through an example of CYP3A4-mediated DDI qualification",
+          "Use the example to see how scenarios and benchmarks are documented. Check which compounds and mechanisms it covers."
+        ],
+        [
+          "mrgsolve",
+          "Simulate model equations and dosing scenarios in R",
+          "Supply and validate the physiology, equations and parameterization when coding a PBPK model."
+        ]
+      ],
+      "checksTitle": "A reproducible PBPK comparison",
+      "checks": [
+        "Define the question and use case first. Identify the population, regimens, exposure metrics and reference data you will compare.",
+        "Run a documented example before editing it. Save the model file, package versions, parameters and reference curves alongside your baseline results.",
+        "Change one assumption at a time and record which outputs move. Evaluate new predictions against appropriate data and document uncertainty."
+      ],
+      "next": "Browse the full PBPK, IVIVE, DDI and special-populations catalog."
+    }
+  },
+  "zh": {
+    "pop": {
+      "title": "开源群体药代动力学建模工具与 NONMEM 替代方案",
+      "lead": "如果需要在 R 中拟合群体药代动力学模型并继续仿真，可以从 nlmixr2 和 rxode2 入手。希望用自己编写的 R 模型函数做 SAEM 估计时，可以看 saemix。需要非参数群体分析时，可以看 Pmetrics。已有 NONMEM 环境时，PsN 和 Pharmpy 可用于组织或自动化分析流程。",
+      "h2": "按任务选择工具",
+      "rows": [
+        [
+          "nlmixr2",
+          "在 R 中拟合群体 PK/PD 模型",
+          "用同一个有文档说明的模型比较 FOCEi 与 SAEM，并用 rxode2 按同样的给药事件约定进行仿真。"
+        ],
+        [
+          "saemix",
+          "拟合在 R 中定义的非线性混合效应模型",
+          "明确写出模型函数、随机效应结构和参数初值。"
+        ],
+        [
+          "pmetrics",
+          "用 R 开展非参数群体建模",
+          "迁移其他引擎的模型前，先核对数据格式和原项目中的示例。"
+        ],
+        [
+          "rxode2",
+          "根据给定模型模拟浓度–时间曲线",
+          "在事件表记录给药和采样。需要估计群体参数时，搭配相应的拟合引擎。"
+        ],
+        [
+          "psn",
+          "围绕 NONMEM 执行 bootstrap、VPC 和模型开发任务",
+          "运行依赖已有的 NONMEM 环境。"
+        ],
+        [
+          "pharmpy",
+          "解析模型文件和自动化建模工作流",
+          "先确认该工作流调用的估计引擎及其软件要求。"
+        ]
+      ],
+      "checksTitle": "更换拟合引擎前核对什么",
+      "checks": [
+        "先用同一批观测和给药记录复现基准结果，对齐房室、协变量和单位。",
+        "对齐低于定量下限数据的处理、残差模型、随机效应结构和参数变换。目标函数定义有差异时，结合模型假设核对参数估计和预测诊断。",
+        "在相同的时间点做小规模预测检查，比较典型个体曲线、变异、收敛和初值敏感性。保存软件版本、随机种子和控制流。"
+      ],
+      "next": "在完整目录中查找更多 NLME 引擎、诊断和工作流工具。"
+    },
+    "nca": {
+      "title": "R 语言非房室分析（NCA）与生物等效性（BE）开源工具",
+      "lead": "从浓度–时间数据计算暴露量，可以选 PKNCA 或 NonCompart。需要用图形界面检查 NCA 输入和设置时，可以看 aNCA。为生物等效性研究规划把握度时，参考 PowerTOST 或 Power2Stage，并按实际研究设计和适用指导原则确定分析方法。",
+      "h2": "按分析任务选择 R 工具",
+      "rows": [
+        [
+          "pknca",
+          "批量执行 NCA 并保存计算设置",
+          "记录时间区间、积分方法、时间和浓度单位，以及终末相选点。"
+        ],
+        [
+          "noncompart",
+          "计算 NCA 参数并输出标准化汇总",
+          "对比数据前，先对齐包的计算假设和设置。"
+        ],
+        [
+          "anca",
+          "在 Shiny 界面检查数据和终末相选点",
+          "保存复算所需的数据、参数设置和结果。"
+        ],
+        [
+          "powertost",
+          "估算计划中的生物等效性研究把握度或样本量",
+          "记录设计、变异度假设、预期比值和目标把握度。"
+        ],
+        [
+          "power2stage",
+          "评估两阶段设计的把握度和样本量分布",
+          "记录期中决策规则及所用仿真方法。"
+        ],
+        [
+          "replicatebe",
+          "对重复设计按 EMA 扩展界值（ABEL）方法分析",
+          "确认研究设计与适用的规范支持该方法。"
+        ]
+      ],
+      "checksTitle": "怎样做可复现的比较",
+      "checks": [
+        "先核对单位、实际或名义采样时间，以及低于定量下限的数据处理规则。比较前固定这些选择。",
+        "用同一受试者的浓度–时间记录比较 Cmax、Tmax、AUC 和终末相斜率。记录积分与外推规则并排查结果差异。",
+        "分别保留个体 NCA 结果和研究层面的生物等效性分析结果。在 BE 输出旁记录研究设计、估计目标与分析过程。"
+      ],
+      "next": "查看完整目录中的 NCA、BE、IVIVC 和溶出工具。"
+    },
+    "learning": {
+      "title": "韩语群体药代动力学与定量药理学入门资源",
+      "lead": "先用 PIPET 的韩语药代动力学材料补基础，再用其入门研修资料把群体 PK 的数据、控制流和模型诊断串起来。首尔峨山医院临床药理团队的配套仓库提供 R 示例和可供对照的既有输出。",
+      "h2": "按学习阶段选择韩语资源",
+      "rows": [
+        [
+          "pharmapk",
+          "理解清除率、分布和浓度–时间曲线",
+          "在开始混合效应模型前，用在线教材串起基础概念。"
+        ],
+        [
+          "pkwr",
+          "用 R 练习药代动力学分析",
+          "同时查看所附的代码和固定版本的结果，方便复算对照。"
+        ],
+        [
+          "pipetbasic",
+          "学习群体 PK/PD 建模流程",
+          "从研修材料中理解事件数据、控制流、协变量和诊断图如何衔接。"
+        ],
+        [
+          "amcpmx",
+          "阅读 NONMEM 和 R 的完整案例",
+          "把输入、控制流和既有结果放在一起看。复跑 NONMEM 实例需要相应运行环境。"
+        ],
+        [
+          "kguide",
+          "阅读韩国 MFDS 群体药代指南的网页版",
+          "用它梳理模型评价和报告的问题。实际监管工作以当前官方文件为准。"
+        ]
+      ],
+      "checksTitle": "一个可以马上做的练习",
+      "checks": [
+        "选一个公开示例，标出个体、时间、给药量和观测浓度字段，写下单位和事件排序。",
+        "读出一个模型的结构参数和个体间变异项。先将观测值–预测值图与所附结果对照，再修改模型。",
+        "记下源材料的版本、软件版本和自己的修改。如需在 R 中独立拟合，参阅本站的群体 PK 工具对比。"
+      ],
+      "next": "在中文完整目录中查找更多韩语教材、实例和研修资料。"
+    },
+    "data": {
+      "title": "群体药代动力学建模数据准备与质控",
+      "lead": "从原始给药和血药浓度记录出发，生成可追溯的建模数据集。先明确每类事件的规则，再检查建模引擎是否按预期读取给药、采样和协变量记录。",
+      "h2": "数据衍生与质控工具",
+      "rows": [
+        [
+          "admiral",
+          "用 R 衍生药代动力学 ADaM 分析数据集",
+          "查找 ADPC 或 ADPPK 等目标数据集的文档，并按本研究的数据规范核对衍生规则。"
+        ],
+        [
+          "pharmaverseadam",
+          "用示例 ADaM 数据练习",
+          "用示例测试代码和表结构，记录包版本，并核对其中包含的数据集。"
+        ],
+        [
+          "nmdata",
+          "生成和检查 NONMEM 输入数据",
+          "检查给药行、观测行、排除记录、房室编号和时间顺序，保留回溯到源数据的记录。"
+        ],
+        [
+          "pharmpydata",
+          "核对给药、观测和协变量字段的角色",
+          "检查数据集元数据、单位，以及模型如何解释缺失观测。"
+        ],
+        [
+          "rxevents",
+          "在 rxode2 中构建和检查给药及采样事件",
+          "先用包含重复给药和输注的小例子测试，核对时间、剂量单位及同一时点的事件顺序。"
+        ]
+      ],
+      "checksTitle": "可复现的数据交接",
+      "checks": [
+        "先写数据规范，明确受试者主键、计划与实际采样时间、剂量和浓度单位，以及缺失或低于定量下限的处理规则。",
+        "把选定记录从源数据追溯到模型输入，尽可能覆盖重复给药、同一时点采样、输注和缺失观测。",
+        "记录每项排除和填补，保存衍生代码、质控计数与建模数据，使他人能够复现。"
+      ],
+      "next": "查看完整目录中的数据准备、CDISC 与质控工具。"
+    },
+    "diagnostics": {
+      "title": "用诊断图和 VPC 评价群体药代动力学模型",
+      "lead": "先用观测值对预测值图和残差图排查拟合问题，再用可视化预测检验（VPC）评价在原研究设计下，模型模拟能否重现观测分布。",
+      "h2": "诊断与模型运行管理工具",
+      "rows": [
+        [
+          "xpose",
+          "根据模型输出绘制拟合优度图和 VPC",
+          "确认输出表字段、运行信息与当前要诊断的模型对应。"
+        ],
+        [
+          "xposenlmixr2",
+          "将 nlmixr2 拟合结果接入 xpose",
+          "核对转换层提供的拟合和模拟数据，并保留模型运行标识。"
+        ],
+        [
+          "tidyvpc",
+          "计算分箱、不分箱或预测校正的 VPC",
+          "根据研究设计选择分箱和分层，核对软件如何处理低于定量下限的观测。"
+        ],
+        [
+          "vpc",
+          "在 R 中比较观测与模拟的分布",
+          "查阅对应结局类型的文档，确保观测和模拟输入对齐。"
+        ],
+        [
+          "bbr",
+          "记录模型继承关系、运行信息和评审记录",
+          "比较候选模型前，将每张图和摘要关联到对应的数据集和运行。"
+        ]
+      ],
+      "checksTitle": "可复现的诊断流程",
+      "checks": [
+        "同时查看观测值对预测值图和残差随时间图，记录系统性偏差和样本稀疏的分组。",
+        "先明确 VPC 要回答的问题，再按原来的给药、采样和删失规则模拟。比较相同分组和时间轴上的分布。",
+        "保存随机种子、软件版本、模型标识、绘图数据和判断依据，并按模型预期用途评价预测表现。"
+      ],
+      "next": "查看完整目录中的模型诊断、可视化和自动化报告工具。"
+    },
+    "pbpk": {
+      "title": "生理药代动力学（PBPK）与药物相互作用开源工具",
+      "lead": "按任务选择全身生理模型平台、自定义机制建模工具或脚本化模拟工具。用药物相互作用（DDI）实例理解模型在特定用途下如何建立和评价。",
+      "h2": "PBPK 平台与可复现示例",
+      "rows": [
+        [
+          "pksim",
+          "基于生理模板创建全身 PBPK 模型",
+          "核对目标人群、模型版本及化合物参数的来源。"
+        ],
+        [
+          "mobi",
+          "用自定义房室、反应或机制扩展模型",
+          "从 PK-Sim 转到 MoBi 时记录具体改动，并先复现基线模拟。"
+        ],
+        [
+          "ospr",
+          "用 R 运行批量模拟和参数情景分析",
+          "记录软件和模拟文件版本，用原项目输出核对基线计算。"
+        ],
+        [
+          "osplib",
+          "查找既有化合物模型和评价资料",
+          "复用参数前，阅读每个模型的适用范围和评价报告。"
+        ],
+        [
+          "ospddi",
+          "研读 CYP3A4 介导的药物相互作用平台适用性评价示例",
+          "观察如何定义模拟情景和评价基准，核对示例覆盖的化合物及机制。"
+        ],
+        [
+          "mrgsolve",
+          "在 R 中模拟自定义模型方程与给药情景",
+          "自行编写 PBPK 模型时，需要提供并核对生理结构、方程和参数。"
+        ]
+      ],
+      "checksTitle": "可复现的 PBPK 比较",
+      "checks": [
+        "先界定模型用途，确定人群、给药方案、暴露指标和待比较的参照数据。",
+        "改动前先跑通有文档的实例，连同基线结果保存模型文件、软件版本、参数和参考曲线。",
+        "每次改变一个假设，记录哪些结果受影响。用适当数据评价新预测，并记录不确定性。"
+      ],
+      "next": "查看完整目录中的 PBPK、IVIVE、DDI 与特殊人群资源。"
+    }
+  },
+  "ko": {
+    "pop": {
+      "title": "오픈소스 집단 약동학 모델링 도구와 NONMEM 대안",
+      "lead": "R에서 집단 약동학 모델을 적합하고 이어서 시뮬레이션하려면 nlmixr2와 rxode2부터 살펴보세요. R로 작성한 모델 함수에 SAEM을 적용할 때는 saemix, 비모수 집단 모델링에는 Pmetrics를 검토할 수 있습니다. 기존 NONMEM 분석은 PsN과 Pharmpy로 관리하거나 자동화할 수 있습니다.",
+      "h2": "분석 목적에 맞는 도구",
+      "rows": [
+        [
+          "nlmixr2",
+          "R에서 집단 PK/PD 모델 적합",
+          "문서화된 같은 모델로 FOCEi와 SAEM을 비교합니다. 동일한 투여 이벤트 규칙을 사용해 rxode2로 시뮬레이션할 수 있습니다."
+        ],
+        [
+          "saemix",
+          "R 함수로 정의한 비선형 혼합효과 모델 적합",
+          "모델 함수, 무작위 효과 구조, 모수의 초깃값을 명시합니다."
+        ],
+        [
+          "pmetrics",
+          "R에서 비모수 집단 모델링 수행",
+          "다른 엔진의 분석을 재현하기 전에 예제 모델과 데이터 형식을 확인합니다."
+        ],
+        [
+          "rxode2",
+          "정의된 모델로 농도–시간 곡선 시뮬레이션",
+          "이벤트 표에 투여와 채혈을 기록합니다. 집단 모수 추정에는 적합 엔진을 함께 사용합니다."
+        ],
+        [
+          "psn",
+          "NONMEM의 부트스트랩, VPC 및 모델 개발 작업 실행",
+          "기존 NONMEM 설치 환경에서 실행합니다."
+        ],
+        [
+          "pharmpy",
+          "모델 파일을 읽고 모델 개발 작업 자동화",
+          "각 작업이 사용하는 추정 엔진과 필요한 소프트웨어를 확인합니다."
+        ]
+      ],
+      "checksTitle": "추정 엔진을 바꾸기 전에",
+      "checks": [
+        "같은 관측 자료, 투여 기록, 구획, 공변량과 단위를 사용해 기준 결과를 재현합니다.",
+        "정량한계 미만 자료의 처리, 잔차 오차, 무작위 효과 구조와 모수 변환을 맞춥니다. 목적함수 정의가 다를 때는 모델의 가정을 고려해 추정치와 예측 진단을 비교합니다.",
+        "같은 시점에서 작은 예측 실험을 실행하고 전형적인 농도 곡선, 변이, 수렴 여부와 초깃값 민감도를 확인합니다. 버전, 난수 시드와 제어 파일을 보관합니다."
+      ],
+      "next": "영문 전체 목록에서 NLME 엔진, 진단 도구와 워크플로를 더 살펴보세요."
+    },
+    "nca": {
+      "title": "R을 이용한 비구획 분석(NCA)과 생물학적 동등성 평가",
+      "lead": "농도–시간 자료로 노출 지표를 계산하려면 PKNCA 또는 NonCompart를 살펴보세요. 그래픽 화면에서 NCA 설정을 확인하려면 aNCA가 적합합니다. 생물학적 동등성 시험의 검정력과 표본 크기는 PowerTOST 또는 Power2Stage로 검토하고, 실제 설계와 적용 지침에 맞춰 분석 방법을 정합니다.",
+      "h2": "분석 단계별 R 도구",
+      "rows": [
+        [
+          "pknca",
+          "NCA를 스크립트로 일괄 실행",
+          "분석 구간, 적분 방법, 시간·농도 단위와 말단상 선택 기준을 기록합니다."
+        ],
+        [
+          "noncompart",
+          "NCA 모수를 계산하고 표준 요약을 생성",
+          "다른 분석 결과와 비교할 때 패키지의 가정과 설정을 맞춥니다."
+        ],
+        [
+          "anca",
+          "Shiny 화면에서 입력 자료와 말단상 선택을 확인",
+          "분석을 재현하는 데 필요한 입력, 설정과 결과를 보관합니다."
+        ],
+        [
+          "powertost",
+          "예정된 생물학적 동등성 설계의 검정력과 표본 크기를 평가",
+          "설계, 변이 가정, 기대 비율과 목표 검정력을 기록합니다."
+        ],
+        [
+          "power2stage",
+          "2단계 설계의 검정력과 표본 크기 분포를 평가",
+          "중간분석의 의사결정 규칙과 시뮬레이션 방법을 기록합니다."
+        ],
+        [
+          "replicatebe",
+          "반복 설계에 EMA의 확장 허용 한계(ABEL) 방법을 적용",
+          "연구 설계와 관련 지침에서 해당 방법을 지원하는지 확인합니다."
+        ]
+      ],
+      "checksTitle": "재현 가능한 결과 비교",
+      "checks": [
+        "자료의 단위, 명목 시각과 실제 채혈 시각의 적용, 정량한계 미만 자료의 처리 방법을 확인하고 비교 전에 확정합니다.",
+        "한 대상자의 동일한 농도–시간 자료로 Cmax, Tmax, AUC와 말단 기울기를 비교합니다. 적분과 외삽 규칙을 기록하고 차이의 원인을 확인합니다.",
+        "NCA 결과와 시험 수준의 생물학적 동등성 분석을 구분해 보관합니다. 동등성 결과에는 설계, 추정 대상과 분석 절차를 함께 기록합니다."
+      ],
+      "next": "영문 전체 목록에서 NCA, 생물학적 동등성, IVIVC와 용출 도구를 확인하세요."
+    },
+    "learning": {
+      "title": "한국어로 배우는 집단 약동학과 계량약리학",
+      "lead": "PIPET의 한국어 약동학 교재로 기초를 익힌 뒤 계량약리학 초급 워크숍 자료에서 자료 준비, 모델 제어 파일과 진단 과정이 어떻게 이어지는지 살펴보세요. 서울아산병원 임상약리학팀의 교재 자료에는 R 코드와 재현에 사용할 수 있는 실행 결과가 함께 있습니다.",
+      "h2": "학습 단계별 한국어 자료",
+      "rows": [
+        [
+          "pharmapk",
+          "청소율, 분포, 농도–시간 곡선의 기초를 이해",
+          "혼합효과 모델링을 시작하기 전에 온라인 교재로 기본 개념을 정리합니다."
+        ],
+        [
+          "pkwr",
+          "R로 약동학 분석을 연습",
+          "공개 코드와 함께 제공된 실행 결과를 확인하고 직접 실행한 결과와 비교합니다."
+        ],
+        [
+          "pipetbasic",
+          "집단 PK/PD 분석 흐름을 익힘",
+          "워크숍 예제에서 이벤트 자료, 제어 파일, 공변량과 모델 진단이 연결되는 과정을 살펴봅니다."
+        ],
+        [
+          "amcpmx",
+          "NONMEM과 R의 계량약리학 예제를 읽음",
+          "입력 자료, 제어 파일과 저장된 결과를 함께 확인합니다. NONMEM 예제를 실행하려면 해당 소프트웨어가 필요합니다."
+        ],
+        [
+          "kguide",
+          "식품의약품안전처의 집단 약동학 가이드라인을 읽음",
+          "모델 평가와 보고서 작성에 필요한 항목을 파악합니다. 규제 업무에는 최신 공식 문서를 확인합니다."
+        ]
+      ],
+      "checksTitle": "짧은 실습",
+      "checks": [
+        "공개 예제에서 대상자, 시각, 투여량과 관측 농도 열을 확인하고 단위와 이벤트 순서를 적습니다.",
+        "한 모델의 구조 모수와 개인 간 변이 항을 찾아봅니다. 모델을 수정하기 전에 관측값과 예측값을 비교하는 진단 그림을 저장된 결과와 대조합니다.",
+        "교재 자료의 변경 버전, 패키지 버전과 수정 내용을 기록합니다. R에서 집단 모델을 직접 적합하려면 이 사이트의 모델링 도구 비교를 참고하세요."
+      ],
+      "next": "영문 전체 목록에서 한국어 교재와 워크숍 자료를 더 찾아보세요."
+    },
+    "data": {
+      "title": "집단 약동학 데이터셋 준비와 품질 점검",
+      "lead": "원본 투여 및 농도 기록에서 추적 가능한 분석용 데이터셋을 만듭니다. 이벤트별 규칙을 정하고 모델링 도구가 투여, 채혈과 공변량 기록을 의도대로 읽는지 확인합니다.",
+      "h2": "데이터 파생 및 품질 점검 도구",
+      "rows": [
+        [
+          "admiral",
+          "R로 약동학 ADaM 데이터셋을 파생",
+          "ADPC 또는 ADPPK 등 대상 데이터셋의 문서를 확인하고 연구별 명세에 맞게 파생 규칙을 검토합니다."
+        ],
+        [
+          "pharmaverseadam",
+          "ADaM 예제 데이터로 실습",
+          "예제로 코드와 표 구조를 점검하고 패키지 버전과 포함된 데이터셋을 기록합니다."
+        ],
+        [
+          "nmdata",
+          "NONMEM 입력 데이터를 준비하고 점검",
+          "투여 행, 관측 행, 제외 항목, 구획 번호 및 시간 순서를 점검하고 원본 기록으로 추적할 수 있게 합니다."
+        ],
+        [
+          "pharmpydata",
+          "투여, 관측, 공변량 열의 역할을 검토",
+          "메타데이터와 단위를 확인하고 모델이 관측값 결측을 어떻게 해석하는지 살펴봅니다."
+        ],
+        [
+          "rxevents",
+          "rxode2에서 투여 및 채혈 이벤트를 구성",
+          "반복 투여와 주입이 있는 작은 예제로 시간 및 용량 단위와 같은 시각의 이벤트 처리 순서를 확인합니다."
+        ]
+      ],
+      "checksTitle": "재현 가능한 데이터 인계",
+      "checks": [
+        "대상자 식별자, 계획 및 실제 투여·채혈 시각, 용량과 농도 단위, 결측 및 정량한계 미만 처리 규칙을 명세에 적습니다.",
+        "선택한 기록을 원본부터 모델 입력까지 추적합니다. 해당하는 경우 반복 투여, 같은 시각의 채혈, 주입과 결측 관측을 포함합니다.",
+        "제외와 대체 규칙을 기록하고 파생 코드, 품질 점검 건수와 모델 입력 데이터를 함께 보관합니다."
+      ],
+      "next": "영문 전체 목록에서 데이터 준비, CDISC와 품질 점검 도구를 살펴보세요."
+    },
+    "diagnostics": {
+      "title": "진단 그림과 VPC로 집단 약동학 모델 평가하기",
+      "lead": "관측값 대 예측값 그림과 잔차 그림으로 적합 결과를 먼저 살펴봅니다. 시각적 예측 점검(VPC)으로 연구 설계에 따른 시뮬레이션이 관측 분포를 얼마나 재현하는지 평가합니다.",
+      "h2": "모델 진단 및 실행 관리 도구",
+      "rows": [
+        [
+          "xpose",
+          "모델 출력으로 적합도 그림과 VPC를 생성",
+          "출력 열과 실행 정보가 진단하려는 모델과 일치하는지 확인합니다."
+        ],
+        [
+          "xposenlmixr2",
+          "nlmixr2 적합 결과를 xpose에 연결",
+          "변환 도구가 제공하는 적합 및 시뮬레이션 자료를 확인하고 실행 식별자를 보관합니다."
+        ],
+        [
+          "tidyvpc",
+          "구간화, 비구간화 또는 예측 보정 VPC를 계산",
+          "연구 설계에 맞게 구간과 층을 정하고 정량한계 미만 관측을 처리하는 방법을 확인합니다."
+        ],
+        [
+          "vpc",
+          "R에서 관측 분포와 시뮬레이션 분포를 비교",
+          "결과변수 유형별 예제를 확인하고 두 입력 자료의 구조를 맞춥니다."
+        ],
+        [
+          "bbr",
+          "모델 계보, 실행 정보와 검토 내용을 기록",
+          "후보 모델을 비교하기 전에 그림과 요약을 정확한 데이터셋 및 실행에 연결합니다."
+        ]
+      ],
+      "checksTitle": "재현 가능한 진단 절차",
+      "checks": [
+        "관측값 대 예측값 그림과 시간에 따른 잔차 그림을 함께 봅니다. 체계적인 패턴과 관측이 드문 집단을 기록합니다.",
+        "VPC로 답할 질문을 정합니다. 원래의 투여, 채혈 및 검열 규칙으로 시뮬레이션하고 같은 집단과 시간 축에서 비교합니다.",
+        "난수 시드, 도구 버전, 모델 식별자, 그림 입력 자료와 판단 근거를 남기고 모델의 사용 목적에 맞게 예측 성능을 평가합니다."
+      ],
+      "next": "영문 전체 목록에서 모델 진단, 시각화와 보고서 도구를 더 찾아보세요."
+    },
+    "pbpk": {
+      "title": "생리기반 약동학(PBPK)과 약물 상호작용 모델링 도구",
+      "lead": "목적에 맞게 전신 생리 모델링 플랫폼, 기전 모델링 도구 또는 스크립트 기반 시뮬레이션 도구를 선택합니다. 약물 상호작용(DDI) 예제로 각 사용 맥락에서 모델을 평가하는 방법을 살펴봅니다.",
+      "h2": "PBPK 플랫폼과 실행 예제",
+      "rows": [
+        [
+          "pksim",
+          "생리 템플릿으로 전신 PBPK 모델을 구축",
+          "대상 집단, 모델 버전과 화합물별 모수의 출처를 확인합니다."
+        ],
+        [
+          "mobi",
+          "구획, 반응 또는 기전을 추가하여 모델을 확장",
+          "PK-Sim 모델을 MoBi로 옮길 때 변경 사항을 기록하고 기준 시뮬레이션을 재현합니다."
+        ],
+        [
+          "ospr",
+          "R에서 시뮬레이션과 모수 시나리오를 실행",
+          "소프트웨어와 시뮬레이션 파일 버전을 기록하고 원본 프로젝트와 기준 출력을 비교합니다."
+        ],
+        [
+          "osplib",
+          "기존 화합물 모델과 평가 자료를 검토",
+          "다른 맥락에서 모수를 재사용하기 전에 각 모델의 범위와 평가 내용을 읽습니다."
+        ],
+        [
+          "ospddi",
+          "CYP3A4 매개 약물 상호작용의 적격성 평가 예제를 검토",
+          "시나리오와 평가 기준의 문서화 방법 및 예제가 다루는 화합물과 기전을 확인합니다."
+        ],
+        [
+          "mrgsolve",
+          "R에서 직접 구현한 모델 방정식과 투여 시나리오를 시뮬레이션",
+          "PBPK 모델을 작성할 때 생리 구조, 방정식과 모수 설정을 정의하고 검증합니다."
+        ]
+      ],
+      "checksTitle": "재현 가능한 PBPK 비교",
+      "checks": [
+        "모델의 질문과 사용 목적을 정하고 대상 집단, 투여 계획, 노출 지표와 비교에 사용할 참조 자료를 명시합니다.",
+        "모델을 바꾸기 전에 문서화된 예제를 실행합니다. 기준 결과와 함께 모델 파일, 소프트웨어 버전, 모수 및 참조 곡선을 보관합니다.",
+        "가정을 하나씩 바꾸어 영향받는 결과를 기록합니다. 적절한 자료로 새 예측을 평가하고 불확실성을 문서화합니다."
+      ],
+      "next": "영문 전체 목록에서 PBPK, IVIVE, DDI 및 특수 집단 자료를 살펴보세요."
+    }
+  }
+}

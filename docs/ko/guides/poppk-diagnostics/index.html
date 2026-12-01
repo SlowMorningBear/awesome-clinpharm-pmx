@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>진단 그림과 VPC로 집단 약동학 모델 평가하기 | Awesome ClinPharm &amp; PMx</title>
+  <meta name="description" content="관측값 대 예측값 그림과 잔차 그림으로 적합 결과를 먼저 살펴봅니다. 시각적 예측 점검(VPC)으로 연구 설계에 따른 시뮬레이션이 관측 분포를 얼마나 재현하는지 평가합니다.">
+  <meta property="og:title" content="진단 그림과 VPC로 집단 약동학 모델 평가하기">
+  <meta property="og:description" content="관측값 대 예측값 그림과 잔차 그림으로 적합 결과를 먼저 살펴봅니다. 시각적 예측 점검(VPC)으로 연구 설계에 따른 시뮬레이션이 관측 분포를 얼마나 재현하는지 평가합니다.">
+  <meta property="og:url" content="https://slowmorningbear.github.io/awesome-clinpharm-pmx/ko/guides/poppk-diagnostics/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Awesome ClinPharm &amp; PMx">
+  <meta property="og:image" content="https://slowmorningbear.github.io/awesome-clinpharm-pmx/assets/lab.webp">
+  <link rel="canonical" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/ko/guides/poppk-diagnostics/">
+  <link rel="alternate" hreflang="en" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/guides/poppk-diagnostics/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/zh/guides/poppk-diagnostics/">
+  <link rel="alternate" hreflang="ko" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/ko/guides/poppk-diagnostics/">
+  <link rel="alternate" hreflang="x-default" href="https://slowmorningbear.github.io/awesome-clinpharm-pmx/guides/poppk-diagnostics/">
+  <link rel="stylesheet" href="../../../styles.css">
+</head>
+<body>
+  <a class="skip" href="#content">본문으로 건너뛰기</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="../../">
+        <span class="brand-mark" aria-hidden="true">+</span>
+        <span>Awesome ClinPharm &amp; PMx</span>
+      </a>
+      <nav class="primary-nav" aria-label="주 메뉴">
+        <a href="../../#guides" aria-current="true">주제별 가이드</a>
+        <a href="../../resources/">자료 모음</a>
+        <a href="https://github.com/SlowMorningBear/awesome-clinpharm-pmx">GitHub <span aria-hidden="true">↗</span></a>
+      </nav>
+      <nav class="languages" aria-label="언어 선택">
+        <a href="../../../guides/poppk-diagnostics/" lang="en" hreflang="en">English</a>
+        <a href="../../../zh/guides/poppk-diagnostics/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+        <a href="./" lang="ko" hreflang="ko" aria-current="page">한국어</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="shell inner-page">
+    <nav class="breadcrumbs" aria-label="현재 위치">
+      <a href="../../">홈</a> <span aria-hidden="true">/</span> <span aria-current="page">모델 진단</span>
+    </nav>
+    <header class="page-hero guide-hero topic-diagnostics">
+      <p class="topic-name">모델 진단</p>
+      <h1>진단 그림과 VPC로 집단 약동학 모델 평가하기</h1>
+      <p class="lead">관측값 대 예측값 그림과 잔차 그림으로 적합 결과를 먼저 살펴봅니다. 시각적 예측 점검(VPC)으로 연구 설계에 따른 시뮬레이션이 관측 분포를 얼마나 재현하는지 평가합니다.</p>
+    </header>
+    <div class="article-layout">
+      <aside class="page-aside">
+        <nav aria-labelledby="toc-title">
+          <h2 id="toc-title">이 페이지의 목차</h2>
+          <ul>
+          <li><a href="#start">어디서 시작할까요?</a></li>
+          <li><a href="#resources">모델 진단 및 실행 관리 도구</a></li>
+          <li><a href="#workflow">재현 가능한 진단 절차</a></li>
+          </ul>
+        </nav>
+        <a class="text-link" href="../../resources/?topic=diagnostics">이 주제의 자료 보기</a>
+      </aside>
+      <article>
+        <section id="start" class="guide-section" aria-labelledby="start-title">
+          <h2 id="start-title">어디서 시작할까요?</h2>
+          <dl class="decision-grid">
+            <div class="decision"><dt>적합 문제 확인</dt><dd>xpose에서 동일 실행의 관측값 대 예측값 그림과 잔차 그림을 확인합니다.</dd></div>
+            <div class="decision"><dt>예측 성능 평가</dt><dd>원래 연구 설계에 맞춰 시뮬레이션한 뒤 tidyvpc 또는 vpc로 관측 분포와 비교합니다.</dd></div>
+          </dl>
+        </section>
+        <section id="resources" class="guide-section" aria-labelledby="resources-title">
+          <h2 id="resources-title">모델 진단 및 실행 관리 도구</h2>
+          <table role="table" aria-labelledby="resources-title">
+            <thead role="rowgroup">
+              <tr role="row">
+                <th scope="col" role="columnheader">자료</th>
+                <th scope="col" role="columnheader">활용할 작업</th>
+                <th scope="col" role="columnheader">확인할 점</th>
+              </tr>
+            </thead>
+            <tbody role="rowgroup">
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://uupharmacometrics.github.io/xpose/">xpose</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">활용할 작업</span>모델 출력으로 적합도 그림과 VPC를 생성</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">확인할 점</span>출력 열과 실행 정보가 진단하려는 모델과 일치하는지 확인합니다.</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://github.com/nlmixr2/xpose.nlmixr2">xpose.nlmixr2</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">활용할 작업</span>nlmixr2 적합 결과를 xpose에 연결</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">확인할 점</span>변환 도구가 제공하는 적합 및 시뮬레이션 자료를 확인하고 실행 식별자를 보관합니다.</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://github.com/certara/tidyvpc">tidyvpc</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">활용할 작업</span>구간화, 비구간화 또는 예측 보정 VPC를 계산</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">확인할 점</span>연구 설계에 맞게 구간과 층을 정하고 정량한계 미만 관측을 처리하는 방법을 확인합니다.</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://github.com/ronkeizer/vpc">vpc</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">활용할 작업</span>R에서 관측 분포와 시뮬레이션 분포를 비교</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">확인할 점</span>결과변수 유형별 예제를 확인하고 두 입력 자료의 구조를 맞춥니다.</td>
+            </tr>
+            <tr role="row">
+              <th scope="row" role="rowheader"><a href="https://metrumresearchgroup.github.io/bbr/">bbr</a></th>
+              <td role="cell"><span class="cell-label" aria-hidden="true">활용할 작업</span>모델 계보, 실행 정보와 검토 내용을 기록</td>
+              <td role="cell"><span class="cell-label" aria-hidden="true">확인할 점</span>후보 모델을 비교하기 전에 그림과 요약을 정확한 데이터셋 및 실행에 연결합니다.</td>
+            </tr>
+            </tbody>
+          </table>
+        </section>
+        <section id="workflow" class="guide-section workflow" aria-labelledby="workflow-title">
+          <h2 id="workflow-title">재현 가능한 진단 절차</h2>
+          <ol>
+            <li>관측값 대 예측값 그림과 시간에 따른 잔차 그림을 함께 봅니다. 체계적인 패턴과 관측이 드문 집단을 기록합니다.</li>
+            <li>VPC로 답할 질문을 정합니다. 원래의 투여, 채혈 및 검열 규칙으로 시뮬레이션하고 같은 집단과 시간 축에서 비교합니다.</li>
+            <li>난수 시드, 도구 버전, 모델 식별자, 그림 입력 자료와 판단 근거를 남기고 모델의 사용 목적에 맞게 예측 성능을 평가합니다.</li>
+          </ol>
+          <p><a class="text-link" href="https://github.com/SlowMorningBear/awesome-clinpharm-pmx#5-diagnostics-visualization--automated-reporting">영문 전체 목록에서 모델 진단, 시각화와 보고서 도구를 더 찾아보세요.</a></p>
+        </section>
+        <nav class="guide-section related" aria-labelledby="related-title">
+          <h2 id="related-title">관련 가이드</h2>
+          <ul>
+          <li><a href="../poppk-tools/">오픈소스 집단 약동학 모델링 도구와 NONMEM 대안</a></li>
+          <li><a href="../poppk-data-preparation/">집단 약동학 데이터셋 준비와 품질 점검</a></li>
+          </ul>
+        </nav>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div><strong>Awesome ClinPharm &amp; PMx</strong><p>임상 약동학과 계량약리학을 위한 오픈소스 자료입니다.</p></div>
+      <a class="text-link" href="https://github.com/SlowMorningBear/awesome-clinpharm-pmx">GitHub 영문 목록 열기</a>
+    </div>
+  </footer>
+</body>
+</html>
