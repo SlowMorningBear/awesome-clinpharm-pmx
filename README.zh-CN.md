@@ -1,6 +1,6 @@
 # Awesome Clinical Pharmacokinetics & Pharmacometrics (ClinPharm & PMx)
 
-[English](README.md) | **简体中文**
+[English](README.md) | **简体中文** | [Français](README.fr.md) | [Español](README.es.md) | [Português](README.pt.md) | [Italiano](README.it.md) | [Deutsch](README.de.md) | [Русский](README.ru.md) | [日本語](README.ja.md) | [العربية](README.ar.md) | [فارسی](README.fa.md)
 
 > 面向**临床药代动力学（Clinical Pharmacokinetics）**、**定量药理学（Pharmacometrics）**和 **AI × ClinPharm/PMx** 的多语种资源目录，收录 **370 个 GitHub 开源仓库**。不以 Star 数为门槛，按解决的具体科学或工程问题归类，涵盖工具、研究代码、数据集与教学材料。
 

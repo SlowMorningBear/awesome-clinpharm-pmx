@@ -1,6 +1,6 @@
 # Awesome Clinical Pharmacokinetics & Pharmacometrics (ClinPharm & PMx)
 
-**English** | [简体中文](README.zh-CN.md)
+**English** | [简体中文](README.zh-CN.md) | [Français](README.fr.md) | [Español](README.es.md) | [Português](README.pt.md) | [Italiano](README.it.md) | [Deutsch](README.de.md) | [Русский](README.ru.md) | [日本語](README.ja.md) | [العربية](README.ar.md) | [فارسی](README.fa.md)
 
 > A curated, problem-oriented, multilingual directory of **370 open-source GitHub repositories** for **Clinical Pharmacokinetics (Clin. Pharm.)**, **Pharmacometrics (PMx)**, and **AI × ClinPharm/PMx**, spanning tools, research code, datasets, and teaching materials from multiple language communities.
 
